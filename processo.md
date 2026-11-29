@@ -241,6 +241,15 @@ A IA é usada como ferramenta de apoio, nunca como substituta da compreensão. R
    feitos pelos membros com as suas contas. Nenhum commit é atribuído a quem não o fez.
 5. **Dados.** Nunca se introduzem dados reais de alunos ou encarregados em ferramentas de IA.
 
+### Declaração específica — protótipo da interface (29/11/2026)
+
+| Ferramenta | Finalidade | Parte do trabalho | Estado |
+|---|---|---|---|
+| **OpenCode** (modelo Big Pickle) | Organizar as referências das três telas, uniformizar os textos em português de Portugal e cruzar os requisitos com a WCAG 2.2 AA. | Estrutura e redação de [docs/prototipo/referencias.md](docs/prototipo/referencias.md), [design-system.md](docs/prototipo/design-system.md), [decisoes.md](docs/prototipo/decisoes.md) e [docs/frontend/componentes.md](docs/frontend/componentes.md). Não gerou issues, ramos, PRs nem registos de sprint. | Usada pelo membro responsável pelo frontend. |
+| **Stitch** (Google) | Gerar os seis rascunhos visuais (três telas × 360/1280 px) a partir das referências em português. | Apenas as imagens de referência em [docs/prototipo/imagens/](docs/prototipo/imagens/) e o HTML exportado como apoio; o texto foi verificado e os desvios corrigidos em [design-system.md](docs/prototipo/design-system.md). | Usada em 30/11/2026; não entra na tabela «Ferramentas» enquanto não for usada por toda a equipa e tiver evidência no relatório. |
+
+As decisões finais, a verificação manual do contraste e a tradução são feitas pelos membros. Nenhum dado real de alunos ou encarregados foi introduzido nestas ferramentas.
+
 **Resultado da verificação (atividade 8).** Ver [docs/parte1/atividade-8.md](docs/parte1/atividade-8.md):
 a resposta de uma ferramenta de IA à pergunta «Quais são os papéis do Scrum e os seus
 eventos?» foi comparada com o Scrum Guide 2020 e continha pelo menos três divergências —
