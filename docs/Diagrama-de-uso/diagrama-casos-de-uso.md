@@ -2,29 +2,27 @@
 
 **Origem:** Documento de requisitos v1.0 (29/11/2026), secções 2, 3, 5, 6 e 8.
 **Issue:** #12 (S2-01)
-**Versão do diagrama:** 3 (acrescenta o Aluno como ator sem conta, ver secção 1)
+**Versão do diagrama:** 4 (layout horizontal, revisto após comentários de revisão e editado pela equipa, ver secção 1)
 
 
- ⚠️ **Aviso de transparência:**  a imagem de diagrama de uso foi **gerado por IA** a partir do documento de requisitos v1.0. Antes de ser usado como referência oficial deve ser **revisto pela equipa** e validado contra a secção 3 do documento de requisitos (ver secção 8 deste ficheiro, «Pressupostos assumidos»)
+
+⚠️ **Aviso de transparência:** o diagrama acima foi **gerado por IA** a partir do documento de requisitos v1.0 e depois ajustado pela equipa. Antes de ser usado como referência oficial deve ser **revisto pela equipa** e validado contra a secção 3 do documento de requisitos (ver secção 9 deste ficheiro, «Pressupostos assumidos»).
+
 ---
 
-## 1. Alterações
+## 1. Alterações das versões 2, 3 e 4
 
-### Versão 3
+A versão 2 responde a três comentários de revisão. A versão 3 muda a organização visual (de vertical a horizontal). A versão 4 regista um ajuste feito pela equipa ao Encarregado.
 
-| # | Pedido | Resposta | Alteração no diagrama |
+| # | Comentário ou origem | Resposta | Alteração no diagrama |
 |---|---|---|---|
-| 1 | Acrescentar o Aluno ao diagrama, segundo o documento de requisitos | A secção 2 define o Aluno como «Utilizador? Não»: é o objeto do registo e não acede ao sistema. Por isso entra como **ator sem conta** (rótulo no diagrama), tal como o Encarregado, e fica ligado aos RF que o referem (RF-08, RF-10 e RF-16, sendo o RF-11 alcançado através do RF-10) | Novo ator **Aluno** ligado a RF-08, RF-10 e RF-16. Passam a seguir o UML padrão: o Aluno e o Encarregado têm figura e linha contínuas, e a condição de **ator sem conta** fica só no rótulo. Deixam de existir figura tracejada e linha pontilhada. A hierarquia e as restantes ligações não mudam |
-
-### Versão 2
-
-A versão 2 responde a três comentários de revisão.
-
-| # | Comentário | Resposta | Alteração no diagrama |
-|---|---|---|---|
-| 1 | O Coordenador herdaria funções do Administrador referentes à gestão de perfis, que deveria estar restrita ao Administrador | A herança já ia do Administrador para o Coordenador, e só o Administrador estava ligado a RF-03 (Gerir contas). A leitura da seta é que era ambígua | Legenda «A → B: A herda de B» e rótulo «herda de» junto a cada seta de generalização |
-| 2 | O ator Encarregado foi omitido, e não é claro que será contactado | O contacto é RF-18 e o registo do encarregado é RF-17. O RF-20 (reuniões) é um registo interno e não envolve o Encarregado | O Encarregado de Educação passa a constar como **ator secundário sem conta**, ligado a RF-17 e RF-18 por linha pontilhada (na v3 passa a linha contínua) |
+| 1 | O Coordenador herdaria funções do Administrador referentes à gestão de perfis, que deveria estar restrita ao Administrador | A herança já ia do Administrador para o Coordenador, e só o Administrador estava ligado a RF-03 (Gerir contas). A leitura da seta é que era ambígua | Rótulo «herda de» junto a cada seta de generalização |
+| 2 | O ator Encarregado foi omitido, e não é claro que será contactado | O contacto é RF-18 e o registo do encarregado é RF-17. O RF-20 (reuniões) é um registo interno e não envolve o Encarregado | O Encarregado de Educação passa a constar como ator, ligado a RF-17 e RF-18 |
 | 3 | Os três perfis são funcionários, logo faria sentido um ator genérico com ações herdadas | Aceite. Como o Funcionário / Professor já faz só o que é comum aos três, é ele o ator base, e não se cria um ator «Utilizador» redundante | Hierarquia **Administrador → Coordenador → Funcionário**. RF-01, RF-09 e RF-10 ficam ligados só ao Funcionário e são herdados pelos outros |
+| v3 | Imagem demasiado comprida | Reorganização em colunas | Layout horizontal. Os casos de uso agrupam-se por **perfil** (três pacotes) e não por módulo. O Coordenador fica no topo, com uma linha central que o liga aos seus casos de uso |
+| v4 | Edição da equipa no diagrams.net | Ajuste visual | O Encarregado passa a ser desenhado com o mesmo traço dos outros atores: ficaram sem efeito o traço tracejado da figura, as linhas pontilhadas e a nota «ator sem conta». Foi também retirada a legenda das setas |
+
+O **Aluno** foi avaliado e fica fora do diagrama (secção 4.3).
 
 ## 2. Objetivo
 
