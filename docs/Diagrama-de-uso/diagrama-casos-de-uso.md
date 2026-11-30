@@ -3,7 +3,7 @@
 **Origem:** Documento de requisitos v1.0 (29/11/2026), secções 2, 3, 5, 6 e 8.
 **Issue:** #12 (S2-01)
 
- ⚠️ **Aviso de transparência:** o diagrama acima foi **gerado por IA** a partir do documento de requisitos v1.0. Antes de ser usado como referência oficial deve ser **revisto pela equipa** e validado contra a secção 3 do documento de requisitos (ver secção 8 deste ficheiro, «Pressupostos assumidos»)
+ ⚠️ **Aviso de transparência:**  a imagem de diagrama de uso foi **gerado por IA** a partir do documento de requisitos v1.0. Antes de ser usado como referência oficial deve ser **revisto pela equipa** e validado contra a secção 3 do documento de requisitos (ver secção 8 deste ficheiro, «Pressupostos assumidos»)
 
 ---
 
