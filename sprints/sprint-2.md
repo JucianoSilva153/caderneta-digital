@@ -39,7 +39,7 @@ backend; S2-04 bloqueia S2-05, S2-06, S2-07 e S2-09.
 |---|---|
 | 28/11 | Sem registo — equipa reuniu-se apenas a 29/11 (ver impedimento). |
 | 29/11 | Ver abaixo. |
-| 30/11 | (preencher no próprio dia) |
+| 30/11 | Sem registo — a equipa não se reuniu |
 | 01/12 | (preencher no próprio dia) |
 
 ### 29/11/2026
