@@ -14,8 +14,8 @@ datasource db {
 // [CORRIGIDO] Perfis alinhados com os nomes dos requisitos RF-01 a RF-03.
 enum UserType {
   ADMIN
-  COORDENADOR
-  FUNCIONARIO
+  COORDINATOR
+  EMPLOYEE
 }
 
 // [CORRIGIDO] Utilizador com perfis coerentes e relações dos módulos obrigatórios.
@@ -25,14 +25,13 @@ model User {
   email               String         @unique
   passwordHash        String
   // [CORRIGIDO] Perfil padrão alinhado com os atores documentados.
-  profile             UserType       @default(FUNCIONARIO)
+  profile             UserType       @default(EMPLOYEE)
   active              Boolean        @default(true)
   createdAt           DateTime       @default(now())
   updatedAt           DateTime       @updatedAt
   incidentsRegistered Incident[]     @relation("IncidentRegisteredBy")
   incidentsCanceled   Incident[]     @relation("IncidentCanceledBy")
   measuresRegistered  Measure[]
-  incidents           Incident[]
   contacts            Contact[]
   meetingsRegistered  Meeting[]      @relation("MeetingRegisteredBy")
   measureAudits       MeasureAudit[]
@@ -51,7 +50,7 @@ model Class {
   students         Student[]
   incidentStudents IncidentStudent[]
 
-  @@unique([name, academicYear, gradeId, shiftId]) // ?? Faz sentido adicionar academicYear? 
+  @@unique([name, academicYear, gradeId, shiftId])
 }
 
 model Grade {
@@ -62,7 +61,7 @@ model Grade {
   course  Course  @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   classes Class[]
 
-  @@unique([id, name, courseId])
+  @@unique([name, courseId])
 }
 
 model Course {
@@ -149,11 +148,9 @@ model Incident {
   updatedAt        DateTime          @updatedAt
   incidentStudents IncidentStudent[]
   witnesses        Witness[]
-  userId           String?           @db.Uuid
 
   registeredByUser User  @relation("IncidentRegisteredBy", fields: [registeredBy], references: [id], onDelete: Restrict, onUpdate: Cascade)
   canceledByUser   User? @relation("IncidentCanceledBy", fields: [canceledBy], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  user             User? @relation(fields: [userId], references: [id])
 
   @@index([date])
 }
