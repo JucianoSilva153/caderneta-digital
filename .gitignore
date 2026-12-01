@@ -9,12 +9,14 @@ build/
 .env
 .env.local
 .env.*.local
+*.local
 
 # Base de dados local
 *.db
 *.db-journal
 backend/prisma/dev.db
 backend/prisma/migrations/dev.db*
+backend/generated/
 
 # Sistema e editores
 .DS_Store
