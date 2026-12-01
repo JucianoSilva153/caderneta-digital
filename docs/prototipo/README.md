@@ -11,7 +11,9 @@ Este diretório contém o protótipo das três telas exigidas nos critérios de 
 | [referencias.md](referencias.md) | Guião das telas: textos exatos, estrutura nos dois tamanhos, estados e checklist de acessibilidade. |
 | [design-system.md](design-system.md) | Tokens de cor, tipografia, espaçamento, componentes e contrastes verificados. |
 | [decisoes.md](decisoes.md) | Justificação das escolhas de design e das correções feitas ao export do Stitch. |
+| [prompts-stitch.md](prompts-stitch.md) | Prompts de geração de todas as telas (M1–M5 e extras), com prompt global, dados e composição por ecrã. |
 | [imagens/](imagens/) | Seis capturas de referência, com largura exata de 360 px ou 1280 px. |
+| [stitch/](stitch/) | Ecrãs exportados do Stitch em HTML, com índice navegável e correções registadas. |
 
 ## Galeria de referência
 
@@ -32,6 +34,20 @@ Este diretório contém o protótipo das três telas exigidas nos critérios de 
 | 360 px | 1280 px |
 |---|---|
 | ![Ficha do aluno em telemóvel](imagens/ficha-aluno-360.png) | ![Ficha do aluno em computador](imagens/ficha-aluno-1280.png) |
+
+## Prompts para todas as telas
+
+O guião de [referencias.md](referencias.md) cobre as três telas obrigatórias. Para gerar o produto completo — M1–M5 e extras —, usar [prompts-stitch.md](prompts-stitch.md): inclui o prompt global, o bloco de dados e a composição dos 15 ecrãs.
+
+## Protótipo HTML navegável
+
+Em [stitch/](stitch/) estão as telas do Stitch em HTML. Abrir [stitch/index.html](stitch/index.html) para ver o índice dos 15 ecrãs e o estado de cada um.
+
+- **Disponível:** «Nova ocorrência», revisto a partir do export de 01/12/2026.
+- **Por exportar:** os outros 14 ecrãs, com prompt já escrito em [prompts-stitch.md](prompts-stitch.md).
+- As correções aplicadas ao export (idioma, rótulos, remoção da promessa de SMS, acessibilidade, adaptação a 360 px) estão em [stitch/LEIA-ME.md](stitch/LEIA-ME.md).
+
+> O pacote `stitch_caderneta_digital_login.zip` (30/11/2026) continha três ecrãs em HTML, mas na direção visual azul rejeitada pelo grupo. Não foi integrado.
 
 ## Como usar no desenvolvimento
 
