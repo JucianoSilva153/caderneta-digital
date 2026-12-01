@@ -118,10 +118,10 @@ backend; S2-04 bloqueia S2-05, S2-06, S2-07 e S2-09.
 
 | Membro | Contribuição| Revisões  |
 |---|---|---|
-| Juciano| S2-01 e S2-02 |  _(link do PR revisto)_ |
-| Yuri   | S2-03 e S2-10 |  _(link do PR revisto)_ |
-| Pimba  | S2-04|  _(link do PR revisto)_ |
-| Mayele | S2-08 |  _(link do PR revisto)_ |
+| Juciano| S2-01 e S2-02 | https://github.com/JucianoSilva153/caderneta-digital/pull/27 e https://github.com/JucianoSilva153/caderneta-digital/pull/28 |
+| Yuri   | S2-03 e S2-10 | https://github.com/JucianoSilva153/caderneta-digital/pull/29 e https://github.com/JucianoSilva153/caderneta-digital/pull/35 |
+| Pimba  | S2-04 | https://github.com/JucianoSilva153/caderneta-digital/pull/33 |
+| Mayele | S2-08 | https://github.com/JucianoSilva153/caderneta-digital/pull/1 |
 
 
 ### Acções de melhoria para a Sprint 3
