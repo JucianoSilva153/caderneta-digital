@@ -71,8 +71,26 @@ npm run dev
 - [processo.md](processo.md) — acordo de trabalho da equipa (Parte I do laboratório).
 - [sprints/](sprints/) — planeamento, reuniões diárias, revisões e retrospectivas.
 - [docs/](docs/) — textos das atividades, regras do quadro e _backlog_ inicial.
+- [Protótipo da interface](docs/prototipo/) — [referências das telas](docs/prototipo/referencias.md),
+  [design system](docs/prototipo/design-system.md), [decisões de design](docs/prototipo/decisoes.md)
+  e as seis imagens em 360 px e 1280 px (galeria abaixo).
+- [Guia de implementação frontend](docs/frontend/componentes.md) — estrutura de pastas,
+  responsabilidade dos componentes e checklist de acessibilidade.
+- [Resumo do projeto — estado atual](docs/estado-atual.md) — entregas, produto mínimo e próximos passos.
 - **Manual do utilizador:** a preencher na Sprint 5.
 - **Relatório de testes:** a preencher na Sprint 5.
+
+## Protótipo da interface
+
+Protótipo gerado no Stitch e validado em português, com dados fictícios.
+
+| Ecrã | Telemóvel (360 px) | Computador (1280 px) |
+|---|---|---|
+| Entrar | ![Entrar em telemóvel](docs/prototipo/imagens/login-360.png) | ![Entrar em computador](docs/prototipo/imagens/login-1280.png) |
+| Ocorrências | ![Ocorrências em telemóvel](docs/prototipo/imagens/painel-ocorrencias-360.png) | ![Ocorrências em computador](docs/prototipo/imagens/painel-ocorrencias-1280.png) |
+| Ficha do aluno | ![Ficha do aluno em telemóvel](docs/prototipo/imagens/ficha-aluno-360.png) | ![Ficha do aluno em computador](docs/prototipo/imagens/ficha-aluno-1280.png) |
+
+Índice completo: [docs/prototipo/README.md](docs/prototipo/README.md).
 
 ## Dados pessoais
 
@@ -81,5 +99,6 @@ Lei n.º 22/11, de 17 de Junho (Lei da Proteção de Dados Pessoais).
 
 ## Uso de inteligência artificial
 
-A inteligência artificial foi usada como ferramenta de apoio, nos termos declarados em
+A inteligência artificial foi usada como ferramenta de apoio (OpenCode para organizar as
+referências e o Stitch para gerar os rascunhos visuais), nos termos declarados em
 [processo.md](processo.md#regras-de-uso-da-inteligência-artificial).

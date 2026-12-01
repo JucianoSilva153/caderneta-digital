@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="pt"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>ISPTEC - Caderneta Digital do Coordenador de Turno</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-container":"#addafe","inverse-surface":"#303030","on-primary-fixed-variant":"#891d03","surface-bright":"#fcf9f8","surface":"#fcf9f8","secondary-fixed-dim":"#9fccef","on-surface":"#1b1c1c","tertiary-container":"#7f5e00","error-container":"#ffdad6","on-primary":"#ffffff","outline-variant":"#e0bfb8","on-secondary-fixed":"#001e2f","surface-container-lowest":"#ffffff","primary-fixed":"#ffdad2","on-primary-fixed":"#3d0600","on-secondary-container":"#32607f","surface-container":"#f0eded","on-secondary":"#ffffff","tertiary-fixed":"#ffdf9d","on-background":"#1b1c1c","inverse-primary":"#ffb4a3","on-tertiary-fixed":"#251a00","on-primary-container":"#ffd8cf","primary-fixed-dim":"#ffb4a3","on-tertiary":"#ffffff","on-error":"#ffffff","surface-dim":"#dcd9d9","on-tertiary-container":"#ffdc95","primary-container":"#b23a1e","on-error-container":"#93000a","secondary":"#356382","on-secondary-fixed-variant":"#194b69","surface-container-high":"#eae7e7","error":"#ba1a1a","tertiary":"#614700","surface-container-low":"#f6f3f2","inverse-on-surface":"#f3f0ef","surface-container-highest":"#e5e2e1","surface-variant":"#e5e2e1","secondary-fixed":"#c9e6ff","background":"#fcf9f8","on-tertiary-fixed-variant":"#5b4300","on-surface-variant":"#58413c","primary":"#912207","outline":"#8c716b","surface-tint":"#ab3519","tertiary-fixed-dim":"#f9bd14"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.25rem","space-xs":"0.25rem",gutter:"1rem",margin:"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","space-xl":"1.5rem"},fontFamily:{"headline-lg":["Manrope"],"body-default":["Manrope"],metadata:["Manrope"],"data-mono-sm":["Space Mono"],"body-strong":["Manrope"],"label-caps":["Manrope"],"data-mono":["Space Mono"],"headline-sm":["Manrope"],"metadata-strong":["Manrope"]},fontSize:{"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-default":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],metadata:["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"400"}],"data-mono-sm":["11px",{lineHeight:"14px",letterSpacing:"0em",fontWeight:"500"}],"body-strong":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"600"}],"label-caps":["11px",{lineHeight:"14px",letterSpacing:"0.08em",fontWeight:"600"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"-0.02em",fontWeight:"500"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"metadata-strong":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"600"}]}}}};</script></head><body class="bg-[#EDEBE6] font-body-default text-on-surface min-h-screen py-6 px-6 flex items-center justify-center"><div class="w-full max-w-[1232px] h-[852px] bg-surface-container-lowest rounded-[24px] border border-[#E7E2D9] shadow-[0_24px_60px_rgba(35,35,35,0.08)] flex overflow-hidden"><aside class="w-[232px] shrink-0 border-r border-[#E7E2D9] p-5 flex flex-col justify-between bg-surface-container-lowest"><div class="flex flex-col"><div class="flex flex-col gap-0.5 mb-6"><span class="font-headline-sm text-headline-sm text-[#232323] leading-tight">Caderneta Digital</span><span class="font-label-caps text-label-caps uppercase text-primary-container tracking-wider">ISPTEC</span></div><div class="h-px w-full bg-[#E7E2D9] mb-4"></div><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2">GESTÃO</span><nav class="flex flex-col gap-1.5" data-active-classes="bg-[#F8E9E2] text-primary-container font-body-strong"><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="ocorrencias" href="#"><span class="material-symbols-outlined text-[20px]">assignment_late</span><span class="font-body-default text-body-default">Ocorrências</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="alunos" href="#"><span class="material-symbols-outlined text-[20px]">groups</span><span class="font-body-default text-body-default">Alunos</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="turmas" href="#"><span class="material-symbols-outlined text-[20px]">class</span><span class="font-body-default text-body-default">Turmas</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="relatorios" href="#"><span class="material-symbols-outlined text-[20px]">description</span><span class="font-body-default text-body-default">Relatórios</span></a></nav></div><div class="pt-4 border-t border-[#E7E2D9] flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div><div class="flex flex-col overflow-hidden min-w-0"><span class="font-body-strong text-[13px] text-[#232323] truncate leading-tight">Mayele da Cruz</span><span class="font-metadata text-metadata text-on-surface-variant truncate leading-tight">Coordenador de turno</span><a class="font-metadata text-metadata text-primary-container hover:underline cursor-pointer leading-tight mt-0.5" data-path="login" href="#">Terminar sessão</a></div></div></aside><div class="flex-1 flex flex-col min-w-0 h-full"><header class="h-16 border-b border-[#E7E2D9] px-6 flex items-center justify-between bg-surface-container-lowest shrink-0"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45] shrink-0"></span><div class="flex items-center gap-1 font-body-strong text-[13px] text-[#232323]"><span>Turno da manhã</span><span class="text-outline">·</span><span class="font-data-mono text-data-mono text-[#232323]">30/11/2026</span></div></div><div class="w-[320px] h-10 border border-[#8B8378] rounded-[10px] px-3 flex items-center gap-2 bg-surface-container-lowest"><span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">search</span><input class="w-full bg-transparent border-none outline-none font-body-default text-[13px] text-on-surface placeholder:text-on-surface-variant" placeholder="Pesquisar aluno, turma ou ocorrência" type="text"/></div><div class="flex items-center gap-3"><button class="h-10 bg-primary-container text-on-primary px-4 rounded-[10px] font-body-strong text-body-strong hover:bg-primary transition-colors flex items-center gap-2 shadow-none border-none cursor-pointer" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>Nova ocorrência</span></button><div class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div></div></header><main class="flex-1 p-6 overflow-y-auto bg-surface-container-lowest"><div class="flex flex-col w-full">
+<!-- CABEÇALHO DO ECRÃ -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+<div class="flex flex-col gap-1">
+<h1 class="font-headline-lg text-headline-lg text-[#232323]">Ocorrências</h1>
+<p class="font-body-default text-body-default text-[#5C564D]">
+        Acompanhe as ocorrências registadas no turno. Todos os nomes apresentados são fictícios.
+      </p>
+</div>
+<!-- Segmented Control de Período -->
+<div class="h-9 bg-[#F1EFEA] rounded-[10px] p-[3px] flex items-center shrink-0 self-start sm:self-auto">
+<button class="h-full px-3 py-1.5 bg-[#232323] text-surface-container-lowest font-body-strong text-[13px] rounded-[8px] transition-colors leading-none cursor-pointer flex items-center justify-center" type="button">
+        Hoje
+      </button>
+<button class="h-full px-3 py-1.5 text-[#5C564D] hover:text-[#232323] font-body-default text-[13px] rounded-[8px] transition-colors leading-none cursor-pointer flex items-center justify-center" type="button">
+        7 dias
+      </button>
+<button class="h-full px-3 py-1.5 text-[#5C564D] hover:text-[#232323] font-body-default text-[13px] rounded-[8px] transition-colors leading-none cursor-pointer flex items-center justify-center" type="button">
+        30 dias
+      </button>
+</div>
+</div>
+<!-- LINHA DE FILTROS -->
+<div class="flex flex-wrap items-center gap-3 mt-4 mb-6">
+<!-- Select 1: Turma -->
+<div class="relative">
+<select class="h-10 pl-3 pr-8 bg-surface-container-lowest border border-[#8B8378] rounded-[10px] text-body-default text-[#232323] font-body-default focus:border-primary-container outline-none appearance-none cursor-pointer transition-colors">
+<option>Turma: Todas</option>
+<option>10.º A</option>
+<option>10.º B</option>
+<option>11.º C</option>
+<option>12.º A</option>
+<option>12.º B</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-[18px] text-[#5C564D] pointer-events-none">
+        expand_more
+      </span>
+</div>
+<!-- Select 2: Estado -->
+<div class="relative">
+<select class="h-10 pl-3 pr-8 bg-surface-container-lowest border border-[#8B8378] rounded-[10px] text-body-default text-[#232323] font-body-default focus:border-primary-container outline-none appearance-none cursor-pointer transition-colors">
+<option>Estado: Todos</option>
+<option>Pendente</option>
+<option>Em acompanhamento</option>
+<option>Resolvido</option>
+<option>Concluído</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-[18px] text-[#5C564D] pointer-events-none">
+        expand_more
+      </span>
+</div>
+<!-- Select 3: Gravidade -->
+<div class="relative">
+<select class="h-10 pl-3 pr-8 bg-surface-container-lowest border border-[#8B8378] rounded-[10px] text-body-default text-[#232323] font-body-default focus:border-primary-container outline-none appearance-none cursor-pointer transition-colors">
+<option>Gravidade: Todas</option>
+<option>Leve</option>
+<option>Média</option>
+<option>Grave</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-[18px] text-[#5C564D] pointer-events-none">
+        expand_more
+      </span>
+</div>
+<!-- Limpar filtros -->
+<button class="ml-1 text-[13px] font-body-strong text-primary-container hover:underline cursor-pointer" type="button">
+      Limpar filtros
+    </button>
+</div>
+<!-- GRELHA DE CONTEÚDO (8 colunas + 4 colunas) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+<!-- COLUNA PRINCIPAL: LISTA DE OCORRÊNCIAS (8 Colunas) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] overflow-hidden flex flex-col">
+<!-- Cabeçalho da Tabela -->
+<div class="h-14 px-5 flex items-center justify-between border-b border-[#E7E2D9] bg-[#FAF8F5]">
+<span class="font-body-strong text-[15px] text-[#232323]">5 ocorrências</span>
+<button class="flex items-center gap-1.5 font-metadata text-[13px] text-[#5C564D] hover:text-[#232323] cursor-pointer" type="button">
+<span>Mais recentes primeiro</span>
+<span class="material-symbols-outlined text-[16px]">swap_vert</span>
+</button>
+</div>
+<!-- Linha 1 -->
+<div class="h-[76px] px-5 flex items-center justify-between border-b border-[#EFEAE1] hover:bg-[#FAF9F7] transition-colors gap-3">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-[10px] bg-[#FBE7DE] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[20px]">forum</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-[15px] text-[#232323] truncate leading-tight">
+              Discussão acesa entre alunos durante o intervalo
+            </span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D] mt-1">
+              #146 · 12.º A · 25/11/2026 15:40
+            </span>
+</div>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<!-- Chip de Estado -->
+<div class="h-6 px-2.5 bg-[#E6EEF4] rounded-[8px] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#2F5D7C] shrink-0"></span>
+<span class="font-label-caps text-[11px] text-[#2F5D7C] whitespace-nowrap">Em acompanhamento</span>
+</div>
+<!-- Avatares Sobrepostos -->
+<div class="flex items-center -space-x-2">
+<div class="w-7 h-7 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-data-mono-sm text-data-mono-sm border-2 border-surface-container-lowest shrink-0">
+              JC
+            </div>
+<div class="w-7 h-7 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-data-mono-sm text-data-mono-sm border-2 border-surface-container-lowest shrink-0">
+              BM
+            </div>
+</div>
+<!-- Ação -->
+<a class="font-body-strong text-[13px] text-primary-container hover:underline w-11 text-right" href="#">
+            Abrir
+          </a>
+</div>
+</div>
+<!-- Linha 2 -->
+<div class="h-[76px] px-5 flex items-center justify-between border-b border-[#EFEAE1] hover:bg-[#FAF9F7] transition-colors gap-3">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-[10px] bg-[#F1EFEA] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#5C564D] text-[20px]">schedule</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-[15px] text-[#232323] truncate leading-tight">
+              Atraso reiterado no início do bloco de aulas
+            </span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D] mt-1">
+              #145 · 10.º B · 25/11/2026 14:15
+            </span>
+</div>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<!-- Chip de Estado -->
+<div class="h-6 px-2.5 bg-[#E7F2EA] rounded-[8px] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45] shrink-0"></span>
+<span class="font-label-caps text-[11px] text-[#1F6B45] whitespace-nowrap">Resolvido</span>
+</div>
+<!-- Avatar -->
+<div class="w-7 h-7 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-data-mono-sm text-data-mono-sm shrink-0">
+            TL
+          </div>
+<!-- Ação -->
+<a class="font-body-strong text-[13px] text-primary-container hover:underline w-11 text-right" href="#">
+            Abrir
+          </a>
+</div>
+</div>
+<!-- Linha 3 -->
+<div class="h-[76px] px-5 flex items-center justify-between border-b border-[#EFEAE1] hover:bg-[#FAF9F7] transition-colors gap-3">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-[10px] bg-[#E6EEF4] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#2F5D7C] text-[20px]">smartphone</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-[15px] text-[#232323] truncate leading-tight">
+              Uso indevido de telemóvel na sala de estudo
+            </span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D] mt-1">
+              #144 · 11.º C · 25/11/2026 11:20
+            </span>
+</div>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<!-- Chip de Estado -->
+<div class="h-6 px-2.5 bg-[#FBE7E2] rounded-[8px] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#A61B1B] shrink-0"></span>
+<span class="font-label-caps text-[11px] text-[#A61B1B] whitespace-nowrap">Pendente</span>
+</div>
+<!-- Avatar -->
+<div class="w-7 h-7 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-data-mono-sm text-data-mono-sm shrink-0">
+            SL
+          </div>
+<!-- Ação -->
+<a class="font-body-strong text-[13px] text-primary-container hover:underline w-11 text-right" href="#">
+            Abrir
+          </a>
+</div>
+</div>
+<!-- Linha 4 -->
+<div class="h-[76px] px-5 flex items-center justify-between border-b border-[#EFEAE1] hover:bg-[#FAF9F7] transition-colors gap-3">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-[10px] bg-[#F1EFEA] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#5C564D] text-[20px]">hardware</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-[15px] text-[#232323] truncate leading-tight">
+              Dano ligeiro em material informático do laboratório
+            </span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D] mt-1">
+              #143 · 12.º B · 24/11/2026 16:05
+            </span>
+</div>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<!-- Chip de Estado -->
+<div class="h-6 px-2.5 bg-[#E6EEF4] rounded-[8px] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#2F5D7C] shrink-0"></span>
+<span class="font-label-caps text-[11px] text-[#2F5D7C] whitespace-nowrap">Em acompanhamento</span>
+</div>
+<!-- Avatar -->
+<div class="w-7 h-7 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-data-mono-sm text-data-mono-sm shrink-0">
+            MR
+          </div>
+<!-- Ação -->
+<a class="font-body-strong text-[13px] text-primary-container hover:underline w-11 text-right" href="#">
+            Abrir
+          </a>
+</div>
+</div>
+<!-- Linha 5 -->
+<div class="h-[76px] px-5 flex items-center justify-between hover:bg-[#FAF9F7] transition-colors gap-3">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-[10px] bg-[#FBE7DE] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[20px]">door_open</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-[15px] text-[#232323] truncate leading-tight">
+              Tentativa de saída do recinto escolar sem autorização
+            </span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D] mt-1">
+              #142 · 10.º A · 24/11/2026 10:10
+            </span>
+</div>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<!-- Chip de Estado -->
+<div class="h-6 px-2.5 bg-[#E7F2EA] rounded-[8px] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45] shrink-0"></span>
+<span class="font-label-caps text-[11px] text-[#1F6B45] whitespace-nowrap">Concluído</span>
+</div>
+<!-- Avatar -->
+<div class="w-7 h-7 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-data-mono-sm text-data-mono-sm shrink-0">
+            AC
+          </div>
+<!-- Ação -->
+<a class="font-body-strong text-[13px] text-primary-container hover:underline w-11 text-right" href="#">
+            Abrir
+          </a>
+</div>
+</div>
+</div>
+<!-- COLUNA LATERAL DIREITA: MÉTRICAS E AÇÕES RÁPIDAS (4 Colunas) -->
+<div class="lg:col-span-4 flex flex-col gap-4">
+<!-- Cartão 1: Resumo do turno -->
+<div class="bg-surface-container-lowest border border-[#E7E2D9] rounded-[16px] p-5">
+<h2 class="font-headline-sm text-headline-sm text-[#232323] mb-4">
+          Resumo do turno
+        </h2>
+<div class="flex flex-col">
+<div class="flex items-center justify-between py-3 border-b border-[#EFEAE1]">
+<span class="font-body-default text-body-default text-[#5C564D]">Ocorrências registadas</span>
+<span class="font-data-mono text-[18px] font-bold text-[#232323]">5</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-[#EFEAE1]">
+<span class="font-body-default text-body-default text-[#5C564D]">Em acompanhamento</span>
+<span class="font-data-mono text-[18px] font-bold text-[#2F5D7C]">2</span>
+</div>
+<div class="flex items-center justify-between py-3">
+<span class="font-body-default text-body-default text-[#5C564D]">Medidas em atraso</span>
+<span class="font-data-mono text-[18px] font-bold text-[#A61B1B]">1</span>
+</div>
+</div>
+</div>
+<!-- Cartão 2: Medidas em atraso -->
+<div class="bg-surface-container-lowest border border-[#E7E2D9] rounded-[16px] p-5">
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-headline-sm text-headline-sm text-[#232323]">
+            Medidas em atraso
+          </h2>
+<span class="w-2 h-2 rounded-full bg-[#A61B1B]"></span>
+</div>
+<div class="bg-[#FDF9F8] border-l-[3px] border-l-[#A61B1B] p-3 rounded-r-lg flex flex-col">
+<div class="flex items-start justify-between gap-2">
+<span class="font-body-strong text-[14px] text-[#232323] leading-tight">Sofia Lopes</span>
+<span class="font-data-mono-sm text-[11px] font-bold text-[#A61B1B] shrink-0">
+              9 dias em atraso
+            </span>
+</div>
+<span class="font-metadata text-metadata text-[#5C564D] mt-1 leading-snug">
+            Conversa de orientação com encarregado
+          </span>
+<div class="flex justify-end mt-2">
+<a class="font-body-strong text-[12px] text-primary-container hover:underline cursor-pointer" href="#">
+              Ver medida
+            </a>
+</div>
+</div>
+</div>
+<!-- Cartão 3: Últimos contactos -->
+<div class="bg-surface-container-lowest border border-[#E7E2D9] rounded-[16px] p-5">
+<h2 class="font-headline-sm text-headline-sm text-[#232323] mb-3">
+          Últimos contactos
+        </h2>
+<div class="flex flex-col">
+<!-- Registo 1 -->
+<div class="flex items-center justify-between py-2.5 border-b border-[#EFEAE1]">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[17px] text-[#5C564D] shrink-0">call</span>
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-data-mono text-[12px] text-[#5C564D]">18/11</span>
+<span class="text-[#E7E2D9]">·</span>
+<span class="font-body-strong text-[13px] text-[#232323] truncate">Maria Costa</span>
+</div>
+</div>
+<span class="font-data-mono-sm text-[12px] text-[#5C564D] shrink-0 pl-2">4 min</span>
+</div>
+<!-- Registo 2 -->
+<div class="flex items-center justify-between py-2.5">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[17px] text-[#5C564D] shrink-0">call</span>
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-data-mono text-[12px] text-[#5C564D]">17/11</span>
+<span class="text-[#E7E2D9]">·</span>
+<span class="font-body-strong text-[13px] text-[#232323] truncate">António Pena</span>
+</div>
+</div>
+<span class="font-data-mono-sm text-[12px] text-[#5C564D] shrink-0 pl-2">2 min</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></div></body></html>

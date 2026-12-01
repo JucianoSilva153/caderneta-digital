@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar · Caderneta Digital ISPTEC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #EDEBE6;
+      color: #232323;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-numbers {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .focus-ring:focus {
+      outline: 3px solid #B23A1E;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6 bg-[#EDEBE6]">
+
+  <!-- Shell principal centrado de 1120x720 com cantos arredondados de 24px -->
+  <main class="w-[1120px] h-[720px] bg-white rounded-[24px] overflow-hidden flex shadow-[0_24px_60px_rgba(35,35,35,0.08)] border border-[#E7E2D9]">
+    
+    <!-- Coluna Esquerda: Fundo #232323, proporção ~48%, padding 48px -->
+    <section class="w-[48%] bg-[#232323] p-12 flex flex-col justify-between relative text-white">
+      <div>
+        <!-- Logótipo / Instituição -->
+        <div class="flex items-center gap-2 mb-8">
+          <span class="text-[#F2B705] text-[12px] font-semibold tracking-wider uppercase font-mono-numbers">ISPTEC</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#5C564D]"></span>
+          <span class="text-[#8B8378] text-[12px] font-medium tracking-wide uppercase">Ensino Secundário</span>
+        </div>
+
+        <!-- Título Principal -->
+        <h1 class="text-[32px] font-bold text-white leading-[1.25] tracking-tight mb-6">
+          Caderneta Digital do Coordenador de Turno
+        </h1>
+
+        <!-- Filete amarelo 48x4 -->
+        <div class="w-12 h-1 bg-[#F2B705] rounded-full mb-10"></div>
+
+        <!-- Três linhas de destaque com ícone e texto -->
+        <div class="space-y-6">
+          <!-- Linha 1: Ocorrências do turno -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-[10px] bg-[#2F2D2A] border border-[#3E3A34] flex items-center justify-center flex-shrink-0 text-[#F2B705]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-[15px] font-semibold text-[#F1EFEA] leading-snug">Ocorrências do turno</h2>
+              <p class="text-[13px] text-[#A8A196] leading-relaxed mt-0.5">Registo disciplinar imediato, encaminhamento e notificações operacionais.</p>
+            </div>
+          </div>
+
+          <!-- Linha 2: Medidas e prazos -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-[10px] bg-[#2F2D2A] border border-[#3E3A34] flex items-center justify-center flex-shrink-0 text-[#F2B705]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-[15px] font-semibold text-[#F1EFEA] leading-snug">Medidas e prazos</h2>
+              <p class="text-[13px] text-[#A8A196] leading-relaxed mt-0.5">Acompanhamento contínuo de tarefas pedagógicas e procedimentos em atraso.</p>
+            </div>
+          </div>
+
+          <!-- Linha 3: Histórico do aluno -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-[10px] bg-[#2F2D2A] border border-[#3E3A34] flex items-center justify-center flex-shrink-0 text-[#F2B705]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-[15px] font-semibold text-[#F1EFEA] leading-snug">Histórico do aluno</h2>
+              <p class="text-[13px] text-[#A8A196] leading-relaxed mt-0.5">Consulta consolidada de contactos familiares, reincidências e processos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rodapé da coluna esquerda -->
+      <div class="pt-8 border-t border-[#36322C] flex items-center justify-between">
+        <span class="text-[12px] text-[#8B8378] font-mono-numbers">Dados fictícios · Lei n.º 22/11</span>
+        <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#2F2D2A] text-[#A8A196] border border-[#3E3A34] uppercase tracking-wider">Acesso reservado</span>
+      </div>
+    </section>
+
+    <!-- Coluna Direita: Fundo branco, proporção ~52%, formulário de 360px centrado -->
+    <section class="w-[52%] bg-white p-12 flex flex-col justify-center items-center relative">
+      <div class="w-[360px] flex flex-col">
+        
+        <!-- Cabeçalho do formulário -->
+        <div class="mb-8">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 rounded-full bg-[#1F6B45]"></span>
+            <span class="text-[12px] font-semibold text-[#5C564D] uppercase tracking-wider">Sessão Segura</span>
+          </div>
+          <h2 class="text-[24px] font-bold text-[#232323] tracking-tight">Iniciar sessão</h2>
+          <p class="text-[14px] text-[#5C564D] mt-1">Introduza as credenciais institucionais de coordenação.</p>
+        </div>
+
+        <!-- Formulário (sem cartão dentro do cartão) -->
+        <form class="space-y-5" onsubmit="event.preventDefault();">
+          
+          <!-- Campo E-mail -->
+          <div>
+            <label for="email" class="block text-[12px] font-semibold text-[#232323] mb-1.5 uppercase tracking-wide">
+              E-mail
+            </label>
+            <div class="relative">
+              <input
+                id="email"
+                type="email"
+                placeholder="coordenador@isptec.co.ao"
+                value="mayele.cruz@isptec.co.ao"
+                class="w-full h-10 px-3.5 bg-white border border-[#8B8378] rounded-[10px] text-[14px] text-[#232323] placeholder-[#8B8378] focus-ring transition-all outline-none font-normal"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Campo Palavra-passe -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="password" class="block text-[12px] font-semibold text-[#232323] uppercase tracking-wide">
+                Palavra-passe
+              </label>
+              <a href="#" class="text-[12px] font-medium text-[#B23A1E] hover:underline" tabindex="-1">
+                Recuperar
+              </a>
+            </div>
+            <div class="relative">
+              <input
+                id="password"
+                type="password"
+                value="••••••••••••"
+                placeholder="••••••••"
+                class="w-full h-10 px-3.5 bg-white border border-[#8B8378] rounded-[10px] text-[14px] text-[#232323] placeholder-[#8B8378] focus-ring transition-all outline-none font-mono-numbers"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Opções auxiliares -->
+          <div class="flex items-center justify-between pt-1">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked
+                class="w-4 h-4 rounded border-[#8B8378] text-[#B23A1E] focus:ring-[#B23A1E] accent-[#B23A1E]"
+              />
+              <span class="text-[13px] text-[#5C564D] font-medium">Manter sessão iniciada</span>
+            </label>
+            <span class="text-[12px] text-[#8B8378] font-mono-numbers">Turno 2026/27</span>
+          </div>
+
+          <!-- Botão Entrar full-width de 44px -->
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full h-[44px] bg-[#B23A1E] hover:bg-[#9E331A] active:bg-[#8B2C15] text-white text-[14px] font-semibold rounded-[10px] shadow-sm flex items-center justify-center gap-2 focus-ring transition-all cursor-pointer"
+            >
+              <span>Entrar</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Nota de protótipo 12/400 abaixo do botão -->
+        <div class="mt-8 pt-6 border-t border-[#E7E2D9] text-center">
+          <p class="text-[12px] font-normal text-[#5C564D] leading-relaxed">
+            Ambiente institucional de demonstração · Acesso reservado a coordenadores de turno e pessoal docente autorizado.
+          </p>
+          <div class="mt-3 flex items-center justify-center gap-4 text-[11px] text-[#8B8378] font-mono-numbers">
+            <span>v1.4.2</span>
+            <span>•</span>
+            <span>ISPTEC © 2026</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+
+<html lang="pt"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>ISPTEC - Caderneta Digital do Coordenador de Turno</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-container":"#addafe","inverse-surface":"#303030","on-primary-fixed-variant":"#891d03","surface-bright":"#fcf9f8","surface":"#fcf9f8","secondary-fixed-dim":"#9fccef","on-surface":"#1b1c1c","tertiary-container":"#7f5e00","error-container":"#ffdad6","on-primary":"#ffffff","outline-variant":"#e0bfb8","on-secondary-fixed":"#001e2f","surface-container-lowest":"#ffffff","primary-fixed":"#ffdad2","on-primary-fixed":"#3d0600","on-secondary-container":"#32607f","surface-container":"#f0eded","on-secondary":"#ffffff","tertiary-fixed":"#ffdf9d","on-background":"#1b1c1c","inverse-primary":"#ffb4a3","on-tertiary-fixed":"#251a00","on-primary-container":"#ffd8cf","primary-fixed-dim":"#ffb4a3","on-tertiary":"#ffffff","on-error":"#ffffff","surface-dim":"#dcd9d9","on-tertiary-container":"#ffdc95","primary-container":"#b23a1e","on-error-container":"#93000a","secondary":"#356382","on-secondary-fixed-variant":"#194b69","surface-container-high":"#eae7e7","error":"#ba1a1a","tertiary":"#614700","surface-container-low":"#f6f3f2","inverse-on-surface":"#f3f0ef","surface-container-highest":"#e5e2e1","surface-variant":"#e5e2e1","secondary-fixed":"#c9e6ff","background":"#fcf9f8","on-tertiary-fixed-variant":"#5b4300","on-surface-variant":"#58413c","primary":"#912207","outline":"#8c716b","surface-tint":"#ab3519","tertiary-fixed-dim":"#f9bd14"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.25rem","space-xs":"0.25rem",gutter:"1rem",margin:"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","space-xl":"1.5rem"},fontFamily:{"headline-lg":["Manrope"],"body-default":["Manrope"],metadata:["Manrope"],"data-mono-sm":["Space Mono"],"body-strong":["Manrope"],"label-caps":["Manrope"],"data-mono":["Space Mono"],"headline-sm":["Manrope"],"metadata-strong":["Manrope"]},fontSize:{"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-default":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],metadata:["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"400"}],"data-mono-sm":["11px",{lineHeight:"14px",letterSpacing:"0em",fontWeight:"500"}],"body-strong":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"600"}],"label-caps":["11px",{lineHeight:"14px",letterSpacing:"0.08em",fontWeight:"600"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"-0.02em",fontWeight:"500"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"metadata-strong":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"600"}]}}}};</script></head><body class="bg-[#EDEBE6] font-body-default text-on-surface min-h-screen py-6 px-6 flex items-center justify-center"><div class="w-full max-w-[1232px] h-[852px] bg-surface-container-lowest rounded-[24px] border border-[#E7E2D9] shadow-[0_24px_60px_rgba(35,35,35,0.08)] flex overflow-hidden"><aside class="w-[232px] shrink-0 border-r border-[#E7E2D9] p-5 flex flex-col justify-between bg-surface-container-lowest"><div class="flex flex-col"><div class="flex flex-col gap-0.5 mb-6"><span class="font-headline-sm text-headline-sm text-[#232323] leading-tight">Caderneta Digital</span><span class="font-label-caps text-label-caps uppercase text-primary-container tracking-wider">ISPTEC</span></div><div class="h-px w-full bg-[#E7E2D9] mb-4"></div><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2">GESTÃO</span><nav class="flex flex-col gap-1.5" data-active-classes="bg-[#F8E9E2] text-primary-container font-body-strong"><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="ocorrencias" href="#"><span class="material-symbols-outlined text-[20px]">assignment_late</span><span class="font-body-default text-body-default">Ocorrências</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="alunos" href="#"><span class="material-symbols-outlined text-[20px]">groups</span><span class="font-body-default text-body-default">Alunos</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="turmas" href="#"><span class="material-symbols-outlined text-[20px]">class</span><span class="font-body-default text-body-default">Turmas</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="relatorios" href="#"><span class="material-symbols-outlined text-[20px]">description</span><span class="font-body-default text-body-default">Relatórios</span></a></nav></div><div class="pt-4 border-t border-[#E7E2D9] flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div><div class="flex flex-col overflow-hidden min-w-0"><span class="font-body-strong text-[13px] text-[#232323] truncate leading-tight">Mayele da Cruz</span><span class="font-metadata text-metadata text-on-surface-variant truncate leading-tight">Coordenador de turno</span><a class="font-metadata text-metadata text-primary-container hover:underline cursor-pointer leading-tight mt-0.5" data-path="login" href="#">Terminar sessão</a></div></div></aside><div class="flex-1 flex flex-col min-w-0 h-full"><header class="h-16 border-b border-[#E7E2D9] px-6 flex items-center justify-between bg-surface-container-lowest shrink-0"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45] shrink-0"></span><div class="flex items-center gap-1 font-body-strong text-[13px] text-[#232323]"><span>Turno da manhã</span><span class="text-outline">·</span><span class="font-data-mono text-data-mono text-[#232323]">30/11/2026</span></div></div><div class="w-[320px] h-10 border border-[#8B8378] rounded-[10px] px-3 flex items-center gap-2 bg-surface-container-lowest"><span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">search</span><input class="w-full bg-transparent border-none outline-none font-body-default text-[13px] text-on-surface placeholder:text-on-surface-variant" placeholder="Pesquisar aluno, turma ou ocorrência" type="text"/></div><div class="flex items-center gap-3"><button class="h-10 bg-primary-container text-on-primary px-4 rounded-[10px] font-body-strong text-body-strong hover:bg-primary transition-colors flex items-center gap-2 shadow-none border-none cursor-pointer" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>Nova ocorrência</span></button><div class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div></div></header><main class="flex-1 p-6 overflow-y-auto bg-surface-container-lowest"><div class="flex flex-col w-full gap-5 pb-6">
+<!-- 1. CABEÇALHO DE ENQUADRAMENTO ANALÍTICO -->
+<header class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-surface-container-lowest p-5 rounded-xl shadow-sm">
+<div class="flex flex-col gap-1.5 max-w-2xl">
+<div class="flex flex-wrap items-center gap-2.5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Relatórios e Estatísticas do Turno
+        </h1>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-data-mono-sm text-data-mono-sm uppercase tracking-wide">
+          ANO LETIVO 2026/27 · 1.º TRIMESTRE
+        </span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
+        Análise consolidada da disciplina discente, cumprimento de medidas pedagógicas e indicadores por turma. Dados atualizados a <span class="font-data-mono text-[13px] text-on-surface">30/11/2026</span> às <span class="font-data-mono text-[13px] text-on-surface">10:15</span>.
+      </p>
+</div>
+<!-- Ações e Filtro de Período -->
+<div class="flex flex-wrap items-center gap-2 self-start lg:self-center">
+<div class="relative">
+<button class="h-10 px-3.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-body-strong text-body-strong flex items-center gap-2 transition-colors" id="periodBtn" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">date_range</span>
+<span>1.º Trimestre (Set–Nov 2026)</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">arrow_drop_down</span>
+</button>
+<div class="hidden absolute right-0 mt-1 w-64 bg-surface-container-lowest rounded-lg shadow-md py-1.5 z-20" id="periodDropdown">
+<button class="w-full text-left px-3.5 py-2 font-body-default text-body-default hover:bg-surface-container-low text-primary-container font-body-strong flex items-center justify-between" type="button">
+<span>1.º Trimestre (Set–Nov 2026)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</button>
+<button class="w-full text-left px-3.5 py-2 font-body-default text-body-default hover:bg-surface-container-low text-on-surface flex items-center justify-between opacity-60 cursor-not-allowed" type="button">
+<span>2.º Trimestre (Dez–Fev 2027)</span>
+<span class="font-metadata text-metadata text-outline">Por iniciar</span>
+</button>
+<button class="w-full text-left px-3.5 py-2 font-body-default text-body-default hover:bg-surface-container-low text-on-surface flex items-center justify-between opacity-60 cursor-not-allowed" type="button">
+<span>3.º Trimestre (Mar–Mai 2027)</span>
+<span class="font-metadata text-metadata text-outline">Por iniciar</span>
+</button>
+</div>
+</div>
+<button class="h-10 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-body-strong text-body-strong flex items-center gap-2 transition-colors" onclick="triggerExport('PDF')" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary-container">picture_as_pdf</span>
+<span>PDF Mensal</span>
+</button>
+<button class="h-10 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-body-strong text-body-strong flex items-center gap-2 transition-colors" onclick="triggerExport('XLSX')" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">table_view</span>
+<span>Dados Brutos (XLSX)</span>
+</button>
+</div>
+</header>
+<!-- 2. BARRA DE MÉTRICAS CHAVE (4 KPIS DE TOPO) -->
+<section aria-label="Indicadores Chave de Desempenho Disciplinar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">TOTAL DE OCORRÊNCIAS</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">assignment_late</span>
+</div>
+<div class="flex items-baseline gap-2.5">
+<span class="font-data-mono text-[30px] font-bold text-on-surface leading-none">28</span>
+<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#E7F2EA] text-[#1F6B45] font-data-mono-sm text-data-mono-sm">
+<span class="material-symbols-outlined text-[13px]">trending_down</span>
+          -14%
+        </span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-metadata text-metadata text-on-surface-variant">Face ao mês anterior</span>
+<span class="font-metadata-strong text-metadata-strong text-[#1F6B45]">92% resolvidas/em curso</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">TAXA DE REINCIDÊNCIA</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">replay</span>
+</div>
+<div class="flex items-baseline gap-2.5">
+<span class="font-data-mono text-[30px] font-bold text-on-surface leading-none">7.1%</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-highest text-primary-container font-metadata-strong text-metadata-strong">
+          3 alunos
+        </span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-metadata text-metadata text-on-surface-variant">Corresponde a 3 reincidentes</span>
+<span class="font-data-mono-sm text-data-mono-sm text-outline">148 matriculados</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">CUMPRIMENTO DE MEDIDAS</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">task_alt</span>
+</div>
+<div class="flex items-baseline gap-2.5">
+<span class="font-data-mono text-[30px] font-bold text-on-surface leading-none">89.3%</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#1F6B45]">25 no prazo</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-metadata-strong text-metadata-strong text-error">2 em atraso (#144 Sofia Lopes)</span>
+<span class="material-symbols-outlined text-[15px] text-error">warning</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">MAIOR INCIDÊNCIA</span>
+<span class="material-symbols-outlined text-[20px] text-primary-container">warning_amber</span>
+</div>
+<div class="flex items-baseline gap-2.5">
+<span class="font-headline-lg text-headline-lg font-bold text-primary-container">10.º A</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">7 ocorrências</span>
+</div>
+<div class="flex flex-col gap-0.5 pt-1">
+<span class="font-metadata text-metadata text-on-surface-variant truncate">Ciências Físicas e Biológicas</span>
+<span class="font-metadata-strong text-metadata-strong text-outline truncate">Motivo: telemóvel / pontualidade</span>
+</div>
+</div>
+</section>
+<!-- 3. GRELHA ANALÍTICA PRINCIPAL (LAYOUT 7 + 5) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+<!-- COLUNA ESQUERDA (7 COLUNAS): DISTRIBUIÇÃO & TABELA COMPARATIVA -->
+<div class="lg:col-span-7 flex flex-col gap-5">
+<!-- SECÇÃO A: DISTRIBUIÇÃO DE TIPOLOGIA DE INFRAÇÕES -->
+<section class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary-container">donut_small</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Distribuição de Tipologia de Infrações</h2>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">N = 28 REGISTOS</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+          Ponderação relativa com base nas disposições do Regime Disciplinar Escolar do ISPTEC.
+        </p>
+<!-- Barras proporcionais estilizadas -->
+<div class="flex flex-col gap-3.5 pt-1">
+<!-- Infração 1 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-body-default text-body-default">
+<span class="font-body-strong text-body-strong text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                Uso indevido de telemóvel / aparelhos eletrónicos
+              </span>
+<div class="flex items-center gap-3">
+<span class="font-metadata text-metadata text-on-surface-variant">12 casos</span>
+<span class="font-data-mono text-data-mono text-primary-container font-semibold">42.8%</span>
+</div>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 42.8%;"></div>
+</div>
+<span class="font-metadata text-metadata text-outline">Artigo 18.º, alínea b) · Infrações ligeiras e moderadas com retenção temporária</span>
+</div>
+<!-- Infração 2 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-body-default text-body-default">
+<span class="font-body-strong text-body-strong text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                Atrasos reiterados / Saídas antecipadas não autorizadas
+              </span>
+<div class="flex items-center gap-3">
+<span class="font-metadata text-metadata text-on-surface-variant">8 casos</span>
+<span class="font-data-mono text-data-mono text-secondary font-semibold">28.6%</span>
+</div>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 28.6%;"></div>
+</div>
+<span class="font-metadata text-metadata text-outline">Artigo 12.º · Incidência pontual nos primeiros tempos letivos (07:30–08:15)</span>
+</div>
+<!-- Infração 3 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-body-default text-body-default">
+<span class="font-body-strong text-body-strong text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+                Perturbação da aula / Desrespeito a instruções docentes
+              </span>
+<div class="flex items-center gap-3">
+<span class="font-metadata text-metadata text-on-surface-variant">5 casos</span>
+<span class="font-data-mono text-data-mono text-tertiary-container font-semibold">17.9%</span>
+</div>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 17.9%;"></div>
+</div>
+<span class="font-metadata text-metadata text-outline">Artigo 22.º · Encaminhamento obrigatório ao Coordenador de Turno</span>
+</div>
+<!-- Infração 4 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-body-default text-body-default">
+<span class="font-body-strong text-body-strong text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                Não comparência a apoio pedagógico / estudo obrigatório
+              </span>
+<div class="flex items-center gap-3">
+<span class="font-metadata text-metadata text-on-surface-variant">3 casos</span>
+<span class="font-data-mono text-data-mono text-outline font-semibold">10.7%</span>
+</div>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 10.7%;"></div>
+</div>
+<span class="font-metadata text-metadata text-outline">Artigo 15.º · Convocatória direta de encarregado de educação associada</span>
+</div>
+</div>
+</section>
+<!-- SECÇÃO B: TABELA COMPARATIVA DE TURMAS DO TURNO -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="p-5 flex items-center justify-between">
+<div class="flex flex-col gap-0.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Quadro Comparativo de Turmas</h2>
+<span class="font-metadata text-metadata text-on-surface-variant">Matriz ativa do Turno da Manhã · 6 turmas em acompanhamento</span>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-surface-container font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+            6 TURMAS · 148 ALUNOS
+          </span>
+</div>
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left font-body-default text-body-default">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+<th class="py-2.5 px-4" scope="col">TURMA</th>
+<th class="py-2.5 px-3" scope="col">ÁREA DE FORMAÇÃO</th>
+<th class="py-2.5 px-3 text-right" scope="col">ALUNOS</th>
+<th class="py-2.5 px-3 text-right" scope="col">OCORRÊNCIAS</th>
+<th class="py-2.5 px-3" scope="col">ESTADO DISCIPLINAR</th>
+<th class="py-2.5 px-3" scope="col">DIRETOR DE TURMA</th>
+<th class="py-2.5 px-4 text-right" scope="col">AÇÃO</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- 10.º A -->
+<tr class="hover:bg-surface-container-low/70 transition-colors">
+<td class="py-3 px-4 font-body-strong text-body-strong text-on-surface whitespace-nowrap">
+                  10.º A
+                </td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">
+                  Ciências Físicas e Biológicas
+                </td>
+<td class="py-3 px-3 text-right font-data-mono text-data-mono text-on-surface">
+                  26
+                </td>
+<td class="py-3 px-3 text-right font-data-mono text-data-mono text-primary-container font-bold">
+                  7
+                </td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-error-container text-on-error-container font-metadata-strong text-metadata-strong">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                    2 ativas (#147)
+                  </span>
+</td>
+<td class="py-3 px-3 text-on-surface whitespace-nowrap">
+                  Prof. Joaquim Baptista
+                </td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="h-7 px-2.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-metadata-strong text-metadata-strong transition-colors" type="button">
+                    Ver pauta
+                  </button>
+</td>
+</tr>
+<!-- 10.º B -->
+<tr class="hover:bg-surface-container-low/70 transition-colors">
+<td class="py-3 px-4 font-body-strong text-body-strong text-on-surface whitespace-nowrap">
+                  10.º B
+                </td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">
+                  Ciências Económicas e Jurídicas
+                </td>
+<td class="py-3 px-3 text-right font-data-mono text-data-mono text-on-surface">
+                  24
+                </td>
+<td class="py-3 px-3 text-right font-data-mono text-data-mono text-on-surface">
+                  5
+                </td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#FBE7E2] text-[#A61B1B] font-metadata-strong text-metadata-strong">
+<span class="w-1.5 h-1.5 rounded-full bg-[#A61B1B]"></span>
+                    1 advertência (#143)
+                  </span>
+</td>
+<td class="py-3 px-3 text-on-surface whitespace-nowrap">
+                  Prof.ª Helena dos Santos
+                </td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="h-7 px-2.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-metadata-strong text-metadata-strong transition-colors" type="button">
+                    Ver pauta
+                  </button>
+</td>
+</tr>
+<!-- 11.º B -->
+<tr class="hover:bg-surface-container-low/70 transition-colors">
+<td class="py-3 px-4 font-body-strong text-body-strong text-on-surface whitespace-nowrap">
+                  11.º B
+                </td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">
+                  Ciências Económicas e Jurídicas
+                </td>
+<td class="py-3 px-3 text-right font-data-mono text-data-mono text-on-surface">
+                  25
+                </td>
+<td class="py-3 px-3 text-right font-data-mono text-data-mono text-on-surface">
+                  2
+                </td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#E7F2EA] text-[#1F6B45] font-metadata-strong text-metadata-strong">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45]"></span>
+                    Situação regular
+                  </span>
+</td>
+<td class="py-3 px-3 text-on-surface whitespace-nowrap">
+                  Prof. Manuel Sebastião
+                </td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="h-7 px-2.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-metadata-strong text-metadata-strong transition-colors" type="button">
+                    Ver pauta
+                  </button>
+</td>
+</tr>
+<!-- 11.º C -->
+<tr class="hover:bg-surface-container-low/70 transition-colors">
+<td class="py-3 px-4 font-body-strong text-body-strong text-on-surface whitespace-nowrap">
+                  11.º C
+                </td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">
+                  Ciências Sociais
+                </td>
+<td class="py-3 px-3 text-right font-data-mono text-data-mono text-on-surface">
+                  23
+                </td>
+<td class="py-3 px-3 text-right font-data-mono text-data-mono text-on-surface">
+                  6
+                </td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-error-container text-on-error-container font-metadata-strong text-metadata-strong">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                    1 em atraso (#144)
+                  </span>
+</td>
+<td class="py-3 px-3 text-on-surface whitespace-nowrap">
+                  Prof.ª Rosa Mateus
+                </td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="h-7 px-2.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-metadata-strong text-metadata-strong transition-colors" type="button">
+                    Ver pauta
+                  </button>
+</td>
+</tr>
+<!-- 12.º A -->
+<tr class="hover:bg-surface-container-low/70 transition-colors">
+<td class="py-3 px-4 font-body-strong text-body-strong text-on-surface whitespace-nowrap">
+                  12.º A
+                </td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">
+                  Ciências Físicas e Biológicas
+                </td>
+<td class="py-3 px-3 text-right font-data-mono text-data-mono text-on-surface">
+                  25
+                </td>
+<td class="py-3 px-3 text-right font-data-mono text-data-mono text-on-surface">
+                  4
+                </td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#E7F2EA] text-[#1F6B45] font-metadata-strong text-metadata-strong">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45]"></span>
+                    Situação regular
+                  </span>
+</td>
+<td class="py-3 px-3 text-on-surface whitespace-nowrap">
+                  Prof. Carlos Banza
+                </td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="h-7 px-2.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-metadata-strong text-metadata-strong transition-colors" type="button">
+                    Ver pauta
+                  </button>
+</td>
+</tr>
+<!-- 12.º B -->
+<tr class="hover:bg-surface-container-low/70 transition-colors">
+<td class="py-3 px-4 font-body-strong text-body-strong text-on-surface whitespace-nowrap">
+                  12.º B
+                </td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">
+                  Ciências Sociais e Humanidades
+                </td>
+<td class="py-3 px-3 text-right font-data-mono text-data-mono text-on-surface">
+                  25
+                </td>
+<td class="py-3 px-3 text-right font-data-mono text-data-mono text-on-surface">
+                  4
+                </td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#E7F2EA] text-[#1F6B45] font-metadata-strong text-metadata-strong">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45]"></span>
+                    Situação regular
+                  </span>
+</td>
+<td class="py-3 px-3 text-on-surface whitespace-nowrap">
+                  Prof. António Ndala
+                </td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="h-7 px-2.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-metadata-strong text-metadata-strong transition-colors" type="button">
+                    Ver pauta
+                  </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- COLUNA DIREITA (5 COLUNAS): RELATÓRIOS OFICIAIS & EFICÁCIA DAS MEDIDAS -->
+<div class="lg:col-span-5 flex flex-col gap-5">
+<!-- SECÇÃO A: RELATÓRIOS OFICIAIS PRONTOS PARA EMISSÃO -->
+<section class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary-container">print</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Relatórios Oficiais Prontos</h2>
+</div>
+<span class="font-metadata text-metadata text-on-surface-variant">Modelos ISPTEC</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Relatório 1 -->
+<div class="p-3.5 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">calendar_view_week</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-body-strong text-on-surface truncate">Boletim Disciplinar Semanal</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Semana 48 · Gerado hoje às <span class="font-data-mono-sm text-data-mono-sm">08:00</span></span>
+</div>
+</div>
+<button class="h-8 px-3 rounded-md bg-primary-container text-on-primary hover:bg-primary font-body-strong text-[12px] flex items-center gap-1.5 transition-colors shrink-0" onclick="emitDocument('Boletim Disciplinar Semanal - Sem. 48')" type="button">
+<span class="material-symbols-outlined text-[15px]">download</span>
+<span>Emitir</span>
+</button>
+</div>
+<!-- Relatório 2 -->
+<div class="p-3.5 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">pending_actions</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-body-strong text-on-surface truncate">Medidas Pedagógicas em Atraso</span>
+<span class="font-metadata text-metadata text-error">2 casos pendentes de cumprimento</span>
+</div>
+</div>
+<button class="h-8 px-3 rounded-md bg-primary-container text-on-primary hover:bg-primary font-body-strong text-[12px] flex items-center gap-1.5 transition-colors shrink-0" onclick="emitDocument('Medidas Pedagógicas em Atraso')" type="button">
+<span class="material-symbols-outlined text-[15px]">download</span>
+<span>Emitir</span>
+</button>
+</div>
+<!-- Relatório 3 -->
+<div class="p-3.5 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-body-strong text-on-surface truncate">Mapa para Conselho de Disciplina</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Consolidado trimestral para homologação</span>
+</div>
+</div>
+<button class="h-8 px-3 rounded-md bg-primary-container text-on-primary hover:bg-primary font-body-strong text-[12px] flex items-center gap-1.5 transition-colors shrink-0" onclick="emitDocument('Mapa Consolidado Conselho de Disciplina')" type="button">
+<span class="material-symbols-outlined text-[15px]">download</span>
+<span>Emitir</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SECÇÃO B: RESUMO DE EFICÁCIA DAS MEDIDAS DISCIPLINARES -->
+<section class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">verified</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Eficácia das Medidas Disciplinares</h2>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">EXECUÇÃO</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+          Grau de cumprimento de reabilitação e acompanhamento pedagógico acordado com a Coordenação de Turno.
+        </p>
+<div class="flex flex-col gap-4 pt-1">
+<!-- Medida 1 -->
+<div class="flex flex-col gap-2 p-3 rounded-lg bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-body-strong text-body-strong text-on-surface">Advertências verbais registadas</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#E7F2EA] text-[#1F6B45] font-data-mono-sm text-data-mono-sm font-semibold">
+                100% CUMPRIDAS
+              </span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-[#1F6B45] rounded-full" style="width: 100%;"></div>
+</div>
+<div class="flex items-center justify-between font-metadata text-metadata text-on-surface-variant">
+<span>14 medidas aplicadas no trimestre</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface font-semibold">14 / 14</span>
+</div>
+</div>
+<!-- Medida 2 -->
+<div class="flex flex-col gap-2 p-3 rounded-lg bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-body-strong text-body-strong text-on-surface">Tarefas comunitárias (Biblioteca / Apoio)</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#E6EEF4] text-[#2F5D7C] font-data-mono-sm text-data-mono-sm font-semibold">
+                75% CONCLUÍDAS
+              </span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-[#2F5D7C] rounded-full" style="width: 75%;"></div>
+</div>
+<div class="flex items-center justify-between font-metadata text-metadata text-on-surface-variant">
+<span>8 aplicadas (6 concluídas, 2 em decurso)</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface font-semibold">6 / 8</span>
+</div>
+</div>
+<!-- Medida 3 -->
+<div class="flex flex-col gap-2 p-3 rounded-lg bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-body-strong text-body-strong text-on-surface">Audiências com encarregados de educação</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FBE7E2] text-[#A61B1B] font-data-mono-sm text-data-mono-sm font-semibold">
+                83.3% REALIZADAS
+              </span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 83.3%;"></div>
+</div>
+<div class="flex items-center justify-between font-metadata text-metadata text-on-surface-variant">
+<span>6 convocadas (5 realizadas, 1 pendente)</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface font-semibold">5 / 6</span>
+</div>
+</div>
+</div>
+<!-- Rodapé do Resumo -->
+<div class="pt-2 flex items-center justify-between">
+<div class="flex items-center gap-1.5 font-metadata text-metadata text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">verified_user</span>
+<span>Aprovado por Mayele da Cruz</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-outline">ISPTEC · CT-MANHÃ</span>
+</div>
+</section>
+</div>
+</div>
+<!-- NOTIFICAÇÃO TOAST PARA AÇÕES DE EXPORTAÇÃO -->
+<div class="fixed bottom-8 right-8 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-[#232323] text-surface-container-lowest px-4 py-3 rounded-xl shadow-lg" id="toastNotification">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]" id="toastIcon">check_circle</span>
+<span class="font-body-strong text-body-strong" id="toastMessage">Ficheiro gerado com sucesso.</span>
+</div>
+</div>
+<script>
+  (function() {
+    // Dropdown de período
+    const periodBtn = document.getElementById('periodBtn');
+    const periodDropdown = document.getElementById('periodDropdown');
+
+    if (periodBtn && periodDropdown) {
+      periodBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        periodDropdown.classList.toggle('hidden');
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!periodDropdown.contains(e.target) && !periodBtn.contains(e.target)) {
+          periodDropdown.classList.add('hidden');
+        }
+      });
+    }
+
+    // Sistema de feedback visual para botões de exportação e emissão
+    window.showToast = function(message, icon = 'check_circle') {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+
+      if (!toast) return;
+
+      toastMsg.textContent = message;
+      toastIcon.textContent = icon;
+
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(function() {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3500);
+    };
+
+    window.triggerExport = function(tipo) {
+      window.showToast('A compilar ' + tipo + ' do 1.º Trimestre... O download iniciará em instantes.');
+    };
+
+    window.emitDocument = function(nomeDocumento) {
+      window.showToast('A emitir «' + nomeDocumento + '» com carimbo institucional.', 'print');
+    };
+  })();
+</script></main></div></div></body></html>
