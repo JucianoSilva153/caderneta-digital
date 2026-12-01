@@ -9,14 +9,12 @@ build/
 .env
 .env.local
 .env.*.local
-*.local
 
 # Base de dados local
 *.db
 *.db-journal
 backend/prisma/dev.db
 backend/prisma/migrations/dev.db*
-backend/generated/
 
 # Sistema e editores
 .DS_Store
@@ -30,3 +28,5 @@ npm-debug.log*
 
 # Enunciado do laboratório (não faz parte do produto)
 docs/Lab02_*.pdf
+
+backend/generated/prisma
