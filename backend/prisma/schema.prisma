@@ -1,29 +1,280 @@
 // Modelo de dados — Caderneta Digital do Coordenador de Turno
-// Sprint 1: apenas o utilizador e o perfil. Os restantes modelos entram nas sprints 2-4.
-// SQLite para desenvolvimento local; para publicar, trocar provider para "postgresql".
+// Marcadores [CORRIGIDO] e [PENDENTE] identificam alterações alinhadas com docs/requisitos.md.
+// Sprint 1: autenticação inicial; os restantes módulos são suportados pelas entidades abaixo.
 
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../generated/prisma"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider = "postgresql"
 }
 
-enum Perfil {
+// [CORRIGIDO] Perfis alinhados com os nomes dos requisitos RF-01 a RF-03.
+enum UserType {
   ADMIN
   COORDENADOR
   FUNCIONARIO
 }
 
-model Utilizador {
-  id           String   @id @default(cuid())
-  nome         String
-  email        String   @unique
-  palavraPasse String // hash bcrypt — nunca em texto simples
-  perfil       Perfil   @default(FUNCIONARIO)
-  ativo        Boolean  @default(true)
-  criadoEm     DateTime @default(now())
-  atualizadoEm DateTime @updatedAt
+// [CORRIGIDO] Utilizador com perfis coerentes e relações dos módulos obrigatórios.
+model User {
+  id                  String         @id @default(uuid()) @db.Uuid
+  name                String
+  email               String         @unique
+  passwordHash        String
+  // [CORRIGIDO] Perfil padrão alinhado com os atores documentados.
+  profile             UserType       @default(FUNCIONARIO)
+  active              Boolean        @default(true)
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  incidentsRegistered Incident[]     @relation("IncidentRegisteredBy")
+  incidentsCanceled   Incident[]     @relation("IncidentCanceledBy")
+  measuresRegistered  Measure[]
+  incidents           Incident[]
+  contacts            Contact[]
+  meetingsRegistered  Meeting[]      @relation("MeetingRegisteredBy")
+  measureAudits       MeasureAudit[]
+}
+
+// [CORRIGIDO] Estrutura de turma completa para RF-04 a RF-07.
+model Class {
+  id           String @id @default(uuid()) @db.Uuid
+  name         String
+  academicYear String
+  gradeId      String @db.Uuid
+  shiftId      String @db.Uuid
+
+  grade            Grade             @relation(fields: [gradeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  shift            Shift             @relation(fields: [shiftId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  students         Student[]
+  incidentStudents IncidentStudent[]
+
+  @@unique([name, academicYear, gradeId, shiftId]) // ?? Faz sentido adicionar academicYear? 
+}
+
+model Grade {
+  id       String @id @default(uuid()) @db.Uuid
+  name     String
+  courseId String @db.Uuid
+
+  course  Course  @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  classes Class[]
+
+  @@unique([id, name, courseId])
+}
+
+model Course {
+  id     String  @id @default(uuid()) @db.Uuid
+  name   String
+  grades Grade[]
+
+  @@unique([name])
+}
+
+model Shift {
+  id      String  @id @default(uuid()) @db.Uuid
+  name    String
+  classes Class[]
+
+  @@unique([name])
+}
+
+model Student {
+  id            String   @id @default(uuid()) @db.Uuid
+  processNumber String   @unique
+  classId       String   @db.Uuid
+  name          String
+  birthYear     String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  class            Class             @relation(fields: [classId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  studentParents   StudentParent[]
+  incidentStudents IncidentStudent[]
+}
+
+model Parent {
+  id             String          @id @default(uuid()) @db.Uuid
+  name           String
+  phone          String
+  email          String
+  studentParents StudentParent[]
+  meetings       Meeting[]
+}
+
+model StudentParent {
+  studentId    String @db.Uuid
+  parentId     String @db.Uuid
+  relationship String
+
+  student  Student   @relation(fields: [studentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  parent   Parent    @relation(fields: [parentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  contacts Contact[]
+
+  @@id([studentId, parentId])
+}
+
+enum IncidentStatus {
+  PENDING
+  RESOLVED
+  REJECTED
+}
+
+enum IncidentSeverity {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum IncidentRole {
+  SUSPECT
+  VICTIM
+  WITNESS
+}
+
+model Incident {
+  id               String            @id @default(uuid()) @db.Uuid
+  description      String
+  date             DateTime          @default(now())
+  local            String
+  severity         IncidentSeverity
+  status           IncidentStatus
+  registeredBy     String            @db.Uuid
+  canceled         Boolean           @default(false)
+  canceledReason   String?
+  canceledBy       String?           @db.Uuid
+  canceledAt       DateTime?
+  updatedAt        DateTime          @updatedAt
+  incidentStudents IncidentStudent[]
+  witnesses        Witness[]
+  userId           String?           @db.Uuid
+
+  registeredByUser User  @relation("IncidentRegisteredBy", fields: [registeredBy], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  canceledByUser   User? @relation("IncidentCanceledBy", fields: [canceledBy], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  user             User? @relation(fields: [userId], references: [id])
+
+  @@index([date])
+}
+
+// [CORRIGIDO] Relacionamento muitos-para-muitos entre incidentes e alunos (RF-11).
+model IncidentStudent {
+  id         String       @id @default(uuid()) @db.Uuid
+  incidentId String       @db.Uuid
+  studentId  String       @db.Uuid
+  classId    String       @db.Uuid
+  role       IncidentRole
+  measures   Measure[]
+
+  incident        Incident @relation(fields: [incidentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  student         Student  @relation(fields: [studentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  classAtIncident Class    @relation(fields: [classId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([incidentId, studentId])
+  @@index([studentId, incidentId])
+}
+
+enum WitnessBond {
+  PARENT
+  TEACHER
+  STUDENT
+  OTHER
+}
+
+// [CORRIGIDO] Testemunha separada dos alunos envolvidos (RF-12).
+model Witness {
+  id         String      @id @default(uuid()) @db.Uuid
+  name       String
+  incidentId String      @db.Uuid
+  bond       WitnessBond
+
+  incident Incident @relation(fields: [incidentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+}
+
+enum MeasureState {
+  PENDING
+  FULFILLED
+  UNFULFILLED
+}
+
+// Medida ligada à ocorrência/aluno e com prazo para identificar atraso (RF-14, RF-15, RF-22).
+model Measure {
+  id                String         @id @default(uuid()) @db.Uuid
+  incidentId        String         @db.Uuid
+  studentId         String         @db.Uuid
+  registeredBy      String         @db.Uuid
+  description       String
+  observation       String?
+  state             MeasureState   @default(PENDING)
+  date              DateTime       @default(now())
+  dueDate           DateTime?
+  dateOfFulfillment DateTime?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  measureAudits     MeasureAudit[]
+
+  incidentStudent IncidentStudent @relation(fields: [incidentId, studentId], references: [incidentId, studentId], onDelete: Restrict, onUpdate: Cascade)
+  user            User            @relation(fields: [registeredBy], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([studentId, state, dueDate])
+}
+
+model MeasureAudit {
+  id            String        @id @default(uuid()) @db.Uuid
+  measureId     String        @db.Uuid
+  actorId       String        @db.Uuid
+  previousState MeasureState?
+  newState      MeasureState
+  changedAt     DateTime      @default(now())
+  reason        String?
+
+  measure Measure @relation(fields: [measureId], references: [id], onDelete: Restrict)
+  actor   User    @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([measureId, changedAt])
+}
+
+enum ContactMethod {
+  PHONE
+  EMAIL
+  IN_PERSON
+  OTHER
+}
+
+model Contact {
+  id           String        @id @default(uuid()) @db.Uuid
+  date         DateTime      @default(now())
+  method       ContactMethod
+  result       String
+  registeredBy String        @db.Uuid
+  studentId    String        @db.Uuid
+  parentId     String        @db.Uuid
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  studentParent StudentParent @relation(fields: [studentId, parentId], references: [studentId, parentId], onDelete: Restrict, onUpdate: Cascade)
+  user          User          @relation(fields: [registeredBy], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([studentId, date])
+  @@index([parentId, date])
+}
+
+enum MeetingStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELED
+}
+
+model Meeting {
+  id           String        @id @default(uuid()) @db.Uuid
+  date         DateTime
+  status       MeetingStatus @default(SCHEDULED)
+  parentId     String        @db.Uuid
+  registeredBy String        @db.Uuid
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  registeredByUser User   @relation("MeetingRegisteredBy", fields: [registeredBy], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  parent           Parent @relation(fields: [parentId], references: [id])
 }
