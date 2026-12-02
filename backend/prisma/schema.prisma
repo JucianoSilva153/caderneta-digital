@@ -25,7 +25,7 @@ model User {
   email               String         @unique
   passwordHash        String
   // [CORRIGIDO] Perfil padrão alinhado com os atores documentados.
-  profile             UserType       @default(EMPLOYEE)
+  userType            UserType       @default(EMPLOYEE)
   active              Boolean        @default(true)
   createdAt           DateTime       @default(now())
   updatedAt           DateTime       @updatedAt

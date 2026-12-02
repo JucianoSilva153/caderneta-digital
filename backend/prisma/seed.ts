@@ -1,7 +1,8 @@
 import 'dotenv/config';
-import argon2 from 'argon2';
+import { argon2id } from 'hash-wasm';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient, UserType } from '../generated/prisma/client.js';
+import { PasswordService } from '../src/user/password.service.js';
 
 async function main() {
   const url = process.env.DATABASE_URL;
@@ -18,9 +19,10 @@ async function main() {
   const prisma = new PrismaClient({
     adapter: new PrismaPg({ connectionString: url }),
   });
+  const passwordService = new PasswordService();
 
   try {
-    const passwordHash = await argon2.hash(password);
+    const passwordHash = await passwordService.hash(password);
 
     const user = await prisma.user.upsert({
       where: { email },
@@ -34,7 +36,7 @@ async function main() {
       },
     });
 
-    console.log(`Seed ok: ${user.email} (${user.profile})`);
+    console.log(`Seed ok: ${user.email} (${user.userType})`);
   } finally {
     await prisma.$disconnect();
   }
