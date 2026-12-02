@@ -7,9 +7,9 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { Request } from 'express';
-import { UserType } from '../../../generated/prisma/enums.js';
-import { AuthTokenPayload } from './auth-token-payload.js';
-import { ROLES_KEY } from '../decorators/roles.decorator.js';
+import { UserType } from '../../../../generated/prisma/enums.js';
+import type { AuthTokenPayload } from './auth-token-payload.js';
+import { ROLES_KEY } from '../../../user/decorators/roles.decorator.js';
 
 type AuthenticatedRequest = Request & { user?: AuthTokenPayload };
 

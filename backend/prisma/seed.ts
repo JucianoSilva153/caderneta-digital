@@ -2,7 +2,7 @@ import 'dotenv/config';
 import { argon2id } from 'hash-wasm';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient, UserType } from '../generated/prisma/client.js';
-import { PasswordService } from '../src/user/password.service.js';
+import { PasswordService } from '../src/security/password/password.service.js';
 
 async function main() {
   const url = process.env.DATABASE_URL;

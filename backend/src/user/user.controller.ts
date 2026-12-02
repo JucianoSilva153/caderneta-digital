@@ -11,8 +11,8 @@ import { UserService } from './user.service.js';
 import { UserResponseDto } from './dtos/user-response.dto.js';
 import { UserType } from '../../generated/prisma/enums.js';
 import { CreateUserDto } from './dtos/create-user.dto.js';
-import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
-import { RolesGuard } from './guards/roles.guard.js';
+import { JwtAuthGuard } from '../security/jwt/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../security/jwt/guards/roles.guard.js';
 import { Roles } from './decorators/roles.decorator.js';
 
 @Controller('users')

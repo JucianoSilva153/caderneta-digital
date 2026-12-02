@@ -3,7 +3,7 @@ import { CreateUserDto } from './dtos/create-user.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import { UserResponseDto } from './dtos/user-response.dto.js';
-import { PasswordService } from './password.service.js';
+import { PasswordService } from '../security/password/password.service.js';
 
 @Injectable()
 export class UserService {

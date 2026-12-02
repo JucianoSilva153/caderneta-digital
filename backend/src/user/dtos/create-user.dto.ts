@@ -4,8 +4,6 @@ import {
   IsNotEmpty,
   IsString,
   MinLength,
-  Matches,
-  IsBoolean,
   IsEnum,
 } from 'class-validator';
 import { UserType } from '../../../generated/prisma/enums.js';
@@ -18,7 +16,7 @@ export class CreateUserDto {
   @IsString()
   @IsNotEmpty()
   @IsEmail()
-  @Transform(({ value }) => value.toLowerCase())
+  @Transform(({ value }) => value.toLowerCase().trim())
   email: string;
 
   @IsString()

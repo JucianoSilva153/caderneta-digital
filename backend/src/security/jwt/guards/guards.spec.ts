@@ -6,7 +6,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { Reflector } from '@nestjs/core';
 import { describe, expect, it, vi } from 'vitest';
-import { UserType } from '../../../generated/prisma/enums.js';
+import { UserType } from '../../../../generated/prisma/enums.js';
 import { AuthTokenPayload } from './auth-token-payload.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
 import { RolesGuard } from './roles.guard.js';
@@ -20,7 +20,7 @@ const makeContext = (request: object): ExecutionContext =>
     getClass: () => undefined,
   }) as unknown as ExecutionContext;
 
-describe('user authorization guards', () => {
+describe('security authorization guards', () => {
   it('rejects requests without a bearer token', async () => {
     const guard = new JwtAuthGuard({
       verifyAsync: vi.fn(),
@@ -35,6 +35,8 @@ describe('user authorization guards', () => {
     const request = { headers: { authorization: 'Bearer valid-token' } };
     const payload: AuthTokenPayload = {
       sub: 'user-id',
+      id: 'user-id',
+      email: 'user@example.com',
       userType: UserType.ADMIN,
       exp: Math.floor(Date.now() / 1000) + 60,
     };
@@ -56,6 +58,8 @@ describe('user authorization guards', () => {
         makeContext({
           user: {
             sub: 'user-id',
+            id: 'user-id',
+            email: 'user@example.com',
             userType: UserType.EMPLOYEE,
             exp: Math.floor(Date.now() / 1000) + 60,
           },
