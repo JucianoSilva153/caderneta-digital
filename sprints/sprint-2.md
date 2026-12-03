@@ -96,7 +96,7 @@ backend; S2-04 bloqueia S2-05, S2-06, S2-07 e S2-09.
 **Pimba (Developer)**
 - Fiz: fechar S2-04 e correr a migração.
 - Vou fazer: sem novas actividades 
-- Impedimentos: Atraso na actividade S2-03 impossibilitando o avanço da respectiva actividade.
+- Impedimentos: nenhum.
 
 **Mayele (Developer)**
 - Fiz: S2-08 — três ecrãs no Stitch (login, painel, ficha do aluno)atribuídas neste dia.
