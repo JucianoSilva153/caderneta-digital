@@ -94,9 +94,9 @@ backend; S2-04 bloqueia S2-05, S2-06, S2-07 e S2-09.
 ### 01/12/2026
 
 **Pimba (Developer)**
-- Fiz: fechar S2-04 e correr a migração, S2-05 -> Registo de utilizadores com palavra-passe protegida, S2-06 -> Login com JWT, S2-07 -> Controlo de acesso por perfil.
+- Fiz: fechar S2-04 e correr a migração.
 - Vou fazer: sem novas actividades 
-- Impedimentos: Atraso na actividade S2-03 impossibilitando o avanço da respectiva actividade.
+- Impedimentos: nenhum.
 
 **Mayele (Developer)**
 - Fiz: S2-08 — três ecrãs no Stitch (login, painel, ficha do aluno)atribuídas neste dia.
