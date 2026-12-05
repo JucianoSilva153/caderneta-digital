@@ -116,12 +116,18 @@ backend; S2-04 bloqueia S2-05, S2-06, S2-07 e S2-09.
 
 ### Contribuições e revisões
 
-| Membro | Contribuição| Revisões  |
+> **Correção de 05/12/2026 (Juciano, PO):** a tabela anterior punha na coluna «Revisões»
+> os PRs da própria pessoa e atribuía ao Mayele o PR #1, que é do Yuri. A tabela abaixo foi
+> refeita com os dados reais do GitHub — autor de cada PR e revisões submetidas em PRs de
+> outros membros. Correção feita pelo Juciano para acelerar o fecho do registo; o SM valida
+> e assume o documento.
+
+| Membro | Contribuição (PRs próprios) | Revisões feitas (PRs de outros membros) |
 |---|---|---|
-| Juciano| S2-01 e S2-02 | https://github.com/JucianoSilva153/caderneta-digital/pull/27 e https://github.com/JucianoSilva153/caderneta-digital/pull/28 |
-| Yuri   | S2-03 e S2-10 | https://github.com/JucianoSilva153/caderneta-digital/pull/29 e https://github.com/JucianoSilva153/caderneta-digital/pull/35 |
-| Pimba  | S2-04 | https://github.com/JucianoSilva153/caderneta-digital/pull/33 |
-| Mayele | S2-08 | https://github.com/JucianoSilva153/caderneta-digital/pull/1 |
+| Juciano | [#27](https://github.com/JucianoSilva153/caderneta-digital/pull/27) S2-01 requisitos · [#28](https://github.com/JucianoSilva153/caderneta-digital/pull/28) S2-02 histórias | [#29](https://github.com/JucianoSilva153/caderneta-digital/pull/29) alterações pedidas · [#31](https://github.com/JucianoSilva153/caderneta-digital/pull/31) alterações pedidas · [#32](https://github.com/JucianoSilva153/caderneta-digital/pull/32) comentário · [#33](https://github.com/JucianoSilva153/caderneta-digital/pull/33) aprovado · [#34](https://github.com/JucianoSilva153/caderneta-digital/pull/34) aprovado |
+| Yuri | [#29](https://github.com/JucianoSilva153/caderneta-digital/pull/29) S2-03 casos de uso · [#35](https://github.com/JucianoSilva153/caderneta-digital/pull/35) S2-10 registo da sprint | [#27](https://github.com/JucianoSilva153/caderneta-digital/pull/27) aprovado · [#28](https://github.com/JucianoSilva153/caderneta-digital/pull/28) aprovado |
+| Pimba | [#32](https://github.com/JucianoSilva153/caderneta-digital/pull/32) aplicação inicial e modelo de dados · [#33](https://github.com/JucianoSilva153/caderneta-digital/pull/33) refinamento do modelo e dados iniciais | [#29](https://github.com/JucianoSilva153/caderneta-digital/pull/29) 3 comentários |
+| Mayele | [#31](https://github.com/JucianoSilva153/caderneta-digital/pull/31) protótipo validado (merge na `devMayele`) · [#34](https://github.com/JucianoSilva153/caderneta-digital/pull/34) protótipo integrado na `main` (8 ecrãs) | [#35](https://github.com/JucianoSilva153/caderneta-digital/pull/35) alterações pedidas → aprovado |
 
 
 ### Acções de melhoria para a Sprint 3
