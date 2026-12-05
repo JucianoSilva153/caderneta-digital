@@ -66,10 +66,16 @@ decoradores `@Public` e `@Profile`, e 244 linhas de teste e2e. **Sem revisão hu
 data; o único comentário é do bot do Copilot. A issue #18 foi fechada às 17:53 de 05/12, **três
 minutos antes** de o PR ser aberto às 17:56.
 
-### PR #37 — correção do registo da Sprint 2 (aberto)
+### PR #37 — correção do registo da Sprint 2 (mergeado a 05/12)
 
 O Yuri corrige a daily do Pimba de 01/12 no `sprint-2.md`: retira a afirmação de que S2-05,
-S2-06 e S2-07 ficaram fechadas nesse dia e o impedimento que já não existia.
+S2-06 e S2-07 ficaram fechadas nesse dia e o impedimento que já não existia. O Juciano reviu,
+aprovou e mergeou.
+
+### PR #39 — seed, setup e registos (aberto, aprovado pelo SM)
+
+O Juciano corrige o seed e o arranque com PostgreSQL e atualiza os registos da S2 e da S3
+(detalhe abaixo). O Yuri aprovou a 05/12; falta a revisão do Pimba.
 
 ### Correção do arranque — Juciano (05/12)
 
@@ -108,13 +114,13 @@ merge na `main`.
 
 | Membro | Contribuição na Sprint 3 | Revisão na Sprint 3 |
 |---|---|---|
-| Juciano | Correção do seed/setup, correção da tabela do `sprint-2.md` e rascunho deste registo | — |
-| Yuri | PR #37 — correção do registo da Sprint 2 | — |
-| Pimba | Tarefas transportadas da S2 e executadas na S3: S2-05/#16 e S2-06/#17 (PR #36, mergeado a 03/12) e S2-07/#18 (PR #38, aberto a 05/12) | — |
+| Juciano | Correção do seed/setup (PR #39), correção da tabela do `sprint-2.md` e rascunho deste registo | #37 aprovado |
+| Yuri | PR #37 — correção do registo da S2 (mergeado a 05/12) | #39 aprovado |
+| Pimba | Tarefas transportadas da S2 e executadas na S3: S2-05/#16 e S2-06/#17 (PR #36, mergeado a 03/12) e S2-07/#18 (PR #38, aberto a 05/12) | — (revisão pedida no #39) |
 | Mayele | — (S3-09 / #20 não iniciado) | #36 aprovado |
 
-**Critério de revisão cruzada.** À data de 05/12, só o Mayele tem revisão registada na Sprint 3.
-Juciano, Yuri e Pimba não reviram PRs de outros membros nesta sprint.
+**Critério de revisão cruzada.** Mayele (#36), Juciano (#37) e Yuri (#39) têm revisão registada
+na Sprint 3. Falta o Pimba, que tem revisão pedida no PR #39.
 
 ## Medidas de fluxo (Sprint 3)
 
@@ -123,7 +129,7 @@ Juciano, Yuri e Pimba não reviram PRs de outros membros nesta sprint.
 | **WIP máximo** | não medido | O quadro não foi atualizado com os itens da Sprint 3; não há dados para medir. |
 | **Débito** | 2 itens concluídos (#16, #17) | Ambos fechados no merge do PR #36. A #18 foi fechada antes da integração e não conta como concluída. |
 | **Idade do item mais antigo em curso** | ≥ 4 dias (#20) | Aberta na Sprint 2 e ainda sem trabalho iniciado. |
-| **Tempo de ciclo** | 36 h (PR #36) | Aberto a 02/12 às 09:23, mergeado a 03/12 às 21:29. #37 e #38 continuam abertos. |
+| **Tempo de ciclo** | 36 h (PR #36) | Aberto a 02/12 às 09:23, mergeado a 03/12 às 21:29. O #37 foi mergeado a 05/12; o #38 continua aberto. |
 
 **Interpretação honesta.** Os números descrevem dois PRs, não uma sprint com fluxo medido. O
 WIP não é zero: é desconhecido, porque o quadro não foi mantido.
