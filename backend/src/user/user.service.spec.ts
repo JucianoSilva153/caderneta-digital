@@ -168,7 +168,6 @@ describe('UserService', () => {
           id: true,
           name: true,
           email: true,
-          phone: true,
           userType: true,
         },
       });
