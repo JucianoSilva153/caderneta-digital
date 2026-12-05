@@ -10,8 +10,12 @@
 ## Objectivo da Sprint 3
 
 Concluir o que ficou aberto na Sprint 2 — registo, login com JWT e controlo de acesso por
-perfil (S2-05, S2-06, S2-07) — e iniciar o Módulo 2 (turmas e alunos), que a Sprint 2
-transferiu. O ecrã de login ligado à API (S3-09) ficou como último passo da autenticação.
+perfil (#16, #17 e #18) — e iniciar o Módulo 2 (turmas e alunos), que a Sprint 2 transferiu.
+O ecrã de login ligado à API (S3-09) ficou como último passo da autenticação.
+
+As três issues mantêm o identificador `S2-xx` porque nasceram e foram planeadas na Sprint 2,
+mas **não ficaram concluídas até 01/12**. Foram transportadas para a S3, e foi no período desta
+sprint (02–05/12) que o Pimba as executou. O prefixo é histórico; o trabalho é da Sprint 3.
 
 ## Planeamento
 
@@ -19,14 +23,18 @@ transferiu. O ecrã de login ligado à API (S3-09) ficou como último passo da a
 para a Sprint 3 foi a #20 (`S3-09`). A tabela abaixo reconstrói o que estava comprometido, a
 partir do registo da Sprint 2 e do estado real das issues.
 
-| Item | Responsável | Estado a 05/12 |
-|---|---|---|
-| S2-05 (#16) Registo de utilizadores | Pimba | Concluído — PR #36, merge a 03/12 |
-| S2-06 (#17) Login com JWT | Pimba | Concluído — PR #36, merge a 03/12 |
-| S2-07 (#18) Controlo de acesso por perfil | Pimba | Em curso — PR #38 aberto |
-| S3-09 (#20) Ecrã de login ligado à API | Mayele | Não iniciado |
-| Módulo 2 — Turmas e alunos (épico #23) | Pimba / Mayele | Não iniciado |
-| Registo da Sprint 3 | Yuri | Este documento |
+| Item | Origem | Responsável | Execução na Sprint 3 |
+|---|---|---|---|
+| S2-05 (#16) Registo de utilizadores | Transportado da S2 | Pimba | **Concluído na S3** — commits de 02/12; PR #36 mergeado a 03/12 |
+| S2-06 (#17) Login com JWT | Transportado da S2 | Pimba | **Concluído na S3** — commits de 02/12; PR #36 mergeado a 03/12 |
+| S2-07 (#18) Controlo de acesso por perfil | Transportado da S2 | Pimba | **Em curso na S3** — PR #38 aberto a 05/12 |
+| S3-09 (#20) Ecrã de login ligado à API | Planeado para a S3 | Mayele | Não iniciado |
+| Módulo 2 — Turmas e alunos (épico #23) | Transferido da S2 | Pimba / Mayele | Não iniciado |
+| Registo da Sprint 3 | S3 | Yuri | Este documento |
+
+**Leitura da tabela.** As três primeiras linhas são as tarefas que o Pimba fez no período da
+Sprint 3. Não são trabalho da Sprint 2: a S2 fechou a 01/12 e deixou-as por terminar. O
+identificador `S2-xx` só diz de onde vieram.
 
 ## Reuniões diárias
 
@@ -44,13 +52,16 @@ commits e nos PRs, mas o evento não foi registado no próprio dia, como o `proc
 
 ### PR #36 — autenticação e utilizadores (merge a 03/12, 21:29)
 
-5 commits do Pimba, +1710/−82 em 35 ficheiros. Registo de utilizadores, login com JWT, gestão
-de utilizadores e palavra-passe em **argon2id** (`hash-wasm`, 3 iterações, 19 MiB, salt de 16
-bytes). Inclui 5 ficheiros de testes (`auth`, `user`, guards). Fecha as issues #16 e #17.
+Item transportado da Sprint 2 e executado na Sprint 3: os 5 commits do Pimba são de **02/12**
+(08:25–17:17), o primeiro dia da S3. +1710/−82 em 35 ficheiros. Registo de utilizadores, login
+com JWT, gestão de utilizadores e palavra-passe em **argon2id** (`hash-wasm`, 3 iterações,
+19 MiB, salt de 16 bytes). Inclui 5 ficheiros de testes (`auth`, `user`, guards). Fecha as
+issues #16 e #17.
 
 ### PR #38 — controlo de acesso por perfil (aberto)
 
-+568/−74 em 12 ficheiros: guards globais com `APP_GUARD` (JWT primeiro, perfis depois),
+Item transportado da Sprint 2 e executado na Sprint 3 (commit de 05/12). +568/−74 em 12
+ficheiros: guards globais com `APP_GUARD` (JWT primeiro, perfis depois),
 decoradores `@Public` e `@Profile`, e 244 linhas de teste e2e. **Sem revisão humana** até à
 data; o único comentário é do bot do Copilot. A issue #18 foi fechada às 17:53 de 05/12, **três
 minutos antes** de o PR ser aberto às 17:56.
@@ -99,7 +110,7 @@ merge na `main`.
 |---|---|---|
 | Juciano | Correção do seed/setup, correção da tabela do `sprint-2.md` e rascunho deste registo | — |
 | Yuri | PR #37 — correção do registo da Sprint 2 | — |
-| Pimba | PR #36 (mergeado) e PR #38 (aberto) | — |
+| Pimba | Tarefas transportadas da S2 e executadas na S3: S2-05/#16 e S2-06/#17 (PR #36, mergeado a 03/12) e S2-07/#18 (PR #38, aberto a 05/12) | — |
 | Mayele | — (S3-09 / #20 não iniciado) | #36 aprovado |
 
 **Critério de revisão cruzada.** À data de 05/12, só o Mayele tem revisão registada na Sprint 3.
