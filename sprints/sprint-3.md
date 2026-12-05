@@ -11,11 +11,16 @@
 
 Concluir o que ficou aberto na Sprint 2 — registo, login com JWT e controlo de acesso por
 perfil (#16, #17 e #18) — e iniciar o Módulo 2 (turmas e alunos), que a Sprint 2 transferiu.
-O ecrã de login ligado à API (S3-09) ficou como último passo da autenticação.
+O ecrã de login ligado à API (S3-09) chegou a ser equacionado para fechar a autenticação, mas
+foi **cortado a 05/12** e passou para a Sprint 4.
 
 As três issues mantêm o identificador `S2-xx` porque nasceram e foram planeadas na Sprint 2,
 mas **não ficaram concluídas até 01/12**. Foram transportadas para a S3, e foi no período desta
 sprint (02–05/12) que o Pimba as executou. O prefixo é histórico; o trabalho é da Sprint 3.
+
+**Corte de âmbito (05/12).** O #20 não entra na Sprint 3: passa para a Sprint 4. Consequência
+assumida: a autenticação fica funcional na API, mas não é ponta a ponta; e o Mayele fica sem
+contribuição nesta sprint.
 
 ## Planeamento
 
@@ -28,7 +33,7 @@ partir do registo da Sprint 2 e do estado real das issues.
 | S2-05 (#16) Registo de utilizadores | Transportado da S2 | Pimba | **Concluído na S3** — commits de 02/12; PR #36 mergeado a 03/12 |
 | S2-06 (#17) Login com JWT | Transportado da S2 | Pimba | **Concluído na S3** — commits de 02/12; PR #36 mergeado a 03/12 |
 | S2-07 (#18) Controlo de acesso por perfil | Transportado da S2 | Pimba | **Em curso na S3** — PR #38 aberto a 05/12 |
-| S3-09 (#20) Ecrã de login ligado à API | Planeado para a S3 | Mayele | Não iniciado |
+| S3-09 (#20) Ecrã de login ligado à API | Planeado para a S3, cortado a 05/12 | Mayele | Não iniciado — transferido para a S4 |
 | Módulo 2 — Turmas e alunos (épico #23) | Transferido da S2 | Pimba / Mayele | Não iniciado |
 | Registo da Sprint 3 | S3 | Yuri | Este documento |
 
@@ -93,8 +98,8 @@ era demonstrável.
 
 **Demonstração possível.** Pela API, o login com a conta criada pelo seed devolve `accessToken`
 e credenciais erradas devolvem 401. No frontend, o `Login.tsx` continua estático — **a
-autenticação não é ponta a ponta**. Turmas, alunos, ocorrências, medidas e histórico não têm
-código.
+autenticação não é ponta a ponta**, porque o #20 foi cortado para a S4. Turmas, alunos,
+ocorrências, medidas e histórico não têm código.
 
 **Retorno do coordenador de turno.** Não há retorno registado; o PO representa-o, como o
 enunciado permite.
@@ -121,10 +126,12 @@ merge na `main`.
 | Juciano | Correção do seed/setup (PR #39), correção da tabela do `sprint-2.md` e rascunho deste registo | #37 aprovado |
 | Yuri | PR #37 — correção do registo da S2 (mergeado a 05/12) | #39 aprovado |
 | Pimba | Tarefas transportadas da S2 e executadas na S3: S2-05/#16 e S2-06/#17 (PR #36, mergeado a 03/12) e S2-07/#18 (PR #38, aberto a 05/12) | — (revisão pedida no #39) |
-| Mayele | — (S3-09 / #20 não iniciado) | #36 aprovado |
+| Mayele | — (o #20 foi cortado para a S4) | #36 aprovado |
 
-**Critério de revisão cruzada.** Mayele (#36), Juciano (#37) e Yuri (#39) têm revisão registada
-na Sprint 3. Falta o Pimba, que tem revisão pedida no PR #39.
+**Critérios por membro.** Juciano e Yuri têm contribuição e revisão na S3. O Mayele tem a
+revisão do #36, mas **não tem contribuição** — o #20 passou para a S4. O Pimba tem contribuição
+(#36 e #38), mas **não tem revisão** — o #39 foi mergeado sem a revisão que lhe foi pedida.
+São os dois critérios em falta.
 
 ## Medidas de fluxo (Sprint 3)
 
@@ -141,7 +148,7 @@ WIP não é zero: é desconhecido, porque o quadro não foi mantido.
 ## Pendências para a Sprint 4
 
 - Rever e mergear o PR #38 (controlo de acesso) — sem revisão humana.
-- S3-09 (#20): ligar o `Login.tsx` à API.
+- S3-09 (#20): ligar o `Login.tsx` à API — cortado da S3 a 05/12.
 - Módulo 2 (turmas e alunos) — bloqueia ocorrências, medidas e histórico.
 - Módulos 3, 4 e 5 — por começar. Entrega final a 13/12/2026.
 
