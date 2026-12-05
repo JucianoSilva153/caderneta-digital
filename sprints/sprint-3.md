@@ -77,6 +77,10 @@ aprovou e mergeou.
 O Juciano corrige o seed e o arranque com PostgreSQL e atualiza os registos da S2 e da S3
 (detalhe abaixo). O Yuri aprovou a 05/12; falta a revisão do Pimba.
 
+Num clone limpo (pasta sem `#` no caminho), `npm ci` + `prisma generate` + `npm test` passam
+(5 ficheiros, 22 testes) e `tsc --noEmit` não devolve erros. Nesta pasta (`Lab #2`) os testes
+não arrancam por causa do `#`, como o README já avisa.
+
 ### Correção do arranque — Juciano (05/12)
 
 O seed não corria (`role` em vez de `userType`, `phone` inexistente), não havia script `seed`,
