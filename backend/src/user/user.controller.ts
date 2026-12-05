@@ -3,7 +3,6 @@ import {
   Get,
   Post,
   Body,
-  UseGuards,
   HttpCode,
   HttpStatus,
 } from '@nestjs/common';
@@ -11,17 +10,19 @@ import { UserService } from './user.service.js';
 import { UserResponseDto } from './dtos/user-response.dto.js';
 import { UserType } from '../../generated/prisma/enums.js';
 import { CreateUserDto } from './dtos/create-user.dto.js';
-import { JwtAuthGuard } from '../security/jwt/guards/jwt-auth.guard.js';
-import { RolesGuard } from '../security/jwt/guards/roles.guard.js';
-import { Roles } from './decorators/roles.decorator.js';
+import { Profile } from '../security/jwt/decorators/profiles.decorator.js';
 
+/**
+ * Rotas protegidas por guards globais (JWT + Perfis).
+ * - POST /users: apenas ADMIN
+ * - GET /users: ADMIN e COORDINATOR
+ */
 @Controller('users')
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Post()
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(UserType.ADMIN)
+  @Profile(UserType.ADMIN)
   @HttpCode(HttpStatus.CREATED)
   async createUser(
     @Body() createUserDto: CreateUserDto,
@@ -30,8 +31,7 @@ export class UserController {
   }
 
   @Get()
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(UserType.ADMIN)
+  @Profile(UserType.ADMIN, UserType.COORDINATOR)
   listAllUsers(): Promise<UserResponseDto[]> {
     return this.userService.getAllUsers();
   }
