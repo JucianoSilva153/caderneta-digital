@@ -41,7 +41,8 @@ backend; S2-04 bloqueia S2-05, S2-06, S2-07 e S2-09.
 **Estado no fecho (01/12):** S2-01 a S2-04 e S2-08 ficaram concluídos. S2-05, S2-06 e S2-07
 **não** ficaram concluídos e passaram para a Sprint 3, onde o Pimba os executou (02–05/12);
 a S2-09 também não foi concluída e ficou para a S3 (#20). Os identificadores `S2-xx` mantêm-se
-por serem os originais — a execução destes quatro itens é da Sprint 3.
+por serem os originais — os três primeiros foram executados na Sprint 3 e a S2-09 continua
+por executar.
 
 ## Reuniões diárias
 
