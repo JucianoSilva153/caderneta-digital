@@ -1,8 +1,9 @@
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
+import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
 import { AppModule } from '../src/app.module.js';
 import { UserType } from '../generated/prisma/enums.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
@@ -15,24 +16,30 @@ import { PrismaService } from '../src/prisma/prisma.service.js';
 describe('Security E2E (JWT + Perfis)', () => {
   let app: INestApplication;
   let jwtService: JwtService;
+  let jwtSecret: string;
   let prisma: PrismaService;
   let adminToken: string;
   let coordinatorToken: string;
   let employeeToken: string;
+
+  const runId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const adminEmail = `admin-${runId}@test.com`;
+  const coordinatorEmail = `coordinator-${runId}@test.com`;
+  const employeeEmail = `employee-${runId}@test.com`;
+  const createdNewUserEmail = `novo-${runId}@test.com`;
+  const createdEmails: string[] = [];
 
   const createToken = (user: {
     id: string;
     email: string;
     userType: UserType;
   }) => {
-    const payload = {
+    return jwtService.sign({
       sub: user.id,
       id: user.id,
       email: user.email,
       userType: user.userType,
-      exp: Math.floor(Date.now() / 1000) + 3600,
-    };
-    return jwtService.sign(payload);
+    });
   };
 
   beforeAll(async () => {
@@ -43,44 +50,46 @@ describe('Security E2E (JWT + Perfis)', () => {
     app = moduleFixture.createNestApplication();
     app.enableCors();
     app.setGlobalPrefix('api');
+    app.useGlobalPipes(
+      new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }),
+    );
     await app.init();
 
     jwtService = moduleFixture.get<JwtService>(JwtService);
+    jwtSecret = moduleFixture
+      .get<ConfigService>(ConfigService)
+      .getOrThrow<string>('JWT_SECRET');
     prisma = moduleFixture.get<PrismaService>(PrismaService);
 
-    // Criar utilizadores de teste ou usar existentes
-    const adminUser = await prisma.user.upsert({
-      where: { email: 'admin@test.com' },
-      update: {},
-      create: {
+    const adminUser = await prisma.user.create({
+      data: {
         name: 'Admin Test',
-        email: 'admin@test.com',
+        email: adminEmail,
         passwordHash: 'hashed',
         userType: UserType.ADMIN,
       },
     });
+    createdEmails.push(adminEmail);
 
-    const coordinatorUser = await prisma.user.upsert({
-      where: { email: 'coordinator@test.com' },
-      update: {},
-      create: {
+    const coordinatorUser = await prisma.user.create({
+      data: {
         name: 'Coordinator Test',
-        email: 'coordinator@test.com',
+        email: coordinatorEmail,
         passwordHash: 'hashed',
         userType: UserType.COORDINATOR,
       },
     });
+    createdEmails.push(coordinatorEmail);
 
-    const employeeUser = await prisma.user.upsert({
-      where: { email: 'employee@test.com' },
-      update: {},
-      create: {
+    const employeeUser = await prisma.user.create({
+      data: {
         name: 'Employee Test',
-        email: 'employee@test.com',
+        email: employeeEmail,
         passwordHash: 'hashed',
         userType: UserType.EMPLOYEE,
       },
     });
+    createdEmails.push(employeeEmail);
 
     adminToken = createToken({
       id: adminUser.id,
@@ -100,11 +109,12 @@ describe('Security E2E (JWT + Perfis)', () => {
   });
 
   afterAll(async () => {
+    if (createdEmails.length > 0) {
+      await prisma.user.deleteMany({
+        where: { email: { in: createdEmails } },
+      });
+    }
     await app.close();
-  });
-
-  beforeEach(() => {
-    // Limpar mocks se necessário
   });
 
   describe('Autenticação JWT', () => {
@@ -126,7 +136,7 @@ describe('Security E2E (JWT + Perfis)', () => {
     });
 
     it('deve retornar 401 com token expirado', async () => {
-      const expiredToken = jwtService.sign({
+      const expiredToken = new JwtService({ secret: jwtSecret }).sign({
         sub: 'expired',
         id: 'expired',
         email: 'expired@test.com',
@@ -142,24 +152,26 @@ describe('Security E2E (JWT + Perfis)', () => {
       expect(res.body.message).toContain('expirado');
     });
 
-    it('deve permitir rota pública (login) sem token', async () => {
+    it('deve permitir chegar ao login sem token', async () => {
       const res = await request(app.getHttpServer())
         .post('/api/auth/login')
-        .send({ email: 'naoexiste@test.com', password: 'senha123' });
+        .send({});
 
-      // Login falha por credenciais, mas não por falta de token
-      expect(res.status).not.toBe(401);
+      // A rota é pública: falha na validação (400), não no guard (401).
+      expect(res.status).toBe(400);
     });
   });
 
   describe('Autorização por Perfis', () => {
     it('ADMIN deve aceder a rota só de ADMIN (POST /users)', async () => {
+      createdEmails.push(createdNewUserEmail);
+
       const res = await request(app.getHttpServer())
         .post('/api/users')
         .set('Authorization', `Bearer ${adminToken}`)
         .send({
           name: 'Novo Utilizador',
-          email: 'novo@test.com',
+          email: createdNewUserEmail,
           password: 'senha123456',
           userType: UserType.EMPLOYEE,
         });
@@ -173,7 +185,7 @@ describe('Security E2E (JWT + Perfis)', () => {
         .set('Authorization', `Bearer ${coordinatorToken}`)
         .send({
           name: 'Novo Utilizador',
-          email: 'novo2@test.com',
+          email: `novo2-${runId}@test.com`,
           password: 'senha123456',
           userType: UserType.EMPLOYEE,
         });
@@ -188,7 +200,7 @@ describe('Security E2E (JWT + Perfis)', () => {
         .set('Authorization', `Bearer ${employeeToken}`)
         .send({
           name: 'Novo Utilizador',
-          email: 'novo3@test.com',
+          email: `novo3-${runId}@test.com`,
           password: 'senha123456',
           userType: UserType.EMPLOYEE,
         });
@@ -231,14 +243,12 @@ describe('Security E2E (JWT + Perfis)', () => {
         .set('Authorization', `Bearer ${adminToken}`);
 
       expect(res.status).toBe(200);
-      expect(res.body.email).toBe('admin@test.com');
+      expect(res.body.email).toBe(adminEmail);
       expect(res.body.userType).toBe(UserType.ADMIN);
     });
 
     it('deve retornar 401 sem token', async () => {
-      const res = await request(app.getHttpServer())
-        .get('/api/auth/profile')
-        .expect(401);
+      await request(app.getHttpServer()).get('/api/auth/profile').expect(401);
     });
   });
 });
