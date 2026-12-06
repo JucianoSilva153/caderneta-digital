@@ -33,7 +33,7 @@ individual de cada aluno.
 |---|---|
 | Frontend | React 18 + Vite + TypeScript |
 | Backend | NestJS + TypeScript |
-| Base de dados | SQLite via Prisma (preparada para PostgreSQL) |
+| Base de dados | PostgreSQL via Prisma |
 | Processo | Git, GitHub, GitHub Projects (Kanban), Scrum |
 | Autenticação | JWT com controlo de acesso por perfil |
 
@@ -66,6 +66,11 @@ npm run dev
 # Aplicação em http://localhost:5173
 ```
 
+O ecrã **Entrar** envia `POST /api/auth/login` e guarda o token JWT; ao reabrir a
+aplicação, valida a sessão com `GET /api/auth/profile`. O Vite reencaminha `/api` para
+`http://localhost:3000` (ver `frontend/vite.config.ts`). Para apontar para outra API,
+copiar `frontend/.env.example` para `.env` e definir `VITE_API_URL`.
+
 ## Documentação
 
 - [processo.md](processo.md) — acordo de trabalho da equipa (Parte I do laboratório).
@@ -75,8 +80,7 @@ npm run dev
   [design system](docs/prototipo/design-system.md), [decisões de design](docs/prototipo/decisoes.md)
   e as seis imagens em 360 px e 1280 px (galeria abaixo).
 - [Guia de implementação frontend](docs/frontend/componentes.md) — estrutura de pastas,
-  responsabilidade dos componentes e checklist de acessibilidade.
-- [Resumo do projeto — estado atual](docs/estado-atual.md) — entregas, produto mínimo e próximos passos.
+  responsabilidade dos componentes, contrato com a API e checklist de acessibilidade.
 - **Manual do utilizador:** a preencher na Sprint 5.
 - **Relatório de testes:** a preencher na Sprint 5.
 

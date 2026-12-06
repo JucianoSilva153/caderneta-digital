@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+
+<html lang="pt-PT"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>Turmas · Caderneta Digital</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-container":"#addafe","inverse-surface":"#303030","on-primary-fixed-variant":"#891d03","surface-bright":"#fcf9f8","surface":"#fcf9f8","secondary-fixed-dim":"#9fccef","on-surface":"#1b1c1c","tertiary-container":"#7f5e00","error-container":"#ffdad6","on-primary":"#ffffff","outline-variant":"#e0bfb8","on-secondary-fixed":"#001e2f","surface-container-lowest":"#ffffff","primary-fixed":"#ffdad2","on-primary-fixed":"#3d0600","on-secondary-container":"#32607f","surface-container":"#f0eded","on-secondary":"#ffffff","tertiary-fixed":"#ffdf9d","on-background":"#1b1c1c","inverse-primary":"#ffb4a3","on-tertiary-fixed":"#251a00","on-primary-container":"#ffd8cf","primary-fixed-dim":"#ffb4a3","on-tertiary":"#ffffff","on-error":"#ffffff","surface-dim":"#dcd9d9","on-tertiary-container":"#ffdc95","primary-container":"#b23a1e","on-error-container":"#93000a","secondary":"#356382","on-secondary-fixed-variant":"#194b69","surface-container-high":"#eae7e7","error":"#ba1a1a","tertiary":"#614700","surface-container-low":"#f6f3f2","inverse-on-surface":"#f3f0ef","surface-container-highest":"#e5e2e1","surface-variant":"#e5e2e1","secondary-fixed":"#c9e6ff","background":"#fcf9f8","on-tertiary-fixed-variant":"#5b4300","on-surface-variant":"#58413c","primary":"#912207","outline":"#8c716b","surface-tint":"#ab3519","tertiary-fixed-dim":"#f9bd14"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.25rem","space-xs":"0.25rem",gutter:"1rem",margin:"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","space-xl":"1.5rem"},fontFamily:{"headline-lg":["Manrope"],"body-default":["Manrope"],metadata:["Manrope"],"data-mono-sm":["Space Mono"],"body-strong":["Manrope"],"label-caps":["Manrope"],"data-mono":["Space Mono"],"headline-sm":["Manrope"],"metadata-strong":["Manrope"]},fontSize:{"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-default":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],metadata:["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"400"}],"data-mono-sm":["11px",{lineHeight:"14px",letterSpacing:"0em",fontWeight:"500"}],"body-strong":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"600"}],"label-caps":["11px",{lineHeight:"14px",letterSpacing:"0.08em",fontWeight:"600"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"-0.02em",fontWeight:"500"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"metadata-strong":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"600"}]}}}};</script><style>
+  .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:#FFFFFF;color:#232323;border:1px solid #8B8378;border-radius:8px;padding:10px 14px;font:600 14px/20px Manrope,system-ui,sans-serif;}
+  .skip-link:focus{left:16px;top:16px;outline:3px solid #B23A1E;outline-offset:2px;}
+  :focus-visible{outline:3px solid #B23A1E !important;outline-offset:2px !important;}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .filtro-rotulado{display:flex;flex-direction:column;gap:4px;}
+  .filtro-rotulado::before{content:attr(data-rotulo);font:600 11px/16px Manrope,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5C564D;}
+  .filtro-rotulado>span.material-symbols-outlined{top:calc(50% + 10px) !important;}
+  .css-titulo{align-items:flex-start !important;}
+</style><style>
+  @media (max-width:900px){
+    body{display:block !important;padding:0 0 76px 0 !important;}
+    body.login-body{padding-bottom:0 !important;}
+    body>div.app-shell{display:block !important;max-width:100% !important;height:auto !important;min-height:100vh;border-radius:0 !important;border-left:0 !important;border-right:0 !important;margin:0 !important;overflow:visible !important;}
+    aside{display:none !important;}
+    aside.menu-aberto{display:flex !important;width:100% !important;border-right:0 !important;border-bottom:1px solid #E7E2D9;}
+    main{overflow:visible !important;padding:16px !important;}
+    .grid-cols-12{display:block !important;}
+    .col-span-8,.col-span-7,.col-span-5,.col-span-4{display:block !important;width:100% !important;}
+    .grid-cols-2,.grid-cols-3{grid-template-columns:1fr !important;}
+    [class*="h-[76px]"]{height:auto !important;min-height:76px;flex-direction:column !important;align-items:stretch !important;gap:10px !important;padding:12px 16px !important;}
+    [class*="h-[76px]"]>div:last-child{width:100%;justify-content:space-between !important;gap:8px !important;flex-wrap:wrap;}
+    [class*="h-[76px]"] .truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    [class*="h-[76px]"] a[class*="w-11"]{width:auto !important;text-align:left !important;white-space:nowrap;}
+    header{height:auto !important;flex-wrap:wrap;gap:10px !important;padding:12px 16px !important;}
+    header>div:first-child{width:100%;}
+    header>div:last-child{width:100%;display:flex;flex-wrap:wrap;gap:8px;}
+    header [class*="w-[320px]"]{width:100% !important;flex:1 1 100%;}
+    input,select,textarea{font-size:16px !important;}
+    select{text-overflow:ellipsis;}
+    main h1.truncate{font-size:22px !important;line-height:1.3 !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    .css-topo{flex-direction:column !important;align-items:flex-start !important;gap:10px !important;}
+    .css-topo>div{width:100%;flex-wrap:wrap;}
+    .css-topo a{flex-shrink:0;}
+    .css-acoes{flex-wrap:wrap !important;width:100%;gap:8px !important;}
+    .css-acoes>button,.css-acoes>a{flex:1 1 auto;justify-content:center;}
+    .grid-cols-4{grid-template-columns:1fr 1fr !important;}
+    .timeline-row{flex-wrap:wrap !important;}
+    .timeline-row>div:last-child{flex:1 1 100% !important;padding-left:0 !important;margin-top:4px;}
+    .timeline-row .truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    main section>div.flex.items-center.justify-between:first-child{flex-wrap:wrap;gap:8px;}
+    .css-titulo{flex-direction:column !important;align-items:flex-start !important;gap:4px !important;}
+    [class*="left-[78px]"]{display:none !important;}
+
+    /* Entrar: uma coluna, faixa escura de 140 px e formulário a toda a largura */
+    body>main{display:flex !important;flex-direction:column !important;width:100% !important;height:auto !important;min-height:100vh;padding:0 !important;border:0 !important;border-radius:0 !important;margin:0 !important;box-shadow:none !important;}
+    body>main>section:first-child{width:100% !important;min-height:140px;padding:20px 16px !important;gap:0 !important;}
+    body>main>section:first-child h1{font-size:22px !important;line-height:1.25 !important;margin-bottom:12px !important;}
+    body>main>section:first-child .login-destaques,body>main>section:first-child .login-rodape{display:none !important;}
+    body>main>section:first-child .w-12.h-1{margin-bottom:0 !important;}
+    body>main>section:last-child{width:100% !important;padding:24px 16px 40px !important;align-items:flex-start !important;}
+    body>main>section:last-child>div{width:100% !important;max-width:none !important;}
+  }
+</style></head><body class="bg-[#EDEBE6] font-body-default text-on-surface min-h-screen py-6 px-6 flex items-start justify-center"><a class="skip-link" href="#conteudo">Saltar para o conteúdo</a><div class="min-[900px]:hidden flex items-center justify-between gap-3 px-4 py-3 border-b border-[#E7E2D9] bg-surface-container-lowest"><div class="flex flex-col gap-0.5"><span class="font-headline-sm text-headline-sm text-[#232323] leading-tight">Caderneta Digital</span><span class="font-label-caps text-label-caps uppercase text-primary-container tracking-wider">ISPTEC</span></div><button aria-controls="menu-lateral" aria-expanded="false" class="h-10 px-3 rounded-[10px] bg-surface-container-lowest border border-[#8B8378] text-[#232323] font-body-strong text-body-strong flex items-center gap-2 cursor-pointer" id="btn-menu" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">menu</span><span>Menu</span></button></div><div class="app-shell w-full max-w-[1232px] h-[852px] bg-surface-container-lowest rounded-[24px] border border-[#E7E2D9] shadow-[0_24px_60px_rgba(35,35,35,0.08)] flex overflow-hidden"><aside id="menu-lateral" class="w-[232px] shrink-0 border-r border-[#E7E2D9] p-5 flex flex-col justify-between bg-surface-container-lowest"><div class="flex flex-col"><div class="flex flex-col gap-0.5 mb-6"><span class="font-headline-sm text-headline-sm text-[#232323] leading-tight">Caderneta Digital</span><span class="font-label-caps text-label-caps uppercase text-primary-container tracking-wider">ISPTEC</span></div><div class="h-px w-full bg-[#E7E2D9] mb-4"></div><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2 mt-4">Principal</span><nav aria-label="Navegação principal" class="flex flex-col gap-1.5"><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="ocorrencias" href="../ocorrencias/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">assignment_late</span><span class="font-body-default text-body-default">Ocorrências</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="alunos" href="../alunos/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">groups</span><span class="font-body-default text-body-default">Alunos</span></a><a aria-current="page" class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 bg-[#F8E9E2] text-primary-container font-body-strong" data-path="turmas" href="../turmas/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">class</span><span class="font-body-default text-body-default">Turmas</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="medidas" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">monitor_heart</span><span class="font-body-default text-body-default">Medidas</span></a></nav><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2 mt-4">Gestão</span><nav aria-label="Navegação gestão" class="flex flex-col gap-1.5"><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="relatorios" href="../relatorios/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">description</span><span class="font-body-default text-body-default">Relatórios</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="encarregados" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">family_restroom</span><span class="font-body-default text-body-default">Encarregados</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="reunioes" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">event</span><span class="font-body-default text-body-default">Reuniões</span></a></nav><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2 mt-4">Sistema</span><nav aria-label="Navegação sistema" class="flex flex-col gap-1.5"><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="configuracoes" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">settings</span><span class="font-body-default text-body-default">Configurações</span></a></nav></div><div class="pt-4 border-t border-[#E7E2D9] flex items-center gap-3"><div aria-hidden="true" class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div><div class="flex flex-col overflow-hidden min-w-0"><span class="font-body-strong text-[13px] text-[#232323] truncate leading-tight">Mayele da Cruz</span><span class="font-metadata text-metadata text-on-surface-variant truncate leading-tight">Coordenador de turno</span><a class="font-metadata text-metadata text-primary-container hover:underline cursor-pointer leading-tight mt-0.5" href="../entrar/code.html">Terminar sessão</a></div></div></aside><div class="flex-1 flex flex-col min-w-0 h-full"><header class="h-16 border-b border-[#E7E2D9] px-6 flex items-center justify-between bg-surface-container-lowest shrink-0"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45] shrink-0"></span><div class="flex items-center gap-1 font-body-strong text-[13px] text-[#232323]"><span>Turno da manhã</span><span class="text-outline">·</span><span class="font-data-mono text-data-mono text-[#232323]">30/11/2026</span></div></div><div class="w-[320px] h-10 border border-[#8B8378] rounded-[10px] px-3 flex items-center gap-2 bg-surface-container-lowest"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">search</span><input aria-label="Pesquisar aluno, turma ou ocorrência" class="w-full bg-transparent border-none outline-none font-body-default text-[13px] text-on-surface placeholder:text-on-surface-variant" placeholder="Pesquisar aluno, turma ou ocorrência" type="text"/></div><div class="flex items-center gap-3"><a class="h-10 bg-primary-container text-on-primary px-4 rounded-[10px] font-body-strong text-body-strong hover:bg-primary transition-colors flex items-center gap-2 shadow-none border-none cursor-pointer" type="button" href="../nova-ocorrencia/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span><span>Nova ocorrência</span></a><div aria-hidden="true" class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div></div></header><main class="flex-1 p-6 overflow-y-auto bg-surface-container-lowest" id="conteudo"><div class="flex flex-col w-full gap-5">
+<!-- Sincronização do estado ativo da navegação lateral -->
+<script>
+    (function() {
+      const navLinks = document.querySelectorAll('aside nav a[data-path]');
+      navLinks.forEach(link => {
+        if (link.getAttribute('data-path') === 'turmas') {
+          link.classList.remove('text-on-surface-variant', 'hover:bg-[#F1EFEA]');
+          link.classList.add('bg-primary-container/10', 'text-primary-container', 'font-body-strong');
+        } else {
+          link.classList.remove('bg-primary-container/10', 'text-primary-container', 'font-body-strong');
+          link.classList.add('text-on-surface-variant');
+        }
+      });
+    })();
+  </script>
+<!-- Cabeçalho de Secção e Métricas Globais -->
+<section class="flex flex-col gap-4">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2.5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Turmas</h1>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            ANO LETIVO 2026/27
+          </span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant max-w-2xl">
+          Gestão e visão consolidada das turmas do turno da manhã. Acompanhamento disciplinar, diretores de turma e distribuição de alunos.
+        </p>
+</div>
+<!-- Ação Secundária Superior -->
+<div class="flex items-center gap-2.5 self-start lg:self-center">
+<button class="h-10 px-3.5 rounded-[10px] bg-surface-container-lowest text-on-surface font-body-strong text-body-strong hover:bg-surface-container-low transition-colors flex items-center gap-2 shadow-sm border border-outline/30" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant">file_download</span>
+<span>Exportar pauta do turno</span>
+</button>
+</div>
+</div>
+<!-- Faixa de Indicadores de Gestão (Chips/Badges Institucionais) -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="flex items-center justify-between p-3.5 rounded-[12px] bg-surface-container-lowest shadow-sm border border-outline/20">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-[8px] bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">meeting_room</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Total de Turmas</span>
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">6 turmas</span>
+</div>
+</div>
+<span class="font-data-mono text-data-mono px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant">100% matutino</span>
+</div>
+<div class="flex items-center justify-between p-3.5 rounded-[12px] bg-surface-container-lowest shadow-sm border border-outline/20">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-[8px] bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Efetivo discente</span>
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">148 alunos</span>
+</div>
+</div>
+<span class="font-data-mono text-data-mono px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant">Média 24,6 / turma</span>
+</div>
+<div class="flex items-center justify-between p-3.5 rounded-[12px] bg-surface-container-lowest shadow-sm border border-outline/20">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-[8px] bg-error-container/40 text-primary-container flex items-center justify-center">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">rule_folder</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Acompanhamento ativo</span>
+<span class="font-headline-sm text-headline-sm text-primary leading-tight">4 turmas</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-error-container/60 text-primary font-label-caps text-label-caps">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+          3 Ocorrências
+        </span>
+</div>
+</div>
+</section>
+<!-- Barra de Filtros e Pesquisa Rápida -->
+<section class="p-3 rounded-[14px] bg-surface-container-low flex flex-col md:flex-row items-center gap-2.5">
+<div class="relative flex-1 w-full">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant">search</span>
+<input class="w-full h-[38px] pl-9 pr-3 rounded-[8px] bg-surface-container-lowest border border-outline/40 font-body-default text-[13px] text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container transition-colors" id="searchTurmas" aria-label="Pesquisar turmas" placeholder="Filtrar por turma, ano ou diretor de turma..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+<div class="filtro-rotulado" data-rotulo="Ano"><select aria-label="Ano" class="h-[38px] px-3 rounded-[8px] bg-surface-container-lowest border border-outline/40 font-body-default text-[13px] text-on-surface focus:outline-none focus:border-primary-container cursor-pointer" id="filterAno">
+<option value="">Todos os anos (10.º, 11.º, 12.º)</option>
+<option value="10">10.º ano</option>
+<option value="11">11.º ano</option>
+<option value="12">12.º ano</option>
+</select></div>
+<div class="filtro-rotulado" data-rotulo="Área"><select aria-label="Área" class="h-[38px] px-3 rounded-[8px] bg-surface-container-lowest border border-outline/40 font-body-default text-[13px] text-on-surface focus:outline-none focus:border-primary-container cursor-pointer" id="filterArea">
+<option value="">Todas as áreas</option>
+<option value="Físicas">Ciências Físicas e Biológicas</option>
+<option value="Económicas">Ciências Económicas e Jurídicas</option>
+<option value="Sociais">Ciências Sociais e Humanidades</option>
+</select></div>
+<div class="filtro-rotulado" data-rotulo="Situação"><select aria-label="Situação" class="h-[38px] px-3 rounded-[8px] bg-surface-container-lowest border border-outline/40 font-body-default text-[13px] text-on-surface focus:outline-none focus:border-primary-container cursor-pointer" id="filterEstado">
+<option value="">Todas as situações</option>
+<option value="regular">Situação regular</option>
+<option value="alerta">Com ocorrência / pendência</option>
+</select></div>
+<button class="h-[38px] px-3 rounded-[8px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-metadata-strong text-metadata-strong transition-colors flex items-center gap-1.5 cursor-pointer" id="clearFilters" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">restart_alt</span>
+<span>Limpar</span>
+</button>
+</div>
+</section>
+<!-- Grelha de Cartões das Turmas -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pb-2">
+<!-- Cartão 1: 10.º A -->
+<article class="turma-card flex flex-col justify-between rounded-[16px] bg-surface-container-lowest border border-outline/30 p-5 hover:border-primary-container/40 transition-all shadow-sm" data-ano="10" data-area="Físicas" data-estado="alerta">
+<div class="flex flex-col gap-3.5">
+<!-- Topo do Cartão -->
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="w-10 h-10 rounded-[10px] bg-primary-container/10 text-primary-container font-data-mono text-[16px] font-bold flex items-center justify-center shrink-0">
+              10A
+            </span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Turma 10.º A</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Ciências Físicas e Biológicas</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-surface-container text-on-surface font-data-mono text-data-mono-sm shrink-0">
+            26 alunos
+          </span>
+</div>
+<!-- Bloco de Informação Técnica / Inset -->
+<div class="p-3 rounded-[10px] bg-surface-container-low flex flex-col gap-2 font-body-default text-[13px]">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">room</span>
+              Local habitual:
+            </span>
+<span class="font-body-strong text-on-surface">Sala 204 <span class="text-on-surface-variant font-normal">(Bloco A)</span></span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">person</span>
+              Diretor de Turma:
+            </span>
+<span class="font-body-strong text-on-surface">Prof. Joaquim Baptista</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+              Contacto DT:
+            </span>
+<span class="font-data-mono text-data-mono text-on-surface">+244 923 110 402</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant pt-1 border-t border-outline/10">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">badge</span>
+              Delegado:
+            </span>
+<span class="text-on-surface">Pedro Afonso</span>
+</div>
+</div>
+<!-- Indicador Disciplinar -->
+<div class="flex items-center justify-between px-2.5 py-1.5 rounded-[8px] bg-error-container/40 text-primary">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="w-2 h-2 rounded-full bg-error shrink-0"></span>
+<span class="font-metadata-strong text-metadata-strong truncate">2 ocorrências ativas</span>
+</div>
+<span class="font-metadata text-metadata text-primary truncate max-w-[120px]" title="Ana Rita da Costa #147">#147 Acompanh.</span>
+</div>
+</div>
+<!-- Rodapé de Ações do Cartão -->
+<div class="pt-4 mt-4 border-t border-outline/20 flex items-center justify-between gap-2">
+<button class="flex-1 h-8 px-2.5 rounded-[6px] bg-surface-container hover:bg-surface-container-high text-on-surface font-body-strong text-[12px] flex items-center justify-center gap-1 transition-colors" type="button">
+<span>Ver alunos (26)</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+<button class="h-8 px-2.5 rounded-[6px] border border-outline/30 hover:bg-surface-container text-on-surface-variant font-metadata-strong text-metadata flex items-center gap-1 transition-colors" title="Registar ocorrência para a turma 10.º A" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Ficha</span>
+</button>
+</div>
+</article>
+<!-- Cartão 2: 10.º B -->
+<article class="turma-card flex flex-col justify-between rounded-[16px] bg-surface-container-lowest border border-outline/30 p-5 hover:border-primary-container/40 transition-all shadow-sm" data-ano="10" data-area="Económicas" data-estado="alerta">
+<div class="flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="w-10 h-10 rounded-[10px] bg-primary-container/10 text-primary-container font-data-mono text-[16px] font-bold flex items-center justify-center shrink-0">
+              10B
+            </span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Turma 10.º B</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Ciências Económicas e Jurídicas</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-surface-container text-on-surface font-data-mono text-data-mono-sm shrink-0">
+            24 alunos
+          </span>
+</div>
+<div class="p-3 rounded-[10px] bg-surface-container-low flex flex-col gap-2 font-body-default text-[13px]">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">room</span>
+              Local habitual:
+            </span>
+<span class="font-body-strong text-on-surface">Sala 206 <span class="text-on-surface-variant font-normal">(Bloco A)</span></span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">person</span>
+              Diretora de Turma:
+            </span>
+<span class="font-body-strong text-on-surface">Prof.ª Helena dos Santos</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+              Contacto DT:
+            </span>
+<span class="font-data-mono text-data-mono text-on-surface">+244 924 331 890</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant pt-1 border-t border-outline/10">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">badge</span>
+              Delegado:
+            </span>
+<span class="text-on-surface">Daniel Kiala</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-2.5 py-1.5 rounded-[8px] bg-tertiary-fixed/30 text-tertiary">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+<span class="font-metadata-strong text-metadata-strong truncate">1 advertência recente</span>
+</div>
+<span class="font-metadata text-metadata truncate max-w-[120px]" title="Daniel Kiala #143">#143 D. Kiala</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline/20 flex items-center justify-between gap-2">
+<button class="flex-1 h-8 px-2.5 rounded-[6px] bg-surface-container hover:bg-surface-container-high text-on-surface font-body-strong text-[12px] flex items-center justify-center gap-1 transition-colors" type="button">
+<span>Ver alunos (24)</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+<button class="h-8 px-2.5 rounded-[6px] border border-outline/30 hover:bg-surface-container text-on-surface-variant font-metadata-strong text-metadata flex items-center gap-1 transition-colors" title="Registar ocorrência para a turma 10.º B" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Ficha</span>
+</button>
+</div>
+</article>
+<!-- Cartão 3: 11.º B -->
+<article class="turma-card flex flex-col justify-between rounded-[16px] bg-surface-container-lowest border border-outline/30 p-5 hover:border-primary-container/40 transition-all shadow-sm" data-ano="11" data-area="Económicas" data-estado="regular">
+<div class="flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="w-10 h-10 rounded-[10px] bg-secondary-container/30 text-secondary font-data-mono text-[16px] font-bold flex items-center justify-center shrink-0">
+              11B
+            </span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Turma 11.º B</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Ciências Económicas e Jurídicas</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-surface-container text-on-surface font-data-mono text-data-mono-sm shrink-0">
+            25 alunos
+          </span>
+</div>
+<div class="p-3 rounded-[10px] bg-surface-container-low flex flex-col gap-2 font-body-default text-[13px]">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">room</span>
+              Local habitual:
+            </span>
+<span class="font-body-strong text-on-surface">Sala 102 <span class="text-on-surface-variant font-normal">(Bloco B)</span></span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">person</span>
+              Diretor de Turma:
+            </span>
+<span class="font-body-strong text-on-surface">Prof. Manuel Sebastião</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+              Contacto DT:
+            </span>
+<span class="font-data-mono text-data-mono text-on-surface">+244 912 345 670</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant pt-1 border-t border-outline/10">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">badge</span>
+              Delegado:
+            </span>
+<span class="text-on-surface">António Pena</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-2.5 py-1.5 rounded-[8px] bg-[#E7F2EA] text-[#1F6B45]">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#1F6B45] shrink-0"></span>
+<span class="font-metadata-strong text-metadata-strong">Situação regular</span>
+</div>
+<span class="font-data-mono text-data-mono-sm">0 ativas</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline/20 flex items-center justify-between gap-2">
+<button class="flex-1 h-8 px-2.5 rounded-[6px] bg-surface-container hover:bg-surface-container-high text-on-surface font-body-strong text-[12px] flex items-center justify-center gap-1 transition-colors" type="button">
+<span>Ver alunos (25)</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+<button class="h-8 px-2.5 rounded-[6px] border border-outline/30 hover:bg-surface-container text-on-surface-variant font-metadata-strong text-metadata flex items-center gap-1 transition-colors" title="Registar ocorrência para a turma 11.º B" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Ficha</span>
+</button>
+</div>
+</article>
+<!-- Cartão 4: 11.º C -->
+<article class="turma-card flex flex-col justify-between rounded-[16px] bg-surface-container-lowest border border-outline/30 p-5 hover:border-primary-container/40 transition-all shadow-sm" data-ano="11" data-area="Sociais" data-estado="alerta">
+<div class="flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="w-10 h-10 rounded-[10px] bg-primary-container/10 text-primary-container font-data-mono text-[16px] font-bold flex items-center justify-center shrink-0">
+              11C
+            </span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Turma 11.º C</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Ciências Sociais</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-surface-container text-on-surface font-data-mono text-data-mono-sm shrink-0">
+            23 alunos
+          </span>
+</div>
+<div class="p-3 rounded-[10px] bg-surface-container-low flex flex-col gap-2 font-body-default text-[13px]">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">room</span>
+              Local habitual:
+            </span>
+<span class="font-body-strong text-on-surface">Sala 105 <span class="text-on-surface-variant font-normal">(Bloco B)</span></span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">person</span>
+              Diretora de Turma:
+            </span>
+<span class="font-body-strong text-on-surface">Prof.ª Rosa Mateus</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+              Contacto DT:
+            </span>
+<span class="font-data-mono text-data-mono text-on-surface">+244 925 889 120</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant pt-1 border-t border-outline/10">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">badge</span>
+              Delegada:
+            </span>
+<span class="text-on-surface">Marta Simão</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-2.5 py-1.5 rounded-[8px] bg-error-container/40 text-primary">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="w-2 h-2 rounded-full bg-error shrink-0"></span>
+<span class="font-metadata-strong text-metadata-strong truncate">1 medida disciplinar</span>
+</div>
+<span class="font-metadata text-metadata text-primary truncate max-w-[120px]" title="Sofia Lopes #144">#144 Em atraso</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline/20 flex items-center justify-between gap-2">
+<button class="flex-1 h-8 px-2.5 rounded-[6px] bg-surface-container hover:bg-surface-container-high text-on-surface font-body-strong text-[12px] flex items-center justify-center gap-1 transition-colors" type="button">
+<span>Ver alunos (23)</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+<button class="h-8 px-2.5 rounded-[6px] border border-outline/30 hover:bg-surface-container text-on-surface-variant font-metadata-strong text-metadata flex items-center gap-1 transition-colors" title="Registar ocorrência para a turma 11.º C" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Ficha</span>
+</button>
+</div>
+</article>
+<!-- Cartão 5: 12.º A -->
+<article class="turma-card flex flex-col justify-between rounded-[16px] bg-surface-container-lowest border border-outline/30 p-5 hover:border-primary-container/40 transition-all shadow-sm" data-ano="12" data-area="Físicas" data-estado="regular">
+<div class="flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="w-10 h-10 rounded-[10px] bg-secondary-container/30 text-secondary font-data-mono text-[16px] font-bold flex items-center justify-center shrink-0">
+              12A
+            </span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Turma 12.º A</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Ciências Físicas e Biológicas</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-surface-container text-on-surface font-data-mono text-data-mono-sm shrink-0">
+            25 alunos
+          </span>
+</div>
+<div class="p-3 rounded-[10px] bg-surface-container-low flex flex-col gap-2 font-body-default text-[13px]">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">room</span>
+              Local habitual:
+            </span>
+<span class="font-body-strong text-on-surface">Sala 301 <span class="text-on-surface-variant font-normal">(Bloco C)</span></span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">person</span>
+              Diretor de Turma:
+            </span>
+<span class="font-body-strong text-on-surface">Prof. Eduardo Silva</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+              Contacto DT:
+            </span>
+<span class="font-data-mono text-data-mono text-on-surface">+244 931 002 991</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant pt-1 border-t border-outline/10">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">badge</span>
+              Delegado:
+            </span>
+<span class="text-on-surface">Carlos M. Eduardo</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-2.5 py-1.5 rounded-[8px] bg-[#E7F2EA] text-[#1F6B45]">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#1F6B45] shrink-0"></span>
+<span class="font-metadata-strong text-metadata-strong">Situação regular</span>
+</div>
+<span class="font-data-mono text-data-mono-sm text-on-surface-variant">Histórico OK</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline/20 flex items-center justify-between gap-2">
+<button class="flex-1 h-8 px-2.5 rounded-[6px] bg-surface-container hover:bg-surface-container-high text-on-surface font-body-strong text-[12px] flex items-center justify-center gap-1 transition-colors" type="button">
+<span>Ver alunos (25)</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+<button class="h-8 px-2.5 rounded-[6px] border border-outline/30 hover:bg-surface-container text-on-surface-variant font-metadata-strong text-metadata flex items-center gap-1 transition-colors" title="Registar ocorrência para a turma 12.º A" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Ficha</span>
+</button>
+</div>
+</article>
+<!-- Cartão 6: 12.º B -->
+<article class="turma-card flex flex-col justify-between rounded-[16px] bg-surface-container-lowest border border-outline/30 p-5 hover:border-primary-container/40 transition-all shadow-sm" data-ano="12" data-area="Sociais" data-estado="regular">
+<div class="flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="w-10 h-10 rounded-[10px] bg-secondary-container/30 text-secondary font-data-mono text-[16px] font-bold flex items-center justify-center shrink-0">
+              12B
+            </span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Turma 12.º B</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Ciências Sociais e Humanidades</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-surface-container text-on-surface font-data-mono text-data-mono-sm shrink-0">
+            25 alunos
+          </span>
+</div>
+<div class="p-3 rounded-[10px] bg-surface-container-low flex flex-col gap-2 font-body-default text-[13px]">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">room</span>
+              Local habitual:
+            </span>
+<span class="font-body-strong text-on-surface">Sala 304 <span class="text-on-surface-variant font-normal">(Bloco C)</span></span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">person</span>
+              Diretor de Turma:
+            </span>
+<span class="font-body-strong text-on-surface">Prof. Arnaldo Benguela</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+              Contacto DT:
+            </span>
+<span class="font-data-mono text-data-mono text-on-surface">+244 922 400 118</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant pt-1 border-t border-outline/10">
+<span class="flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-on-surface-variant">badge</span>
+              Delegado:
+            </span>
+<span class="text-on-surface">Kieza Nzinga</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-2.5 py-1.5 rounded-[8px] bg-[#E7F2EA] text-[#1F6B45]">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#1F6B45] shrink-0"></span>
+<span class="font-metadata-strong text-metadata-strong">Situação regular</span>
+</div>
+<span class="font-data-mono text-data-mono-sm">0 ativas</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline/20 flex items-center justify-between gap-2">
+<button class="flex-1 h-8 px-2.5 rounded-[6px] bg-surface-container hover:bg-surface-container-high text-on-surface font-body-strong text-[12px] flex items-center justify-center gap-1 transition-colors" type="button">
+<span>Ver alunos (25)</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+<button class="h-8 px-2.5 rounded-[6px] border border-outline/30 hover:bg-surface-container text-on-surface-variant font-metadata-strong text-metadata flex items-center gap-1 transition-colors" title="Registar ocorrência para a turma 12.º B" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Ficha</span>
+</button>
+</div>
+</article>
+</section>
+<!-- Estado Vazio para Filtros sem Correspondência (Oculto por Padrão) -->
+<div class="hidden flex-col items-center justify-center p-12 bg-surface-container-low rounded-[16px] text-center gap-2 border border-outline/20" id="noResults">
+<span aria-hidden="true" class="material-symbols-outlined text-[36px] text-on-surface-variant">search_off</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Nenhuma turma encontrada</span>
+<p class="font-body-default text-body-default text-on-surface-variant max-w-sm">
+      Não existem turmas do turno da manhã que correspondam aos filtros ou termo de pesquisa aplicados.
+    </p>
+<button class="mt-2 h-9 px-4 rounded-[8px] bg-primary-container text-on-primary font-body-strong text-[13px] hover:bg-primary transition-colors" id="resetFromEmpty" type="button">
+      Restaurar listagem
+    </button>
+</div>
+<!-- Barra de Contexto Legal Institucional de Secretaria -->
+<footer class="mt-auto pt-3 border-t border-outline/20 flex flex-col sm:flex-row items-center justify-between gap-2 text-on-surface-variant">
+<div class="flex items-center gap-2 font-metadata text-metadata">
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]">verified</span>
+<span>Regime de Gestão Pedagógica em conformidade com o Regulamento Interno ISPTEC e Lei n.º 22/11.</span>
+</div>
+<div class="flex items-center gap-3 font-data-mono-sm text-data-mono-sm">
+<span>SECRETARIA PEDAGÓGICA</span>
+<span>·</span>
+<span>ATUALIZADO ÀS 11:45</span>
+</div>
+</footer>
+<!-- Lógica dos Filtros Interativos e Pesquisa Dinâmica -->
+<script>
+    (function() {
+      const searchInput = document.getElementById('searchTurmas');
+      const filterAno = document.getElementById('filterAno');
+      const filterArea = document.getElementById('filterArea');
+      const filterEstado = document.getElementById('filterEstado');
+      const clearBtn = document.getElementById('clearFilters');
+      const resetFromEmptyBtn = document.getElementById('resetFromEmpty');
+      const cards = document.querySelectorAll('.turma-card');
+      const noResults = document.getElementById('noResults');
+
+      function filterCards() {
+        const query = searchInput.value.toLowerCase().trim();
+        const selectedAno = filterAno.value;
+        const selectedArea = filterArea.value;
+        const selectedEstado = filterEstado.value;
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const cardText = card.innerText.toLowerCase();
+          const ano = card.getAttribute('data-ano');
+          const area = card.getAttribute('data-area');
+          const estado = card.getAttribute('data-estado');
+
+          const matchesQuery = !query || cardText.includes(query);
+          const matchesAno = !selectedAno || ano === selectedAno;
+          const matchesArea = !selectedArea || area === selectedArea;
+          const matchesEstado = !selectedEstado || estado === selectedEstado;
+
+          if (matchesQuery && matchesAno && matchesArea && matchesEstado) {
+            card.style.display = 'flex';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (visibleCount === 0) {
+          noResults.classList.remove('hidden');
+          noResults.classList.add('flex');
+        } else {
+          noResults.classList.add('hidden');
+          noResults.classList.remove('flex');
+        }
+      }
+
+      function resetFilters() {
+        searchInput.value = '';
+        filterAno.value = '';
+        filterArea.value = '';
+        filterEstado.value = '';
+        filterCards();
+      }
+
+      searchInput.addEventListener('input', filterCards);
+      filterAno.addEventListener('change', filterCards);
+      filterArea.addEventListener('change', filterCards);
+      filterEstado.addEventListener('change', filterCards);
+      clearBtn.addEventListener('click', resetFilters);
+      if (resetFromEmptyBtn) {
+        resetFromEmptyBtn.addEventListener('click', resetFilters);
+      }
+    })();
+  </script>
+</div></main></div></div><nav aria-label="Atalhos" class="min-[900px]:hidden fixed bottom-0 left-0 right-0 h-[64px] bg-surface-container-lowest border-t border-[#E7E2D9] flex items-stretch z-50"><a class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[#5C564D]" href="../ocorrencias/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">assignment_late</span><span class="font-metadata text-metadata">Ocorrências</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[#5C564D]" href="../alunos/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">groups</span><span class="font-metadata text-metadata">Alunos</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-primary-container" href="../turmas/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">class</span><span class="font-metadata text-metadata">Turmas</span></a><button aria-controls="menu-lateral" aria-expanded="false" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[#5C564D] cursor-pointer" id="btn-mais" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">menu</span><span class="font-metadata text-metadata">Mais</span></button></nav><script>
+  (function () {
+    var b = document.getElementById('btn-menu');
+    var m = document.getElementById('menu-lateral');
+    var mais = document.getElementById('btn-mais');
+    if (!b || !m) return;
+    function abrir() {
+      b.setAttribute('aria-expanded', 'true');
+      if (mais) mais.setAttribute('aria-expanded', 'true');
+      m.classList.add('menu-aberto');
+    }
+    function fechar() {
+      b.setAttribute('aria-expanded', 'false');
+      if (mais) mais.setAttribute('aria-expanded', 'false');
+      m.classList.remove('menu-aberto');
+    }
+    b.addEventListener('click', function () {
+      if (b.getAttribute('aria-expanded') === 'true') fechar(); else abrir();
+    });
+    if (mais) {
+      mais.addEventListener('click', function () {
+        abrir();
+        window.scrollTo(0, 0);
+        var primeiro = m.querySelector('a');
+        if (primeiro) primeiro.focus();
+      });
+    }
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape' && m.classList.contains('menu-aberto')) {
+        fechar();
+        b.focus();
+      }
+    });
+  })();
+</script></body></html>

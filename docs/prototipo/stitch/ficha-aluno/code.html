@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html lang="pt-PT"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>Ficha do aluno · Caderneta Digital</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-container":"#addafe","inverse-surface":"#303030","on-primary-fixed-variant":"#891d03","surface-bright":"#fcf9f8","surface":"#fcf9f8","secondary-fixed-dim":"#9fccef","on-surface":"#1b1c1c","tertiary-container":"#7f5e00","error-container":"#ffdad6","on-primary":"#ffffff","outline-variant":"#e0bfb8","on-secondary-fixed":"#001e2f","surface-container-lowest":"#ffffff","primary-fixed":"#ffdad2","on-primary-fixed":"#3d0600","on-secondary-container":"#32607f","surface-container":"#f0eded","on-secondary":"#ffffff","tertiary-fixed":"#ffdf9d","on-background":"#1b1c1c","inverse-primary":"#ffb4a3","on-tertiary-fixed":"#251a00","on-primary-container":"#ffd8cf","primary-fixed-dim":"#ffb4a3","on-tertiary":"#ffffff","on-error":"#ffffff","surface-dim":"#dcd9d9","on-tertiary-container":"#ffdc95","primary-container":"#b23a1e","on-error-container":"#93000a","secondary":"#356382","on-secondary-fixed-variant":"#194b69","surface-container-high":"#eae7e7","error":"#ba1a1a","tertiary":"#614700","surface-container-low":"#f6f3f2","inverse-on-surface":"#f3f0ef","surface-container-highest":"#e5e2e1","surface-variant":"#e5e2e1","secondary-fixed":"#c9e6ff","background":"#fcf9f8","on-tertiary-fixed-variant":"#5b4300","on-surface-variant":"#58413c","primary":"#912207","outline":"#8c716b","surface-tint":"#ab3519","tertiary-fixed-dim":"#f9bd14"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.25rem","space-xs":"0.25rem",gutter:"1rem",margin:"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","space-xl":"1.5rem"},fontFamily:{"headline-lg":["Manrope"],"body-default":["Manrope"],metadata:["Manrope"],"data-mono-sm":["Space Mono"],"body-strong":["Manrope"],"label-caps":["Manrope"],"data-mono":["Space Mono"],"headline-sm":["Manrope"],"metadata-strong":["Manrope"]},fontSize:{"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-default":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],metadata:["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"400"}],"data-mono-sm":["11px",{lineHeight:"14px",letterSpacing:"0em",fontWeight:"500"}],"body-strong":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"600"}],"label-caps":["11px",{lineHeight:"14px",letterSpacing:"0.08em",fontWeight:"600"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"-0.02em",fontWeight:"500"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"metadata-strong":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"600"}]}}}};</script><style>
+  .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:#FFFFFF;color:#232323;border:1px solid #8B8378;border-radius:8px;padding:10px 14px;font:600 14px/20px Manrope,system-ui,sans-serif;}
+  .skip-link:focus{left:16px;top:16px;outline:3px solid #B23A1E;outline-offset:2px;}
+  :focus-visible{outline:3px solid #B23A1E !important;outline-offset:2px !important;}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .filtro-rotulado{display:flex;flex-direction:column;gap:4px;}
+  .filtro-rotulado::before{content:attr(data-rotulo);font:600 11px/16px Manrope,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5C564D;}
+  .filtro-rotulado>span.material-symbols-outlined{top:calc(50% + 10px) !important;}
+  .css-titulo{align-items:flex-start !important;}
+</style><style>
+  @media (max-width:900px){
+    body{display:block !important;padding:0 0 76px 0 !important;}
+    body.login-body{padding-bottom:0 !important;}
+    body>div.app-shell{display:block !important;max-width:100% !important;height:auto !important;min-height:100vh;border-radius:0 !important;border-left:0 !important;border-right:0 !important;margin:0 !important;overflow:visible !important;}
+    aside{display:none !important;}
+    aside.menu-aberto{display:flex !important;width:100% !important;border-right:0 !important;border-bottom:1px solid #E7E2D9;}
+    main{overflow:visible !important;padding:16px !important;}
+    .grid-cols-12{display:block !important;}
+    .col-span-8,.col-span-7,.col-span-5,.col-span-4{display:block !important;width:100% !important;}
+    .grid-cols-2,.grid-cols-3{grid-template-columns:1fr !important;}
+    [class*="h-[76px]"]{height:auto !important;min-height:76px;flex-direction:column !important;align-items:stretch !important;gap:10px !important;padding:12px 16px !important;}
+    [class*="h-[76px]"]>div:last-child{width:100%;justify-content:space-between !important;gap:8px !important;flex-wrap:wrap;}
+    [class*="h-[76px]"] .truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    [class*="h-[76px]"] a[class*="w-11"]{width:auto !important;text-align:left !important;white-space:nowrap;}
+    header{height:auto !important;flex-wrap:wrap;gap:10px !important;padding:12px 16px !important;}
+    header>div:first-child{width:100%;}
+    header>div:last-child{width:100%;display:flex;flex-wrap:wrap;gap:8px;}
+    header [class*="w-[320px]"]{width:100% !important;flex:1 1 100%;}
+    input,select,textarea{font-size:16px !important;}
+    select{text-overflow:ellipsis;}
+    main h1.truncate{font-size:22px !important;line-height:1.3 !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    .css-topo{flex-direction:column !important;align-items:flex-start !important;gap:10px !important;}
+    .css-topo>div{width:100%;flex-wrap:wrap;}
+    .css-topo a{flex-shrink:0;}
+    .css-acoes{flex-wrap:wrap !important;width:100%;gap:8px !important;}
+    .css-acoes>button,.css-acoes>a{flex:1 1 auto;justify-content:center;}
+    .grid-cols-4{grid-template-columns:1fr 1fr !important;}
+    .timeline-row{flex-wrap:wrap !important;}
+    .timeline-row>div:last-child{flex:1 1 100% !important;padding-left:0 !important;margin-top:4px;}
+    .timeline-row .truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    main section>div.flex.items-center.justify-between:first-child{flex-wrap:wrap;gap:8px;}
+    .css-titulo{flex-direction:column !important;align-items:flex-start !important;gap:4px !important;}
+    [class*="left-[78px]"]{display:none !important;}
+
+    /* Entrar: uma coluna, faixa escura de 140 px e formulário a toda a largura */
+    body>main{display:flex !important;flex-direction:column !important;width:100% !important;height:auto !important;min-height:100vh;padding:0 !important;border:0 !important;border-radius:0 !important;margin:0 !important;box-shadow:none !important;}
+    body>main>section:first-child{width:100% !important;min-height:140px;padding:20px 16px !important;gap:0 !important;}
+    body>main>section:first-child h1{font-size:22px !important;line-height:1.25 !important;margin-bottom:12px !important;}
+    body>main>section:first-child .login-destaques,body>main>section:first-child .login-rodape{display:none !important;}
+    body>main>section:first-child .w-12.h-1{margin-bottom:0 !important;}
+    body>main>section:last-child{width:100% !important;padding:24px 16px 40px !important;align-items:flex-start !important;}
+    body>main>section:last-child>div{width:100% !important;max-width:none !important;}
+  }
+</style></head><body class="bg-[#EDEBE6] font-body-default text-on-surface min-h-screen py-6 px-6 flex items-start justify-center"><a class="skip-link" href="#conteudo">Saltar para o conteúdo</a><div class="min-[900px]:hidden flex items-center justify-between gap-3 px-4 py-3 border-b border-[#E7E2D9] bg-surface-container-lowest"><div class="flex flex-col gap-0.5"><span class="font-headline-sm text-headline-sm text-[#232323] leading-tight">Caderneta Digital</span><span class="font-label-caps text-label-caps uppercase text-primary-container tracking-wider">ISPTEC</span></div><button aria-controls="menu-lateral" aria-expanded="false" class="h-10 px-3 rounded-[10px] bg-surface-container-lowest border border-[#8B8378] text-[#232323] font-body-strong text-body-strong flex items-center gap-2 cursor-pointer" id="btn-menu" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">menu</span><span>Menu</span></button></div><div class="app-shell w-full max-w-[1232px] h-[852px] bg-surface-container-lowest rounded-[24px] border border-[#E7E2D9] shadow-[0_24px_60px_rgba(35,35,35,0.08)] flex overflow-hidden"><aside id="menu-lateral" class="w-[232px] shrink-0 border-r border-[#E7E2D9] p-5 flex flex-col justify-between bg-surface-container-lowest"><div class="flex flex-col"><div class="flex flex-col gap-0.5 mb-6"><span class="font-headline-sm text-headline-sm text-[#232323] leading-tight">Caderneta Digital</span><span class="font-label-caps text-label-caps uppercase text-primary-container tracking-wider">ISPTEC</span></div><div class="h-px w-full bg-[#E7E2D9] mb-4"></div><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2 mt-4">Principal</span><nav aria-label="Navegação principal" class="flex flex-col gap-1.5"><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="ocorrencias" href="../ocorrencias/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">assignment_late</span><span class="font-body-default text-body-default">Ocorrências</span></a><a aria-current="page" class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 bg-[#F8E9E2] text-primary-container font-body-strong" data-path="alunos" href="../alunos/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">groups</span><span class="font-body-default text-body-default">Alunos</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="turmas" href="../turmas/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">class</span><span class="font-body-default text-body-default">Turmas</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="medidas" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">monitor_heart</span><span class="font-body-default text-body-default">Medidas</span></a></nav><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2 mt-4">Gestão</span><nav aria-label="Navegação gestão" class="flex flex-col gap-1.5"><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="relatorios" href="../relatorios/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">description</span><span class="font-body-default text-body-default">Relatórios</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="encarregados" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">family_restroom</span><span class="font-body-default text-body-default">Encarregados</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="reunioes" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">event</span><span class="font-body-default text-body-default">Reuniões</span></a></nav><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2 mt-4">Sistema</span><nav aria-label="Navegação sistema" class="flex flex-col gap-1.5"><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="configuracoes" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">settings</span><span class="font-body-default text-body-default">Configurações</span></a></nav></div><div class="pt-4 border-t border-[#E7E2D9] flex items-center gap-3"><div aria-hidden="true" class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div><div class="flex flex-col overflow-hidden min-w-0"><span class="font-body-strong text-[13px] text-[#232323] truncate leading-tight">Mayele da Cruz</span><span class="font-metadata text-metadata text-on-surface-variant truncate leading-tight">Coordenador de turno</span><a class="font-metadata text-metadata text-primary-container hover:underline cursor-pointer leading-tight mt-0.5" href="../entrar/code.html">Terminar sessão</a></div></div></aside><div class="flex-1 flex flex-col min-w-0 h-full"><header class="h-16 border-b border-[#E7E2D9] px-6 flex items-center justify-between bg-surface-container-lowest shrink-0"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45] shrink-0"></span><div class="flex items-center gap-1 font-body-strong text-[13px] text-[#232323]"><span>Turno da manhã</span><span class="text-outline">·</span><span class="font-data-mono text-data-mono text-[#232323]">30/11/2026</span></div></div><div class="w-[320px] h-10 border border-[#8B8378] rounded-[10px] px-3 flex items-center gap-2 bg-surface-container-lowest"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">search</span><input aria-label="Pesquisar aluno, turma ou ocorrência" class="w-full bg-transparent border-none outline-none font-body-default text-[13px] text-on-surface placeholder:text-on-surface-variant" placeholder="Pesquisar aluno, turma ou ocorrência" type="text"/></div><div class="flex items-center gap-3"><a class="h-10 bg-primary-container text-on-primary px-4 rounded-[10px] font-body-strong text-body-strong hover:bg-primary transition-colors flex items-center gap-2 shadow-none border-none cursor-pointer" type="button" href="../nova-ocorrencia/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span><span>Nova ocorrência</span></a><div aria-hidden="true" class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div></div></header><main class="flex-1 p-6 overflow-y-auto bg-surface-container-lowest" id="conteudo"><div class="flex flex-col w-full">
+<!-- 1. Breadcrumb e Topo -->
+<div class="css-topo flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<a class="inline-flex items-center gap-1.5 font-body-strong text-body-strong text-primary hover:text-primary-container transition-colors" href="../alunos/code.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Voltar à lista de alunos</span>
+</a>
+<span class="text-outline-variant font-body-default text-body-default">/</span>
+<span class="font-body-default text-body-default text-on-surface-variant">Alunos</span>
+<span class="text-outline-variant font-body-default text-body-default">/</span>
+<span class="font-body-strong text-body-strong text-on-surface">Ana Costa</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="h-6 px-2.5 rounded-[6px] bg-[#E7F2EA] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45]"></span>
+<span class="font-label-caps text-label-caps text-[#1F6B45]">Matrícula regular</span>
+</div>
+<div class="h-6 px-2.5 rounded-[6px] bg-[#F1EFEA] flex items-center gap-1.5">
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D]">ANO 2026/27</span>
+</div>
+</div>
+</div>
+<!-- 2. Cartão de Identidade Full-Width -->
+<section class="w-full bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] p-5 lg:p-6 mb-4 flex flex-col md:flex-row md:items-center justify-between gap-5">
+<div class="flex items-center gap-5 min-w-0">
+<!-- Avatar de Iniciais 72px -->
+<div class="w-[72px] h-[72px] rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline-lg text-headline-lg shrink-0 select-none">
+        AC
+      </div>
+<!-- Informações Principais -->
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-lg text-headline-lg text-[#232323] truncate">Ana Costa</h1>
+<span class="px-2 py-0.5 rounded-[4px] bg-[#F1EFEA] font-data-mono-sm text-data-mono-sm text-[#5C564D] tracking-wide">ALU-10A</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 mt-1">
+<span class="font-body-strong text-[13px] text-[#232323]">Turma 10.º A</span>
+<span class="text-outline text-[12px]">·</span>
+<span class="font-body-default text-[13px] text-[#5C564D]">Turno da manhã</span>
+<span class="text-outline text-[12px]">·</span>
+<span class="font-data-mono text-[13px] text-[#232323] font-medium">N.º 2026-0142</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-[#5C564D]">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-outline">family_restroom</span>
+<span class="font-body-default text-metadata text-[#5C564D]">Encarregado: <span class="font-body-strong text-[#232323]">Maria Costa</span> (dados fictícios)</span>
+</div>
+</div>
+</div>
+<!-- Botões de Ação Rápidos -->
+<div class="flex items-center gap-2.5 shrink-0 self-end md:self-center">
+<button class="h-10 px-4 rounded-[10px] bg-surface-container-lowest border border-[#8B8378] text-[#232323] hover:bg-[#F1EFEA] transition-colors flex items-center gap-2 font-body-strong text-body-strong cursor-pointer" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#5C564D]">print</span>
+<span>Imprimir histórico</span>
+</button>
+<a class="h-10 px-4 rounded-[10px] bg-primary-container hover:bg-primary text-on-primary transition-colors flex items-center gap-2 font-body-strong text-body-strong cursor-pointer" href="../nova-ocorrencia/code.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span>
+<span>Registar ocorrência</span>
+</a>
+</div>
+</section>
+<!-- 3. Grelha Inferior de 12 Colunas (8 + 4) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+<!-- COLUNA ESQUERDA: Histórico do Aluno (8 Colunas) -->
+<section class="lg:col-span-8 bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] p-5">
+<!-- Cabeçalho do Histórico com Tabs de Filtro -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E7E2D9]">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-[#232323]">Histórico</h2>
+<span class="w-5 h-5 rounded-full bg-[#F1EFEA] text-[#5C564D] font-data-mono-sm text-[11px] flex items-center justify-center font-bold">4</span>
+</div>
+<!-- Segmented Tabs 36px -->
+<div role="group" aria-label="Filtrar histórico" class="h-9 p-1 rounded-[10px] bg-[#F1EFEA] inline-flex items-center gap-1 self-start sm:self-auto" id="history-tabs">
+<button class="h-7 px-3 rounded-[7px] bg-[#232323] text-surface-bright font-label-caps text-label-caps tracking-wide transition-all shadow-none" data-filter="all" aria-pressed="true" type="button">
+            Tudo
+          </button>
+<button class="h-7 px-3 rounded-[7px] text-[#5C564D] hover:text-[#232323] font-label-caps text-label-caps tracking-wide transition-all" data-filter="ocorrencias" aria-pressed="false" type="button">
+            Ocorrências
+          </button>
+<button class="h-7 px-3 rounded-[7px] text-[#5C564D] hover:text-[#232323] font-label-caps text-label-caps tracking-wide transition-all" data-filter="contactos" aria-pressed="false" type="button">
+            Contactos
+          </button>
+<button class="h-7 px-3 rounded-[7px] text-[#5C564D] hover:text-[#232323] font-label-caps text-label-caps tracking-wide transition-all" data-filter="reunioes" aria-pressed="false" type="button">
+            Reuniões
+          </button>
+</div>
+</div>
+<!-- Timeline do Histórico -->
+<div class="flex flex-col mt-4 relative">
+<!-- Linha guia vertical contínua -->
+<div class="absolute left-[78px] top-4 bottom-6 w-px bg-[#E7E2D9] pointer-events-none"></div>
+<!-- ITEM 1: Ocorrência Recente -->
+<article class="timeline-row flex items-start gap-3 py-3 border-b border-[#E7E2D9] last:border-b-0 group" data-category="ocorrencias">
+<!-- Coluna Data 64px -->
+<div class="w-16 shrink-0 flex flex-col text-right pr-2">
+<span class="font-data-mono text-data-mono text-[#232323] font-bold">24/11</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D]">10:45</span>
+</div>
+<!-- Tile de Tipo com Linha -->
+<div class="relative z-10 w-8 h-8 rounded-[8px] bg-[#FBE7E2] text-[#A61B1B] flex items-center justify-center shrink-0 border border-[#FBE7E2]">
+<span aria-hidden="true" class="material-symbols-outlined text-[17px]">warning</span>
+</div>
+<!-- Bloco de Conteúdo -->
+<div class="flex-1 min-w-0 pl-1">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-strong text-[14px] text-[#232323]">Tentativa de saída do recinto escolar sem autorização</span>
+<span class="font-data-mono-sm text-data-mono-sm text-outline">#142</span>
+</div>
+<p class="font-body-default text-[13px] text-[#5C564D] mt-0.5 leading-snug">
+                  Intercetada na portaria secundária durante a transição de tempo letivo. Advertência verbal e comunicação formal ao encarregado.
+                </p>
+<div class="flex items-center gap-3 mt-1.5 font-metadata text-metadata text-[#5C564D]">
+<span class="inline-flex items-center gap-1">
+<span aria-hidden="true" class="material-symbols-outlined text-[14px] text-outline">person</span>
+<span>Coord. Mayele da Cruz</span>
+</span>
+<span>·</span>
+<span class="inline-flex items-center gap-1">
+<span aria-hidden="true" class="material-symbols-outlined text-[14px] text-outline">meeting_room</span>
+<span>Portão B</span>
+</span>
+</div>
+</div>
+<!-- Chip de Estado -->
+<div class="h-6 px-2.5 rounded-[6px] bg-[#E7F2EA] flex items-center gap-1.5 shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45]"></span>
+<span class="font-label-caps text-[10px] text-[#1F6B45] tracking-wide">Concluída</span>
+</div>
+</div>
+</div>
+</article>
+<!-- ITEM 2: Contacto Telefónico -->
+<article class="timeline-row flex items-start gap-3 py-3 border-b border-[#E7E2D9] last:border-b-0 group" data-category="contactos">
+<!-- Coluna Data 64px -->
+<div class="w-16 shrink-0 flex flex-col text-right pr-2">
+<span class="font-data-mono text-data-mono text-[#232323] font-bold">18/11</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D]">14:20</span>
+</div>
+<!-- Tile de Tipo -->
+<div class="relative z-10 w-8 h-8 rounded-[8px] bg-[#E6EEF4] text-[#2F5D7C] flex items-center justify-center shrink-0 border border-[#E6EEF4]">
+<span aria-hidden="true" class="material-symbols-outlined text-[17px]">call</span>
+</div>
+<!-- Bloco de Conteúdo -->
+<div class="flex-1 min-w-0 pl-1">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-strong text-[14px] text-[#232323]">Contacto com encarregada de educação</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D]">(4 min)</span>
+</div>
+<p class="font-body-default text-[13px] text-[#5C564D] mt-0.5 leading-snug">
+                  Chamada telefónica estabelecida com Maria Costa. Notificação de ocorrência comportamental e reforço de horários de entrada.
+                </p>
+<div class="flex items-center gap-3 mt-1.5 font-metadata text-metadata text-[#5C564D]">
+<span class="inline-flex items-center gap-1">
+<span aria-hidden="true" class="material-symbols-outlined text-[14px] text-outline">phone_in_talk</span>
+<span>+244 923 000 142</span>
+</span>
+<span>·</span>
+<span>Encarregada informada</span>
+</div>
+</div>
+<!-- Chip de Estado -->
+<div class="h-6 px-2.5 rounded-[6px] bg-[#E6EEF4] flex items-center gap-1.5 shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-[#2F5D7C]"></span>
+<span class="font-label-caps text-[10px] text-[#2F5D7C] tracking-wide">Realizado</span>
+</div>
+</div>
+</div>
+</article>
+<!-- ITEM 3: Atraso Injustificado -->
+<article class="timeline-row flex items-start gap-3 py-3 border-b border-[#E7E2D9] last:border-b-0 group" data-category="ocorrencias">
+<!-- Coluna Data 64px -->
+<div class="w-16 shrink-0 flex flex-col text-right pr-2">
+<span class="font-data-mono text-data-mono text-[#232323] font-bold">04/11</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D]">08:15</span>
+</div>
+<!-- Tile de Tipo -->
+<div class="relative z-10 w-8 h-8 rounded-[8px] bg-[#F1EFEA] text-[#5C564D] flex items-center justify-center shrink-0 border border-[#F1EFEA]">
+<span aria-hidden="true" class="material-symbols-outlined text-[17px]">schedule</span>
+</div>
+<!-- Bloco de Conteúdo -->
+<div class="flex-1 min-w-0 pl-1">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-strong text-[14px] text-[#232323]">Atraso injustificado no 1.º tempo de aula</span>
+<span class="font-data-mono-sm text-data-mono-sm text-outline">#118</span>
+</div>
+<p class="font-body-default text-[13px] text-[#5C564D] mt-0.5 leading-snug">
+                  Entrada na sala de aula às 08h15 na disciplina de Matemática. Justificação não apresentada no prazo regulamentar de 48 horas.
+                </p>
+<div class="flex items-center gap-3 mt-1.5 font-metadata text-metadata text-[#5C564D]">
+<span class="inline-flex items-center gap-1">
+<span aria-hidden="true" class="material-symbols-outlined text-[14px] text-outline">meeting_room</span>
+<span>Sala 204</span>
+</span>
+<span>·</span>
+<span>Prof. J. Baptista</span>
+</div>
+</div>
+<!-- Chip de Estado -->
+<div class="h-6 px-2.5 rounded-[6px] bg-[#E7F2EA] flex items-center gap-1.5 shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45]"></span>
+<span class="font-label-caps text-[10px] text-[#1F6B45] tracking-wide">Concluída</span>
+</div>
+</div>
+</div>
+</article>
+<!-- ITEM 4: Reunião Pedagógica Presencial -->
+<article class="timeline-row flex items-start gap-3 py-3 border-b border-[#E7E2D9] last:border-b-0 group" data-category="reunioes">
+<!-- Coluna Data 64px -->
+<div class="w-16 shrink-0 flex flex-col text-right pr-2">
+<span class="font-data-mono text-data-mono text-[#232323] font-bold">15/10</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D]">11:00</span>
+</div>
+<!-- Tile de Tipo -->
+<div class="relative z-10 w-8 h-8 rounded-[8px] bg-[#F1EFEA] text-[#232323] flex items-center justify-center shrink-0 border border-[#F1EFEA]">
+<span aria-hidden="true" class="material-symbols-outlined text-[17px]">groups</span>
+</div>
+<!-- Bloco de Conteúdo -->
+<div class="flex-1 min-w-0 pl-1">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-strong text-[14px] text-[#232323]">Reunião presencial com encarregada e direção</span>
+<span class="font-data-mono-sm text-data-mono-sm text-outline">ACTA-08</span>
+</div>
+<p class="font-body-default text-[13px] text-[#5C564D] mt-0.5 leading-snug">
+                  Comparecimento da mãe Maria Costa. Alinhamento disciplinar do início de trimestre e definição de plano de acompanhamento de assiduidade.
+                </p>
+<div class="flex items-center gap-3 mt-1.5 font-metadata text-metadata text-[#5C564D]">
+<span class="inline-flex items-center gap-1">
+<span aria-hidden="true" class="material-symbols-outlined text-[14px] text-outline">domain</span>
+<span>Gabinete de Coordenação</span>
+</span>
+<span>·</span>
+<span>Diretor de Turma e Coord. de Turno</span>
+</div>
+</div>
+<!-- Chip de Estado -->
+<div class="h-6 px-2.5 rounded-[6px] bg-[#F1EFEA] flex items-center gap-1.5 shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-[#5C564D]"></span>
+<span class="font-label-caps text-[10px] text-[#232323] tracking-wide">Realizada</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- COLUNA DIREITA: Medidas e Encarregado (4 Colunas) -->
+<div class="lg:col-span-4 flex flex-col gap-4">
+<!-- Cartão 1: Medidas Disciplinares e Pedagógicas -->
+<section class="bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] p-5">
+<div class="flex items-center justify-between pb-3.5 border-b border-[#E7E2D9]">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-[#232323]">Medidas</h2>
+<span class="w-5 h-5 rounded-full bg-[#F1EFEA] text-[#5C564D] font-data-mono-sm text-[11px] flex items-center justify-center font-bold">2</span>
+</div>
+<span class="font-label-caps text-label-caps text-[#5C564D] uppercase">PEDAGÓGICAS</span>
+</div>
+<div class="flex flex-col divide-y divide-[#E7E2D9]">
+<!-- Linha 1 -->
+<div class="py-3 flex flex-col gap-1.5 first:pt-3">
+<div class="flex items-start justify-between gap-2">
+<span class="font-body-strong text-[13px] text-[#232323] leading-snug">Advertência registada</span>
+<div class="h-6 px-2 rounded-[6px] bg-[#E7F2EA] flex items-center gap-1.5 shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45]"></span>
+<span class="font-label-caps text-[10px] text-[#1F6B45]">Concluída</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-[#5C564D] font-metadata text-metadata">
+<span>Referente a ocorrência</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#232323] font-semibold">#142</span>
+<span>· Registo oficial</span>
+</div>
+</div>
+<!-- Linha 2 -->
+<div class="py-3 flex flex-col gap-1.5 last:pb-1">
+<div class="flex items-start justify-between gap-2">
+<span class="font-body-strong text-[13px] text-[#232323] leading-snug">Acompanhamento de assiduidade</span>
+<div class="h-6 px-2 rounded-[6px] bg-[#E6EEF4] flex items-center gap-1.5 shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-[#2F5D7C]"></span>
+<span class="font-label-caps text-[10px] text-[#2F5D7C]">Em curso</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-[#5C564D] font-metadata text-metadata">
+<span>Turno da manhã</span>
+<span>·</span>
+<span>Válido até fim do 1.º Trimestre</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Cartão 2: Encarregado de Educação -->
+<section class="bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] p-5">
+<div class="flex items-center justify-between pb-3.5 border-b border-[#E7E2D9]">
+<h2 class="font-headline-sm text-headline-sm text-[#232323]">Encarregado</h2>
+<span class="font-label-caps text-label-caps text-outline uppercase">FAMÍLIA</span>
+</div>
+<div class="flex flex-col gap-3 mt-3.5">
+<!-- Nome e Parentesco -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-body-strong text-[15px] text-[#232323]">Maria Costa</span>
+<span class="font-metadata text-metadata text-[#5C564D]">Grau de parentesco: <span class="text-[#232323] font-medium">Mãe</span></span>
+</div>
+<div class="w-8 h-8 rounded-full bg-[#F1EFEA] flex items-center justify-center text-[#5C564D]">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+<!-- Dados Técnicos de Contacto -->
+<div class="p-3 rounded-[10px] bg-[#F1EFEA] border border-[#E7E2D9] flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-metadata text-metadata text-[#5C564D] flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]">call</span>
+<span>Telefone</span>
+</span>
+<span class="font-data-mono text-[12px] text-[#232323] font-medium">+244 923 000 142</span>
+</div>
+<div class="h-px bg-[#E7E2D9] w-full"></div>
+<div class="flex items-center justify-between">
+<span class="font-metadata text-metadata text-[#5C564D] flex items-center gap-1.5">
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]">mail</span>
+<span>E-mail</span>
+</span>
+<span class="font-body-default text-[12px] text-[#232323] truncate max-w-[170px]" title="m.costa.exemplo@isptec.co.ao">
+                m.costa.exemplo@isptec.co.ao
+              </span>
+</div>
+</div>
+<!-- Metadado de Contactos Realizados -->
+<div class="flex items-center gap-2 px-1 text-[#5C564D] font-metadata text-metadata">
+<span class="w-1.5 h-1.5 rounded-full bg-[#F2B705]"></span>
+<span>2 contactos registados neste período letivo</span>
+</div>
+<!-- Botão Secundário de Contacto -->
+<button class="w-full h-10 mt-1 rounded-[10px] bg-surface-container-lowest border border-[#8B8378] text-[#232323] hover:bg-[#F1EFEA] transition-colors flex items-center justify-center gap-2 font-body-strong text-body-strong cursor-pointer" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#5C564D]">contact_phone</span>
+<span>Registar contacto</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script>
+  // Micro-interação das Tabs de Histórico
+  document.querySelectorAll('#history-tabs button').forEach(button => {
+    button.addEventListener('click', () => {
+      const activeFilter = button.getAttribute('data-filter');
+      
+      // Atualiza estilo dos botões das tabs
+      document.querySelectorAll('#history-tabs button').forEach(btn => {
+        btn.classList.remove('bg-[#232323]', 'text-surface-bright');
+        btn.classList.add('text-[#5C564D]');
+      });
+      button.classList.add('bg-[#232323]', 'text-surface-bright');
+      button.classList.remove('text-[#5C564D]');
+      document.querySelectorAll('#history-tabs button').forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn === button)); });
+
+      // Filtra as linhas da lista
+      const rows = document.querySelectorAll('.timeline-row');
+      rows.forEach(row => {
+        const cat = row.getAttribute('data-category');
+        if (activeFilter === 'all' || cat === activeFilter) {
+          row.style.display = 'flex';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    });
+  });
+  document.getElementById('history-tabs').addEventListener('keydown', function (evento) {
+    var botoes = Array.prototype.slice.call(this.querySelectorAll('button'));
+    var indice = botoes.indexOf(document.activeElement);
+    if (indice < 0) return;
+    var destino = null;
+    if (evento.key === 'ArrowRight') destino = botoes[(indice + 1) % botoes.length];
+    if (evento.key === 'ArrowLeft') destino = botoes[(indice - 1 + botoes.length) % botoes.length];
+    if (evento.key === 'Home') destino = botoes[0];
+    if (evento.key === 'End') destino = botoes[botoes.length - 1];
+    if (destino) { evento.preventDefault(); destino.focus(); }
+  });
+</script></main></div></div><nav aria-label="Atalhos" class="min-[900px]:hidden fixed bottom-0 left-0 right-0 h-[64px] bg-surface-container-lowest border-t border-[#E7E2D9] flex items-stretch z-50"><a class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[#5C564D]" href="../ocorrencias/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">assignment_late</span><span class="font-metadata text-metadata">Ocorrências</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-primary-container" href="../alunos/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">groups</span><span class="font-metadata text-metadata">Alunos</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[#5C564D]" href="../turmas/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">class</span><span class="font-metadata text-metadata">Turmas</span></a><button aria-controls="menu-lateral" aria-expanded="false" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[#5C564D] cursor-pointer" id="btn-mais" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">menu</span><span class="font-metadata text-metadata">Mais</span></button></nav><script>
+  (function () {
+    var b = document.getElementById('btn-menu');
+    var m = document.getElementById('menu-lateral');
+    var mais = document.getElementById('btn-mais');
+    if (!b || !m) return;
+    function abrir() {
+      b.setAttribute('aria-expanded', 'true');
+      if (mais) mais.setAttribute('aria-expanded', 'true');
+      m.classList.add('menu-aberto');
+    }
+    function fechar() {
+      b.setAttribute('aria-expanded', 'false');
+      if (mais) mais.setAttribute('aria-expanded', 'false');
+      m.classList.remove('menu-aberto');
+    }
+    b.addEventListener('click', function () {
+      if (b.getAttribute('aria-expanded') === 'true') fechar(); else abrir();
+    });
+    if (mais) {
+      mais.addEventListener('click', function () {
+        abrir();
+        window.scrollTo(0, 0);
+        var primeiro = m.querySelector('a');
+        if (primeiro) primeiro.focus();
+      });
+    }
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape' && m.classList.contains('menu-aberto')) {
+        fechar();
+        b.focus();
+      }
+    });
+  })();
+</script></body></html>
