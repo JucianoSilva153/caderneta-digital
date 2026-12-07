@@ -23,8 +23,8 @@ individual de cada aluno.
 
 ## Links
 
-- **Repositório:** (preencher após criar no GitHub)
-- **Quadro Kanban (GitHub Projects):** (preencher após criar)
+- **Repositório:** https://github.com/JucianoSilva153/caderneta-digital
+- **Quadro Kanban (GitHub Projects):** https://github.com/users/JucianoSilva153/projects/4
 - **Aplicação publicada:** ainda não publicada
 
 ## Stack
