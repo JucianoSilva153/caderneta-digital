@@ -81,10 +81,10 @@ devJuciano  →  PR para main  →  revisão  →  Create a merge commit (nunca 
 
 | Membro | Contribuição na S4 | Revisão na S4 |
 |---|---|---|
-| Juciano (PO) | S4-05 frontend de ocorrências | Revê o backend do M2 (S4-02) |
-| Yuri (SM) | S4-07 registo da sprint + apoio aos testes | Revê o #20 (S4-01) |
-| Pimba (Dev) | S4-02 e S4-04 backend | Revê o frontend M2 (S4-03) |
-| Mayele (Dev) | S4-01 (#20) e S4-03 frontend M2 | Revê o frontend de ocorrências (S4-05) |
+| Juciano (PO) | S4-05 frontend de ocorrências (#48) | Revê o backend do M2 (#45) |
+| Yuri (SM) | S4-07 registo da sprint (#49) + apoio aos testes | Revê o frontend M2 (#46) |
+| Pimba (Dev) | S4-02 (#45) e S4-04 (#47) backend | Revê o frontend M3 (#48) |
+| Mayele (Dev) | S4-01 (#20, concluído) e S4-03 (#46) frontend M2 | Revê o backend M3 (#47) |
 
 **Critérios em falta na S3 que a S4 tem de fechar:** o Pimba não reviu nenhum PR na S3 e o
 Mayele não teve contribuição (o #20 foi cortado). Na S4 ambos têm item próprio e revisão
