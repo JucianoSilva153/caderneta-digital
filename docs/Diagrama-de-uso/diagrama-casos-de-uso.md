@@ -92,8 +92,8 @@ Nos casos de uso incluídos ou que estendem, o ator liga-se apenas ao caso de us
 
 | Ator | Perfil | Herda de | O que acrescenta |
 |---|---|---|---|
-| Funcionário / Professor | `FUNCIONARIO` | — (ator base) | Inicia sessão, pesquisa turmas e alunos e regista ocorrências. **Não** aplica medidas (RN-05) |
-| Coordenador de Turno | `COORDENADOR` | Funcionário | Gere turnos, cursos, classes, turmas e alunos; regista medidas e acompanha-as; consulta e exporta o histórico; regista encarregados e os contactos com eles; agenda reuniões; gera relatórios |
+| Funcionário / Professor | `EMPLOYEE` | — (ator base) | Inicia sessão, pesquisa turmas e alunos e regista ocorrências. **Não** aplica medidas (RN-05) |
+| Coordenador de Turno | `COORDINATOR` | Funcionário | Gere turnos, cursos, classes, turmas e alunos; regista medidas e acompanha-as; consulta e exporta o histórico; regista encarregados e os contactos com eles; agenda reuniões; gera relatórios |
 | Administrador | `ADMIN` | Coordenador | Gere contas de utilizador. **É o único ator ligado a este caso de uso** |
 
 Não existe um ator «Utilizador» separado, porque ficaria sem ações próprias e duplicaria o Funcionário.
@@ -166,7 +166,7 @@ Na coluna «Atores», **(herdado)** indica que o ator chega ao caso de uso atrav
 ## 5. Regras de negócio refletidas
 
 - **RN-02:** uma ocorrência tem pelo menos um aluno, daí «Registar ocorrência» incluir «Associar alunos».
-- **RN-05:** só `ADMIN` e `COORDENADOR` aplicam ou alteram medidas. «Registar medida» e «Acompanhar medida» estão ligados ao Coordenador, e o Funcionário não os herda. É também esta regra, com a secção 2, que concretiza o RF-02.
+- **RN-05:** só `ADMIN` e `COORDINATOR` aplicam ou alteram medidas. «Registar medida» e «Acompanhar medida» estão ligados ao Coordenador, e o Funcionário não os herda. É também esta regra, com a secção 2, que concretiza o RF-02.
 - **RN-06:** o histórico não é editável, daí «Consultar histórico» e «Exportar histórico» serem apenas de consulta e exportação.
 - **RN-07:** uma conta desativada não inicia sessão, o que é tratado em «Iniciar sessão» e «Gerir contas».
 
