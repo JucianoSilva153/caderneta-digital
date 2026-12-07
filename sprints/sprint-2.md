@@ -38,6 +38,12 @@ acesso por perfil — ligada ao ecrã de login em React.
 **Risco declarado no planeamento:** o Pimba concentra 4 itens e é a única pessoa no
 backend; S2-04 bloqueia S2-05, S2-06, S2-07 e S2-09.
 
+**Estado no fecho (01/12):** S2-01 a S2-04 e S2-08 ficaram concluídos. S2-05, S2-06 e S2-07
+**não** ficaram concluídos e passaram para a Sprint 3, onde o Pimba os executou (02–05/12);
+a S2-09 também não foi concluída e ficou para a S3 (#20). Os identificadores `S2-xx` mantêm-se
+por serem os originais — os três primeiros foram executados na Sprint 3 e a S2-09 continua
+por executar.
+
 ## Reuniões diárias
 
 | Data | Registo |
@@ -94,9 +100,9 @@ backend; S2-04 bloqueia S2-05, S2-06, S2-07 e S2-09.
 ### 01/12/2026
 
 **Pimba (Developer)**
-- Fiz: fechar S2-04 e correr a migração, S2-05 -> Registo de utilizadores com palavra-passe protegida, S2-06 -> Login com JWT, S2-07 -> Controlo de acesso por perfil.
+- Fiz: fechar S2-04 e correr a migração.
 - Vou fazer: sem novas actividades 
-- Impedimentos: Atraso na actividade S2-03 impossibilitando o avanço da respectiva actividade.
+- Impedimentos: nenhum.
 
 **Mayele (Developer)**
 - Fiz: S2-08 — três ecrãs no Stitch (login, painel, ficha do aluno)atribuídas neste dia.
@@ -116,12 +122,18 @@ backend; S2-04 bloqueia S2-05, S2-06, S2-07 e S2-09.
 
 ### Contribuições e revisões
 
-| Membro | Contribuição| Revisões  |
+> **Correção de 05/12/2026 (Juciano, PO):** a tabela anterior punha na coluna «Revisões»
+> os PRs da própria pessoa e atribuía ao Mayele o PR #1, que é do Yuri. A tabela abaixo foi
+> refeita com os dados reais do GitHub — autor de cada PR e revisões submetidas em PRs de
+> outros membros. Correção feita pelo Juciano para acelerar o fecho do registo; o SM valida
+> e assume o documento.
+
+| Membro | Contribuição (PRs próprios) | Revisões feitas (PRs de outros membros) |
 |---|---|---|
-| Juciano| S2-01 e S2-02 | https://github.com/JucianoSilva153/caderneta-digital/pull/27 e https://github.com/JucianoSilva153/caderneta-digital/pull/28 |
-| Yuri   | S2-03 e S2-10 | https://github.com/JucianoSilva153/caderneta-digital/pull/29 e https://github.com/JucianoSilva153/caderneta-digital/pull/35 |
-| Pimba  | S2-04 | https://github.com/JucianoSilva153/caderneta-digital/pull/33 |
-| Mayele | S2-08 | https://github.com/JucianoSilva153/caderneta-digital/pull/1 |
+| Juciano | [#27](https://github.com/JucianoSilva153/caderneta-digital/pull/27) S2-01 requisitos · [#28](https://github.com/JucianoSilva153/caderneta-digital/pull/28) S2-02 histórias | [#29](https://github.com/JucianoSilva153/caderneta-digital/pull/29) alterações pedidas · [#31](https://github.com/JucianoSilva153/caderneta-digital/pull/31) alterações pedidas · [#32](https://github.com/JucianoSilva153/caderneta-digital/pull/32) comentário · [#33](https://github.com/JucianoSilva153/caderneta-digital/pull/33) aprovado · [#34](https://github.com/JucianoSilva153/caderneta-digital/pull/34) aprovado |
+| Yuri | [#29](https://github.com/JucianoSilva153/caderneta-digital/pull/29) S2-03 casos de uso · [#35](https://github.com/JucianoSilva153/caderneta-digital/pull/35) S2-10 registo da sprint | [#27](https://github.com/JucianoSilva153/caderneta-digital/pull/27) aprovado · [#28](https://github.com/JucianoSilva153/caderneta-digital/pull/28) aprovado |
+| Pimba | [#32](https://github.com/JucianoSilva153/caderneta-digital/pull/32) aplicação inicial e modelo de dados · [#33](https://github.com/JucianoSilva153/caderneta-digital/pull/33) refinamento do modelo e dados iniciais | [#29](https://github.com/JucianoSilva153/caderneta-digital/pull/29) 3 comentários |
+| Mayele | [#31](https://github.com/JucianoSilva153/caderneta-digital/pull/31) protótipo validado (merge na `devMayele`) · [#34](https://github.com/JucianoSilva153/caderneta-digital/pull/34) protótipo integrado na `main` (8 ecrãs) | [#35](https://github.com/JucianoSilva153/caderneta-digital/pull/35) alterações pedidas → aprovado |
 
 
 ### Acções de melhoria para a Sprint 3

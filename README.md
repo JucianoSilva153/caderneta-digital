@@ -33,24 +33,45 @@ individual de cada aluno.
 |---|---|
 | Frontend | React 18 + Vite + TypeScript |
 | Backend | NestJS + TypeScript |
-| Base de dados | PostgreSQL via Prisma |
+| Base de dados | PostgreSQL 16 via Prisma (Docker Compose em desenvolvimento) |
 | Processo | Git, GitHub, GitHub Projects (Kanban), Scrum |
 | Autenticação | JWT com controlo de acesso por perfil |
 
 ## Como executar localmente
 
-Requisitos: Node.js 20 ou superior.
+Requisitos: Node.js 20 ou superior e Docker (ou um PostgreSQL 16 local).
 
-### Backend
+### 1. Base de dados
+
+```bash
+docker compose up -d
+# PostgreSQL 16 em localhost:5434 — utilizador, palavra-passe e base: caderneta
+```
+
+Sem Docker, instale o PostgreSQL 16, crie a base `caderneta` e ajuste o
+`DATABASE_URL` em `backend/.env`.
+
+### 2. Backend
 
 ```bash
 cd backend
 npm install
 cp .env.example .env        # Windows PowerShell: Copy-Item .env.example .env
 npx prisma generate
-npx prisma migrate dev --name init
+npx prisma migrate deploy   # aplica as migrações versionadas
+npm run seed                # cria a conta de administrador (dados fictícios)
 npm run start:dev
 # API em http://localhost:3000/api/health
+```
+
+O `npm run seed` lê `SEED_MANAGER_EMAIL` e `SEED_MANAGER_PASSWORD` do `.env` e pode
+ser executado mais de uma vez (não duplica a conta).
+
+Para recomeçar a base de dados do zero:
+
+```bash
+docker compose down -v && docker compose up -d
+cd backend && npx prisma migrate deploy && npm run seed
 ```
 
 > Nota: esta pasta ("Lab #2") contém o carácter `#`, que o Vite não suporta bem. Por isso os
