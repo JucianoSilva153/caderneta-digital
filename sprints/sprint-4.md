@@ -34,23 +34,27 @@ guardar o dado de base do coordenador.
 
 | Item | Histórias / issues | Responsável | Tamanho | Estado à entrada |
 |---|---|---|---|---|
-| S4-01 Ligar o ecrã de login à API | #20 (S3-09) | Mayele | M | PR #41 aberto, em conflito |
-| S4-02 Backend M2 — turnos, cursos, classes, turmas e alunos | H-01 a H-05 (RF-04 a RF-09), épico #23 | Pimba | G | Por começar |
-| S4-03 Frontend M2 — lista e formulários de turmas e alunos | H-03 a H-05 | Mayele | M | Por começar |
-| S4-04 Backend M3 — ocorrências, alunos associados, testemunhas e filtros | H-06 a H-09 (RF-10 a RF-13), épico #24 | Pimba | G | Por começar |
-| S4-05 Frontend M3 — lista e registo de ocorrência | H-06, H-09 | Juciano | M | Por começar |
+| S4-01 Ligar o ecrã de login à API | #20 (S3-09) | Mayele | M | **Concluído a 07/12** — PR #41 mergeado (`7744b65`) |
+| S4-02 Backend M2 — turnos, cursos, classes, turmas e alunos | H-01 a H-05 (RF-04 a RF-09), épico #23 · **issue #45** | Pimba | G | Por começar |
+| S4-03 Frontend M2 — lista e formulários de turmas e alunos | H-03 a H-05 · **issue #46** | Mayele | M | Por começar |
+| S4-04 Backend M3 — ocorrências, alunos associados, testemunhas e filtros | H-06 a H-09 (RF-10 a RF-13), épico #24 · **issue #47** | Pimba | G | Por começar |
+| S4-05 Frontend M3 — lista e registo de ocorrência | H-06, H-09 · **issue #48** | Juciano | M | Por começar |
 | S4-06 Testes e revisões cruzadas | Todos os itens acima | Todos | P | Transversal |
-| S4-07 Registo da Sprint 4 | — | Yuri (SM) | P | Este documento |
+| S4-07 Registo da Sprint 4 | **issue #49** | Yuri (SM) | P | Este documento |
 
 **Fora do âmbito da S4 (passa para a S5):** M4 — medidas aplicadas (épico #25), M5 — histórico do
 aluno (épico #26), contactos com encarregados, relatórios e impressão. Se a S4 fechar cedo, o
 M4 arranca ainda na S4; não é compromisso.
 
+**Nota de quadro (manual).** As issues #45–#49 foram criadas a 07/12. Falta atribuí-las à
+**Iteration Sprint 4** no GitHub Projects — a automação usada para o fecho não tem o âmbito
+`read:project`. As #23 e #24 passam para a S4; as #25 e #26 para a S5.
+
 ## Dependências e ordem de execução
 
-1. **#20 (Mayele)** não depende do M2: a API de autenticação já está na `main`. O PR #41 tem de
-   ser **rebaseado sobre a `main` e retargetado para `devJuciano`** antes de ser revisto — está
-   `dirty` e baseado em `f351fca` (02/12), antes dos merges da S3.
+1. **#20 (Mayele)** — concluído. O PR #41 foi sincronizado com a `main` (merge `9cae706`),
+   retargetado para `devJuciano` e mergeado a 07/12 (`7744b65`). O ecrã de login já fala com a
+   API e valida a sessão em `GET /api/auth/profile`.
 2. **M2 backend (Pimba)** é a base de tudo: sem turma não há aluno, sem aluno não há ocorrência.
    Tem de entrar primeiro (dias 1–2).
 3. **M3 backend (Pimba)** depende do M2 (aluno e turma). Dias 3–4.
