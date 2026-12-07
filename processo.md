@@ -250,12 +250,41 @@ A IA é usada como ferramenta de apoio, nunca como substituta da compreensão. R
 
 As decisões finais, a verificação manual do contraste e a tradução são feitas pelos membros. Nenhum dado real de alunos ou encarregados foi introduzido nestas ferramentas.
 
+### Declaração específica — protótipo em HTML (01/12/2026)
+
+| Ferramenta | Finalidade | Parte do trabalho | Estado |
+|---|---|---|---|
+| **Stitch** (Google) | Gerar o ecrã «Nova ocorrência» da direção «Campus Caderneta» a partir de [docs/prototipo/prompts-stitch.md](docs/prototipo/prompts-stitch.md). | Ficheiros em [docs/prototipo/stitch/nova-ocorrencia/](docs/prototipo/stitch/nova-ocorrencia/). O export está em `original/`; a versão revista tem as treze correções descritas em [LEIA-ME.md](docs/prototipo/stitch/LEIA-ME.md). | Usada em 01/12/2026. |
+| **OpenCode** (modelo Big Pickle) | Converter o export em HTML navegável, escrever os três ecrãs mínimos em falta, uniformizar PT-PT, aplicar o shell responsivo e verificar contraste e foco. | [docs/prototipo/stitch/](docs/prototipo/stitch/) (índice e quatro ecrãs), [design-system.md](docs/prototipo/design-system.md) v2.0, [decisoes.md](docs/prototipo/decisoes.md) (decisões 19–24) e [stitch/LEIA-ME.md](docs/prototipo/stitch/LEIA-ME.md). Não gerou issues, ramos, PRs nem registos de sprint. | Usada pelo membro responsável pelo frontend; cada ecrã foi revisto no browser a 360 px e a 1280 px. |
+
+Os três ecrãs construídos sem exportação do Stitch (Entrar, Ocorrências e Ficha do aluno) foram escritos a partir dos textos e da composição já fixados em [prompts-stitch.md](docs/prototipo/prompts-stitch.md); nenhum requisito novo foi inventado.
+
 **Resultado da verificação (atividade 8).** Ver [docs/parte1/atividade-8.md](docs/parte1/atividade-8.md):
 a resposta de uma ferramenta de IA à pergunta «Quais são os papéis do Scrum e os seus
 eventos?» foi comparada com o Scrum Guide 2020 e continha pelo menos três divergências —
 o uso de «papéis» em vez de «responsabilidades», a ideia de que a reunião diária é liderada
 pelo Scrum Master e a classificação do refinamento do _backlog_ como evento oficial. Por
 isso, a regra 1 é obrigatória e não opcional.
+
+### Declaração específica — ecrã Entrar ligado à API (05/12/2026)
+
+| Ferramenta | Finalidade | Parte do trabalho | Estado |
+|---|---|---|---|
+| **OpenCode** (modelo DeepSeek V4.1 Flash Free) | Reorganizar o frontend segundo o guia de componentes, substituir a paleta azul pela «Campus Caderneta» e ligar o ecrã Entrar à API NestJS (login com JWT e restauro de sessão). | [frontend/src/components/](frontend/src/components/) (`App`, `LoginPage`, `OccurrencesPage`, `Navbar`, `PageContainer`, `features/auth/*` e `styles/*`), [frontend/index.html](frontend/index.html), [frontend/.env.example](frontend/.env.example) e revisão de [docs/frontend/componentes.md](docs/frontend/componentes.md) para a versão 1.1. Não gerou issues, ramos, PRs nem registos de sprint. | Usada pelo membro responsável pelo frontend. Verificado com `npm run build` e no browser a 360 px e ~1000 px, contra um servidor local que respeita o contrato `POST /api/auth/login` + `GET /api/auth/profile`; faltou repetir com a base de dados real e um utilizador do seed. |
+
+Nenhum dado real de alunos, encarregados ou utilizadores foi usado. O token de demonstração
+e os dados do perfil durante os testes eram fictícios e ficaram apenas no browser local.
+
+### Declaração específica — integração das oito exportações do Stitch (06/12/2026)
+
+| Ferramenta | Finalidade | Parte do trabalho | Estado |
+|---|---|---|---|
+| **Stitch** (Google) | Gerar as oito telas da direção «Campus Caderneta»: Entrar, Ocorrências, Nova ocorrência, Detalhe da ocorrência, Alunos, Turmas, Ficha do aluno e Relatórios. | [docs/prototipo/stitch/export/](docs/prototipo/stitch/export/) (pacote original) e `original/code.html` de cada ecrã. | Usada em 30/11/2026. |
+| **OpenCode** (modelo DeepSeek V4.1 Flash Free) | Integrar as oito exportações, corrigir textos e estados, aplicar o shell responsivo e o menu móvel, rotular filtros, conter as tabelas e regenerar as capturas de 360 px e 1280 px. | [docs/prototipo/stitch/](docs/prototipo/stitch/) (oito ecrãs, `index.html` e `LEIA-ME.md`), [docs/prototipo/README.md](docs/prototipo/README.md), [docs/prototipo/decisoes.md](docs/prototipo/decisoes.md) (decisões 25–34) e as seis imagens em [docs/prototipo/imagens/](docs/prototipo/imagens/). Não gerou issues, ramos, PRs nem registos de sprint. | Usada pelo membro responsável pelo frontend; cada ecrã foi revisto no browser a 360 px e 1280 px, com teclado, menu móvel e ausência de deslocamento lateral da página. |
+
+O pacote azul `stitch_caderneta_digital_login.zip` foi deliberadamente excluído. Nenhum dado
+real de alunos, encarregados ou utilizadores foi introduzido nas ferramentas; os nomes,
+processos e contactos dos ecrãs são fictícios.
 
 ---
 

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html lang="pt-PT"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>Detalhe da ocorrência · Caderneta Digital</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-container":"#addafe","inverse-surface":"#303030","on-primary-fixed-variant":"#891d03","surface-bright":"#fcf9f8","surface":"#fcf9f8","secondary-fixed-dim":"#9fccef","on-surface":"#1b1c1c","tertiary-container":"#7f5e00","error-container":"#ffdad6","on-primary":"#ffffff","outline-variant":"#e0bfb8","on-secondary-fixed":"#001e2f","surface-container-lowest":"#ffffff","primary-fixed":"#ffdad2","on-primary-fixed":"#3d0600","on-secondary-container":"#32607f","surface-container":"#f0eded","on-secondary":"#ffffff","tertiary-fixed":"#ffdf9d","on-background":"#1b1c1c","inverse-primary":"#ffb4a3","on-tertiary-fixed":"#251a00","on-primary-container":"#ffd8cf","primary-fixed-dim":"#ffb4a3","on-tertiary":"#ffffff","on-error":"#ffffff","surface-dim":"#dcd9d9","on-tertiary-container":"#ffdc95","primary-container":"#b23a1e","on-error-container":"#93000a","secondary":"#356382","on-secondary-fixed-variant":"#194b69","surface-container-high":"#eae7e7","error":"#ba1a1a","tertiary":"#614700","surface-container-low":"#f6f3f2","inverse-on-surface":"#f3f0ef","surface-container-highest":"#e5e2e1","surface-variant":"#e5e2e1","secondary-fixed":"#c9e6ff","background":"#fcf9f8","on-tertiary-fixed-variant":"#5b4300","on-surface-variant":"#58413c","primary":"#912207","outline":"#8c716b","surface-tint":"#ab3519","tertiary-fixed-dim":"#f9bd14"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.25rem","space-xs":"0.25rem",gutter:"1rem",margin:"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","space-xl":"1.5rem"},fontFamily:{"headline-lg":["Manrope"],"body-default":["Manrope"],metadata:["Manrope"],"data-mono-sm":["Space Mono"],"body-strong":["Manrope"],"label-caps":["Manrope"],"data-mono":["Space Mono"],"headline-sm":["Manrope"],"metadata-strong":["Manrope"]},fontSize:{"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-default":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],metadata:["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"400"}],"data-mono-sm":["11px",{lineHeight:"14px",letterSpacing:"0em",fontWeight:"500"}],"body-strong":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"600"}],"label-caps":["11px",{lineHeight:"14px",letterSpacing:"0.08em",fontWeight:"600"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"-0.02em",fontWeight:"500"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"metadata-strong":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"600"}]}}}};</script><style>
+  .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:#FFFFFF;color:#232323;border:1px solid #8B8378;border-radius:8px;padding:10px 14px;font:600 14px/20px Manrope,system-ui,sans-serif;}
+  .skip-link:focus{left:16px;top:16px;outline:3px solid #B23A1E;outline-offset:2px;}
+  :focus-visible{outline:3px solid #B23A1E !important;outline-offset:2px !important;}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .filtro-rotulado{display:flex;flex-direction:column;gap:4px;}
+  .filtro-rotulado::before{content:attr(data-rotulo);font:600 11px/16px Manrope,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5C564D;}
+  .filtro-rotulado>span.material-symbols-outlined{top:calc(50% + 10px) !important;}
+  .css-titulo{align-items:flex-start !important;}
+</style><style>
+  @media (max-width:900px){
+    body{display:block !important;padding:0 0 76px 0 !important;}
+    body.login-body{padding-bottom:0 !important;}
+    body>div.app-shell{display:block !important;max-width:100% !important;height:auto !important;min-height:100vh;border-radius:0 !important;border-left:0 !important;border-right:0 !important;margin:0 !important;overflow:visible !important;}
+    aside{display:none !important;}
+    aside.menu-aberto{display:flex !important;width:100% !important;border-right:0 !important;border-bottom:1px solid #E7E2D9;}
+    main{overflow:visible !important;padding:16px !important;}
+    .grid-cols-12{display:block !important;}
+    .col-span-8,.col-span-7,.col-span-5,.col-span-4{display:block !important;width:100% !important;}
+    .grid-cols-2,.grid-cols-3{grid-template-columns:1fr !important;}
+    [class*="h-[76px]"]{height:auto !important;min-height:76px;flex-direction:column !important;align-items:stretch !important;gap:10px !important;padding:12px 16px !important;}
+    [class*="h-[76px]"]>div:last-child{width:100%;justify-content:space-between !important;gap:8px !important;flex-wrap:wrap;}
+    [class*="h-[76px]"] .truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    [class*="h-[76px]"] a[class*="w-11"]{width:auto !important;text-align:left !important;white-space:nowrap;}
+    header{height:auto !important;flex-wrap:wrap;gap:10px !important;padding:12px 16px !important;}
+    header>div:first-child{width:100%;}
+    header>div:last-child{width:100%;display:flex;flex-wrap:wrap;gap:8px;}
+    header [class*="w-[320px]"]{width:100% !important;flex:1 1 100%;}
+    input,select,textarea{font-size:16px !important;}
+    select{text-overflow:ellipsis;}
+    main h1.truncate{font-size:22px !important;line-height:1.3 !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    .css-topo{flex-direction:column !important;align-items:flex-start !important;gap:10px !important;}
+    .css-topo>div{width:100%;flex-wrap:wrap;}
+    .css-topo a{flex-shrink:0;}
+    .css-acoes{flex-wrap:wrap !important;width:100%;gap:8px !important;}
+    .css-acoes>button,.css-acoes>a{flex:1 1 auto;justify-content:center;}
+    .grid-cols-4{grid-template-columns:1fr 1fr !important;}
+    .timeline-row{flex-wrap:wrap !important;}
+    .timeline-row>div:last-child{flex:1 1 100% !important;padding-left:0 !important;margin-top:4px;}
+    .timeline-row .truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    main section>div.flex.items-center.justify-between:first-child{flex-wrap:wrap;gap:8px;}
+    .css-titulo{flex-direction:column !important;align-items:flex-start !important;gap:4px !important;}
+    [class*="left-[78px]"]{display:none !important;}
+
+    /* Entrar: uma coluna, faixa escura de 140 px e formulário a toda a largura */
+    body>main{display:flex !important;flex-direction:column !important;width:100% !important;height:auto !important;min-height:100vh;padding:0 !important;border:0 !important;border-radius:0 !important;margin:0 !important;box-shadow:none !important;}
+    body>main>section:first-child{width:100% !important;min-height:140px;padding:20px 16px !important;gap:0 !important;}
+    body>main>section:first-child h1{font-size:22px !important;line-height:1.25 !important;margin-bottom:12px !important;}
+    body>main>section:first-child .login-destaques,body>main>section:first-child .login-rodape{display:none !important;}
+    body>main>section:first-child .w-12.h-1{margin-bottom:0 !important;}
+    body>main>section:last-child{width:100% !important;padding:24px 16px 40px !important;align-items:flex-start !important;}
+    body>main>section:last-child>div{width:100% !important;max-width:none !important;}
+  }
+</style></head><body class="bg-[#EDEBE6] font-body-default text-on-surface min-h-screen py-6 px-6 flex items-start justify-center"><a class="skip-link" href="#conteudo">Saltar para o conteúdo</a><div class="min-[900px]:hidden flex items-center justify-between gap-3 px-4 py-3 border-b border-[#E7E2D9] bg-surface-container-lowest"><div class="flex flex-col gap-0.5"><span class="font-headline-sm text-headline-sm text-[#232323] leading-tight">Caderneta Digital</span><span class="font-label-caps text-label-caps uppercase text-primary-container tracking-wider">ISPTEC</span></div><button aria-controls="menu-lateral" aria-expanded="false" class="h-10 px-3 rounded-[10px] bg-surface-container-lowest border border-[#8B8378] text-[#232323] font-body-strong text-body-strong flex items-center gap-2 cursor-pointer" id="btn-menu" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">menu</span><span>Menu</span></button></div><div class="app-shell w-full max-w-[1232px] h-[852px] bg-surface-container-lowest rounded-[24px] border border-[#E7E2D9] shadow-[0_24px_60px_rgba(35,35,35,0.08)] flex overflow-hidden"><aside id="menu-lateral" class="w-[232px] shrink-0 border-r border-[#E7E2D9] p-5 flex flex-col justify-between bg-surface-container-lowest"><div class="flex flex-col"><div class="flex flex-col gap-0.5 mb-6"><span class="font-headline-sm text-headline-sm text-[#232323] leading-tight">Caderneta Digital</span><span class="font-label-caps text-label-caps uppercase text-primary-container tracking-wider">ISPTEC</span></div><div class="h-px w-full bg-[#E7E2D9] mb-4"></div><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2 mt-4">Principal</span><nav aria-label="Navegação principal" class="flex flex-col gap-1.5"><a aria-current="page" class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 bg-[#F8E9E2] text-primary-container font-body-strong" data-path="ocorrencias" href="../ocorrencias/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">assignment_late</span><span class="font-body-default text-body-default">Ocorrências</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="alunos" href="../alunos/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">groups</span><span class="font-body-default text-body-default">Alunos</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="turmas" href="../turmas/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">class</span><span class="font-body-default text-body-default">Turmas</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="medidas" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">monitor_heart</span><span class="font-body-default text-body-default">Medidas</span></a></nav><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2 mt-4">Gestão</span><nav aria-label="Navegação gestão" class="flex flex-col gap-1.5"><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="relatorios" href="../relatorios/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">description</span><span class="font-body-default text-body-default">Relatórios</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="encarregados" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">family_restroom</span><span class="font-body-default text-body-default">Encarregados</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="reunioes" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">event</span><span class="font-body-default text-body-default">Reuniões</span></a></nav><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2 mt-4">Sistema</span><nav aria-label="Navegação sistema" class="flex flex-col gap-1.5"><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="configuracoes" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">settings</span><span class="font-body-default text-body-default">Configurações</span></a></nav></div><div class="pt-4 border-t border-[#E7E2D9] flex items-center gap-3"><div aria-hidden="true" class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div><div class="flex flex-col overflow-hidden min-w-0"><span class="font-body-strong text-[13px] text-[#232323] truncate leading-tight">Mayele da Cruz</span><span class="font-metadata text-metadata text-on-surface-variant truncate leading-tight">Coordenador de turno</span><a class="font-metadata text-metadata text-primary-container hover:underline cursor-pointer leading-tight mt-0.5" href="../entrar/code.html">Terminar sessão</a></div></div></aside><div class="flex-1 flex flex-col min-w-0 h-full"><header class="h-16 border-b border-[#E7E2D9] px-6 flex items-center justify-between bg-surface-container-lowest shrink-0"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45] shrink-0"></span><div class="flex items-center gap-1 font-body-strong text-[13px] text-[#232323]"><span>Turno da manhã</span><span class="text-outline">·</span><span class="font-data-mono text-data-mono text-[#232323]">30/11/2026</span></div></div><div class="w-[320px] h-10 border border-[#8B8378] rounded-[10px] px-3 flex items-center gap-2 bg-surface-container-lowest"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">search</span><input aria-label="Pesquisar aluno, turma ou ocorrência" class="w-full bg-transparent border-none outline-none font-body-default text-[13px] text-on-surface placeholder:text-on-surface-variant" placeholder="Pesquisar aluno, turma ou ocorrência" type="text"/></div><div class="flex items-center gap-3"><a class="h-10 bg-primary-container text-on-primary px-4 rounded-[10px] font-body-strong text-body-strong hover:bg-primary transition-colors flex items-center gap-2 shadow-none border-none cursor-pointer" type="button" href="../nova-ocorrencia/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span><span>Nova ocorrência</span></a><div aria-hidden="true" class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div></div></header><main class="flex-1 p-6 overflow-y-auto bg-surface-container-lowest" id="conteudo"><div class="flex flex-col w-full">
+<!-- BREADCRUMB & HEADER SUPERIOR (Aprox 120px) -->
+<header class="flex flex-col justify-between pb-6 mb-6 border-b border-[#E7E2D9]">
+<!-- Navegação / Breadcrumb -->
+<div class="flex items-center gap-2 mb-3">
+<a class="font-metadata text-metadata text-on-surface-variant hover:text-primary-container transition-colors flex items-center gap-1" href="../ocorrencias/code.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Voltar às ocorrências</span>
+</a>
+<span class="text-[#8B8378] font-metadata text-metadata">/</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#232323]">Ocorrência #144</span>
+</div>
+<!-- Título Operacional & Ações -->
+<div class="css-topo flex items-start justify-between gap-4">
+<div class="flex flex-col min-w-0">
+<div class="css-titulo flex items-center gap-2.5">
+<span class="font-data-mono text-data-mono text-primary-container font-semibold bg-[#F8E9E2] px-2 py-0.5 rounded-[4px]">#144</span>
+<h1 class="font-headline-lg text-headline-lg text-[#232323] tracking-tight">Uso indevido de telemóvel na sala de estudo</h1>
+</div>
+<p class="font-metadata text-metadata text-on-surface-variant mt-1.5 flex items-center gap-2 flex-wrap">
+<span class="font-data-mono-sm text-data-mono-sm text-[#232323]">25/11/2026 às 11:20</span>
+<span class="text-[#8B8378]">·</span>
+<span>Sala de Estudo B (Piso 1)</span>
+<span class="text-[#8B8378]">·</span>
+<span>Relatado por <strong class="font-metadata-strong text-metadata-strong text-[#232323]">Prof. Sebastião Lima</strong></span>
+</p>
+</div>
+<div class="css-acoes flex items-center gap-3 shrink-0">
+<!-- Chip de Estado: Pendente -->
+<div class="h-6 px-2 rounded-[6px] bg-[#FBE7E2] text-[#A61B1B] font-metadata-strong text-[11px] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#A61B1B]"></span>
+<span>Registada</span>
+</div>
+<!-- Botão Secundário -->
+<button class="h-10 px-4 rounded-[10px] bg-surface-container-lowest border border-[#8B8378] text-[#232323] font-body-strong text-body-strong hover:bg-[#F1EFEA] transition-colors flex items-center gap-2 cursor-pointer" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">print</span>
+<span>Imprimir ficha</span>
+</button>
+<!-- Botão Primário -->
+<button class="h-10 px-4 rounded-[10px] bg-primary-container text-on-primary font-body-strong text-body-strong hover:bg-primary transition-colors flex items-center gap-2 cursor-pointer shadow-none" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">gavel</span>
+<span>Aplicar medida disciplinar</span>
+</button>
+</div>
+</div>
+</header>
+<!-- GRELHA ESTRUTURAL 8 + 4 COLUNAS (gap 16px) -->
+<div class="grid grid-cols-12 gap-4 items-start">
+<!-- COLUNA PRINCIPAL (8 COLUNAS) -->
+<div class="col-span-8 flex flex-col gap-4">
+<!-- CARTÃO 1: Descrição dos factos e enquadramento -->
+<section class="bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] p-5 flex flex-col">
+<div class="flex items-center justify-between pb-3 border-b border-[#E7E2D9] mb-4">
+<h2 class="font-headline-sm text-headline-sm text-[#232323]">Descrição dos factos e enquadramento</h2>
+<span class="h-6 px-2 rounded-[6px] bg-[#F1EFEA] text-[#5C564D] font-metadata-strong text-[11px] tracking-wide uppercase flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#5C564D]"></span>
+            Ocorrência disciplinar leve / média
+          </span>
+</div>
+<p class="font-body-default text-body-default text-[#232323] leading-relaxed mb-5">
+          O aluno foi advertido reiteradamente pelo docente assistente na sala de estudo devido à reprodução de conteúdos áudio sem auscultadores e recusa inicial de guardar o equipamento durante o período de estudo individual obrigatório. Após segunda advertência verbal, entregou o dispositivo sem incidentes adicionais, tendo sido lavrado o auto de ocorrência.
+        </p>
+<!-- Matriz de Metadados Institucionais -->
+<div class="grid grid-cols-4 gap-3 bg-[#F1EFEA] rounded-[10px] p-3.5 border border-[#E7E2D9]">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-[#5C564D] mb-1">Local</span>
+<span class="font-body-strong text-[13px] text-[#232323] truncate">Sala de Estudo B</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-[#5C564D] mb-1">Data e Hora</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#232323]">25/11/2026 · 11:20</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-[#5C564D] mb-1">Gravidade</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#A61B1B]"></span>
+<span class="font-body-strong text-[13px] text-[#232323]">Média</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-[#5C564D] mb-1">Regulamento</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#232323] truncate" title="Artigo 34.º, n.º 2, alínea b)">Art. 34.º, n.º 2, al. b)</span>
+</div>
+</div>
+</section>
+<!-- CARTÃO 2: Alunos envolvidos e testemunhas -->
+<section class="bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] p-5 flex flex-col">
+<div class="flex items-center justify-between pb-3 border-b border-[#E7E2D9] mb-4">
+<h2 class="font-headline-sm text-headline-sm text-[#232323]">Alunos envolvidos e testemunhas</h2>
+<span class="font-label-caps text-label-caps uppercase text-[#5C564D]">1 aluno · 2 testemunhas</span>
+</div>
+<!-- Aluno Principal -->
+<div class="flex items-center justify-between p-3.5 bg-surface-container-lowest border border-[#E7E2D9] rounded-[10px] mb-4">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">
+              SL
+            </div>
+<div class="flex flex-col min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-body-strong text-body-strong text-[#232323]">Sofia Lopes</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D]">Proc. 2025-0891</span>
+<span class="h-5 px-1.5 rounded-[4px] bg-[#FBE7E2] text-[#A61B1B] font-metadata-strong text-[10px] flex items-center gap-1">
+<span class="w-1 h-1 rounded-full bg-[#A61B1B]"></span>
+                  Reincidente (2.ª ocorrência no 1.º trim.)
+                </span>
+</div>
+<span class="font-metadata text-metadata text-[#5C564D]">Turma 11.º C (Ciências Sociais) · Turno da manhã</span>
+</div>
+</div>
+<a class="font-body-strong text-[13px] text-primary-container hover:underline shrink-0 flex items-center gap-1" href="../ficha-aluno/code.html">
+<span>Abrir ficha do aluno</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Testemunhas / Intervenientes -->
+<div class="flex flex-col gap-2">
+<span class="font-label-caps text-label-caps uppercase text-[#5C564D]">Testemunhas e Corpo Técnico</span>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex items-center gap-3 p-3 bg-[#F1EFEA] rounded-[8px] border border-[#E7E2D9]">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#5C564D]">school</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-[13px] text-[#232323] truncate">Prof. Sebastião Lima</span>
+<span class="font-metadata text-[11px] text-[#5C564D]">Docente Vigilante</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-[#F1EFEA] rounded-[8px] border border-[#E7E2D9]">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#5C564D]">badge</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-[13px] text-[#232323] truncate">D. Esperança Vanda</span>
+<span class="font-metadata text-[11px] text-[#5C564D]">Auxiliar de Ação Educativa</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CARTÃO 3: Linha de acompanhamento / Histórico de intervenções -->
+<section class="bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] p-5 flex flex-col">
+<div class="flex items-center justify-between pb-3 border-b border-[#E7E2D9] mb-4">
+<h2 class="font-headline-sm text-headline-sm text-[#232323]">Linha de acompanhamento / Histórico de intervenções</h2>
+<span class="font-label-caps text-label-caps uppercase text-[#5C564D]">3 Registos Cronológicos</span>
+</div>
+<div class="relative pl-6 flex flex-col gap-5 before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-px before:bg-[#E7E2D9]">
+<!-- Registo 1 -->
+<div class="relative flex flex-col">
+<div class="absolute -left-6 top-1.5 w-2 h-2 rounded-full bg-[#1F6B45]"></div>
+<div class="flex items-baseline gap-2">
+<span class="font-data-mono-sm text-data-mono-sm text-[#232323]">25/11 · 11:30</span>
+<span class="font-body-strong text-body-strong text-[#232323]">Entrada do registo pela coordenação de turno</span>
+</div>
+<p class="font-metadata text-metadata text-[#5C564D] mt-0.5">
+              Lavrado no sistema pelo Coordenador Mayele da Cruz mediante receção da folha de ocorrência assinada.
+            </p>
+</div>
+<!-- Registo 2 -->
+<div class="relative flex flex-col">
+<div class="absolute -left-6 top-1.5 w-2 h-2 rounded-full bg-[#2F5D7C]"></div>
+<div class="flex items-baseline gap-2">
+<span class="font-data-mono-sm text-data-mono-sm text-[#232323]">25/11 · 14:00</span>
+<span class="font-body-strong text-body-strong text-[#232323]">Notificação registada no portal pedagógico</span>
+</div>
+<p class="font-metadata text-metadata text-[#5C564D] mt-0.5">
+              Mensagem de aviso transmitida ao encarregado de educação com cópia arquivada no portal pedagógico.
+            </p>
+</div>
+<!-- Registo 3 -->
+<div class="relative flex flex-col">
+<div class="absolute -left-6 top-1.5 w-2 h-2 rounded-full bg-[#1F6B45]"></div>
+<div class="flex items-baseline gap-2">
+<span class="font-data-mono-sm text-data-mono-sm text-[#232323]">26/11 · 09:15</span>
+<span class="font-body-strong text-body-strong text-[#232323]">Termo de entrega do equipamento assinado</span>
+</div>
+<p class="font-metadata text-metadata text-[#5C564D] mt-0.5">
+              Dispositivo móvel restituído após assinatura do compromisso de uso em meio escolar pela aluna.
+            </p>
+</div>
+</div>
+</section>
+</div>
+<!-- COLUNA LATERAL DIREITA (4 COLUNAS) -->
+<div class="col-span-4 flex flex-col gap-4">
+<!-- CARTÃO 1: Medidas Disciplinares e Prazos -->
+<section class="bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] p-5 flex flex-col">
+<div class="flex items-center justify-between pb-3 border-b border-[#E7E2D9] mb-3.5">
+<h2 class="font-headline-sm text-headline-sm text-[#232323]">Medidas e prazos</h2>
+<span class="h-5 px-1.5 rounded-[4px] bg-[#F1EFEA] text-[#5C564D] font-metadata-strong text-[10px]">1 proposta</span>
+</div>
+<div class="bg-[#F1EFEA] rounded-[10px] p-3.5 border border-[#E7E2D9] flex flex-col gap-2.5 mb-3.5">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-[#5C564D]">Aplicação regulamentar</span>
+<div class="h-5 px-1.5 rounded-[4px] bg-[#EDEBE6] text-[#5C564D] font-metadata-strong text-[10px] flex items-center gap-1">
+<span class="w-1 h-1 rounded-full bg-[#5C564D]"></span>
+<span>Aguarda homologação</span>
+</div>
+</div>
+<p class="font-body-strong text-[13px] text-[#232323] leading-snug">
+            Advertência registada em caderneta e trabalho comunitário na biblioteca (2 horas).
+          </p>
+<div class="pt-2 border-t border-[#E7E2D9] flex items-center justify-between">
+<span class="font-metadata text-metadata text-[#5C564D]">Prazo limite:</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#A61B1B] font-semibold">02/12/2026 (restam 2 dias)</span>
+</div>
+</div>
+<button class="h-9 w-full rounded-[8px] bg-[#F1EFEA] border border-[#8B8378] text-[#232323] font-body-strong text-[13px] hover:bg-[#E7E2D9] transition-colors flex items-center justify-center gap-2 cursor-pointer" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">done_all</span>
+<span>Validar medida</span>
+</button>
+</section>
+<!-- CARTÃO 2: Encarregado de educação e Contacto -->
+<section class="bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] p-5 flex flex-col">
+<div class="flex items-center justify-between pb-3 border-b border-[#E7E2D9] mb-3.5">
+<h2 class="font-headline-sm text-headline-sm text-[#232323]">Encarregado de educação</h2>
+<span class="font-label-caps text-label-caps uppercase text-[#5C564D]">Familiar</span>
+</div>
+<div class="flex flex-col gap-2 mb-4">
+<div class="flex items-center justify-between">
+<span class="font-body-strong text-body-strong text-[#232323]">Manuel Lopes</span>
+<span class="font-metadata text-metadata text-[#5C564D]">Pai / Encarregado</span>
+</div>
+<div class="flex items-center gap-2 text-[#232323]">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#5C564D]">call</span>
+<span class="font-data-mono text-data-mono">+244 923 881 204</span>
+</div>
+<div class="flex items-center gap-2 text-[#5C564D] font-metadata text-metadata truncate">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">mail</span>
+<span class="truncate">m.lopes.familiar@isptec.ao</span>
+</div>
+</div>
+<!-- Alerta de contacto -->
+<div class="p-3 bg-[#FBE7E2] rounded-[8px] border border-[#ffdad6] mb-3.5 flex items-start gap-2">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#A61B1B] shrink-0">phone_missed</span>
+<div class="flex flex-col min-w-0">
+<span class="font-metadata-strong text-metadata-strong text-[#A61B1B]">Última tentativa de chamada</span>
+<span class="font-data-mono-sm text-[11px] text-[#232323] mt-0.5">25/11 às 14:05 (Sem resposta)</span>
+</div>
+</div>
+<button class="h-10 w-full rounded-[10px] bg-surface-container-lowest border border-[#8B8378] text-[#232323] font-body-strong text-body-strong hover:bg-[#F1EFEA] transition-colors flex items-center justify-center gap-2 cursor-pointer" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">add_call</span>
+<span>Registar novo contacto</span>
+</button>
+</section>
+<!-- CARTÃO 3: Resumo do procedimento -->
+<section class="bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] p-5 flex flex-col">
+<div class="flex items-center justify-between pb-3 border-b border-[#E7E2D9] mb-3.5">
+<h2 class="font-headline-sm text-headline-sm text-[#232323]">Resumo do procedimento</h2>
+<span class="font-data-mono-sm text-data-mono-sm text-[#5C564D]">2 / 4 Concluídos</span>
+</div>
+<div class="flex flex-col gap-2.5">
+<!-- Item 1: Concluído -->
+<div class="css-titulo flex items-center gap-2.5">
+<div class="w-5 h-5 rounded-[4px] bg-[#E7F2EA] text-[#1F6B45] flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<span class="font-body-default text-[13px] text-[#232323]">Auto lavrado pelo docente</span>
+</div>
+<!-- Item 2: Concluído -->
+<div class="css-titulo flex items-center gap-2.5">
+<div class="w-5 h-5 rounded-[4px] bg-[#E7F2EA] text-[#1F6B45] flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<span class="font-body-default text-[13px] text-[#232323]">Registo inserido na caderneta digital</span>
+</div>
+<!-- Item 3: Pendente -->
+<div class="css-titulo flex items-center gap-2.5">
+<div class="w-5 h-5 rounded-[4px] border border-[#8B8378] bg-surface-container-lowest shrink-0"></div>
+<span class="font-body-default text-[13px] text-[#5C564D]">Notificação assinada pelo encarregado</span>
+</div>
+<!-- Item 4: Pendente -->
+<div class="css-titulo flex items-center gap-2.5">
+<div class="w-5 h-5 rounded-[4px] border border-[#8B8378] bg-surface-container-lowest shrink-0"></div>
+<span class="font-body-default text-[13px] text-[#5C564D]">Homologação pela direção pedagógica</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div></main></div></div><nav aria-label="Atalhos" class="min-[900px]:hidden fixed bottom-0 left-0 right-0 h-[64px] bg-surface-container-lowest border-t border-[#E7E2D9] flex items-stretch z-50"><a aria-current="page" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-primary-container" href="../ocorrencias/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">assignment_late</span><span class="font-metadata text-metadata">Ocorrências</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[#5C564D]" href="../alunos/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">groups</span><span class="font-metadata text-metadata">Alunos</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[#5C564D]" href="../turmas/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">class</span><span class="font-metadata text-metadata">Turmas</span></a><button aria-controls="menu-lateral" aria-expanded="false" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[#5C564D] cursor-pointer" id="btn-mais" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">menu</span><span class="font-metadata text-metadata">Mais</span></button></nav><script>
+  (function () {
+    var b = document.getElementById('btn-menu');
+    var m = document.getElementById('menu-lateral');
+    var mais = document.getElementById('btn-mais');
+    if (!b || !m) return;
+    function abrir() {
+      b.setAttribute('aria-expanded', 'true');
+      if (mais) mais.setAttribute('aria-expanded', 'true');
+      m.classList.add('menu-aberto');
+    }
+    function fechar() {
+      b.setAttribute('aria-expanded', 'false');
+      if (mais) mais.setAttribute('aria-expanded', 'false');
+      m.classList.remove('menu-aberto');
+    }
+    b.addEventListener('click', function () {
+      if (b.getAttribute('aria-expanded') === 'true') fechar(); else abrir();
+    });
+    if (mais) {
+      mais.addEventListener('click', function () {
+        abrir();
+        window.scrollTo(0, 0);
+        var primeiro = m.querySelector('a');
+        if (primeiro) primeiro.focus();
+      });
+    }
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape' && m.classList.contains('menu-aberto')) {
+        fechar();
+        b.focus();
+      }
+    });
+  })();
+</script></body></html>

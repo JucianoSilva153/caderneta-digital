@@ -1,8 +1,8 @@
 # Protótipo da interface — Caderneta Digital
 
-**Estado:** protótipo validado (6 imagens) · **Atualizado:** 30/11/2026 · **Ferramenta visual:** Stitch (Google)
+**Estado:** protótipo navegável em HTML (8 de 15 ecrãs) · **Atualizado:** 06/12/2026 · **Ferramenta visual:** Stitch (Google)
 
-Este diretório contém o protótipo das três telas exigidas nos critérios de aceitação, em versões de **360 px** (telemóvel) e **1280 px** (computador). Todo o texto visível está em português de Portugal e os dados são fictícios.
+Este diretório contém o protótipo da interface. A entrega exigida nos critérios de aceitação são três telas — Entrar, Ocorrências e Ficha do aluno — em versões de **360 px** (telemóvel) e **1280 px** (computador). Todo o texto visível está em português de Portugal e os dados são fictícios.
 
 ## Documentos
 
@@ -16,6 +16,8 @@ Este diretório contém o protótipo das três telas exigidas nos critérios de 
 | [stitch/](stitch/) | Ecrãs exportados do Stitch em HTML, com índice navegável e correções registadas. |
 
 ## Galeria de referência
+
+> As capturas abaixo foram geradas a partir do protótipo HTML atual, na direção visual «Campus Caderneta», a 360 px e 1280 px. As imagens azuis de 30/11/2026 ficaram apenas como histórico do pacote rejeitado.
 
 ### 1. Entrar
 
@@ -41,11 +43,12 @@ O guião de [referencias.md](referencias.md) cobre as três telas obrigatórias.
 
 ## Protótipo HTML navegável
 
-Em [stitch/](stitch/) estão as telas do Stitch em HTML. Abrir [stitch/index.html](stitch/index.html) para ver o índice dos 15 ecrãs e o estado de cada um.
+Em [stitch/](stitch/) estão as telas em HTML. Abrir [stitch/index.html](stitch/index.html) para ver o índice dos 15 ecrãs e o estado de cada um.
 
-- **Disponível:** «Nova ocorrência», revisto a partir do export de 01/12/2026.
-- **Por exportar:** os outros 14 ecrãs, com prompt já escrito em [prompts-stitch.md](prompts-stitch.md).
-- As correções aplicadas ao export (idioma, rótulos, remoção da promessa de SMS, acessibilidade, adaptação a 360 px) estão em [stitch/LEIA-ME.md](stitch/LEIA-ME.md).
+- **Disponíveis (8):** Entrar, Ocorrências, Nova ocorrência, Detalhe da ocorrência, Alunos, Turmas, Ficha do aluno e Relatórios e estatísticas.
+- **Origem:** todas as oito telas vêm do pacote de exportação do Stitch de 30/11/2026, revistas segundo o design system e as decisões do grupo. Os originais ficam em `stitch/<ecrã>/original/code.html`.
+- **Por fazer (7):** Utilizadores, Detalhe da turma, Configurações académicas, Aplicar medida, Medidas, Encarregados e Reuniões.
+- As correções aplicadas e os desvios assumidos estão em [stitch/LEIA-ME.md](stitch/LEIA-ME.md).
 
 > O pacote `stitch_caderneta_digital_login.zip` (30/11/2026) continha três ecrãs em HTML, mas na direção visual azul rejeitada pelo grupo. Não foi integrado.
 
@@ -56,4 +59,4 @@ Em [stitch/](stitch/) estão as telas do Stitch em HTML. Abrir [stitch/index.htm
 3. Seguir o guia [docs/frontend/componentes.md](../frontend/componentes.md) para organizar os componentes.
 4. Validar com o checklist da secção 7 de `referencias.md` antes de fechar a história.
 
-> **Nota sobre o export do Stitch:** as capturas originais tinham larguras de 706/1600 px (escala do gerador). Foram redimensionadas para 360/1280 px de largura, mantendo a proporção. O HTML exportado serviu apenas de referência visual; contém três desvios corrigidos no guia frontend: ícones como texto ligado (`error`, `search`, `dashboard`), `focus:outline-none` nos campos móveis e ligações de navegação fora do âmbito do protótipo.
+> **Nota sobre o export do Stitch:** as exportações originais têm uma estrutura fixa de 1232 × 852 px, títulos em Title Case, filtros sem rótulo e promessas de SMS. Foram revistas e não são servidas tal como saíram do gerador. As alterações estão listadas em [stitch/LEIA-ME.md](stitch/LEIA-ME.md).
