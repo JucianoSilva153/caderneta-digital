@@ -85,7 +85,7 @@ model Student {
   processNumber String   @unique
   classId       String   @db.Uuid
   name          String
-  birthYear     String
+  birthDate     String
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
