@@ -3,13 +3,10 @@
 **Origem:** Documento de requisitos v1.0 (29/11/2026), secções 2, 3, 5, 6 e 8.
 **Issue:** #12 (S2-01)
 
-![Diagrama de casos de uso da Caderneta Digital do Coordenador](img/diagrama-casos-de-uso.png)
 
-*Figura 1 — Diagrama de casos de uso da Caderneta Digital do Coordenador (20 casos de uso). **Imagem gerada por inteligência artificial (Claude, Anthropic) e editada pela equipa no diagrams.net.***
 
-**Fonte editável:** ficheiro `img/diagrama-casos-de-uso.drawio` (guardar a partir do diagrams.net, em *Ficheiro → Guardar como*).
 
-> ⚠️ **Aviso de transparência:** o diagrama acima foi **gerado por IA** a partir do documento de requisitos v1.0 e depois alterado pela equipa. Antes de ser usado como referência oficial deve ser **revisto pela equipa** e validado contra a secção 3 do documento de requisitos. Os pontos ainda em aberto estão na secção 8.
+> ⚠️ **Aviso de transparência:** o diagrama foi **gerado por IA** a partir do documento de requisitos v1.0 e depois alterado pela equipa. Antes de ser usado como referência oficial deve ser **revisto pela equipa** e validado contra a secção 3 do documento de requisitos. Os pontos ainda em aberto estão na secção 8.
 
 ---
 
