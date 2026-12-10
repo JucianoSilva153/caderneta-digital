@@ -1,100 +1,160 @@
-# Sprint 3
+# Sprint 4
 
 **Datas:** 06/12/2026 – 09/12/2026 · **Semanas simuladas:** 7 e 8 · **Duração real:** 4 dias
-**Estado:** em fecho (05/12/2026) · **Etiqueta Git:** `sprint-3` (a criar no fim)
+**Estado:** fechada · **Fecho administrativo:** 10/12/2026 · **Etiqueta Git:** `sprint-4`
+**Registo:** Yuri (SM) · **Planeamento escrito a 07/12** e consolidado a 09–10/12.
 
+> **Nota de honestidade.** A Sprint 4 começou a 06/12 sem planeamento escrito. O plano foi
+> escrito a 07/12, já com o PR #41 aberto. Nos dias 08/12 e 09/12 **não foi concluída nenhuma
+> tarefa**. O Módulo 2 e o Módulo 3, planeados para esta sprint, passaram para a Sprint 5 e
+> foram executados a 10/12. Este registo não inventa dailies: onde não há registo, diz que
+> não há.
 
-## Objectivo da Sprint
+## Objectivo da Sprint 4
 
-Consolidar e concluir a implementação do Módulo 2 — Turmas e Alunos — através da integração entre o backend e o frontend, garantindo o funcionamento dos respectivos CRUDs e o controlo de acesso por perfil. Em paralelo, avançar com a estrutura inicial do Módulo 3 — Ocorrências —, incluindo o registo, consulta, filtragem e associação de vários alunos, desde que as dependências do Módulo 2 sejam cumpridas.
+Consolidar o Módulo 2 — turmas e alunos — com backend e frontend integrados e controlo de
+acesso por perfil, e avançar com a estrutura inicial do Módulo 3 — ocorrências — incluindo
+registo, consulta, filtragem e associação de vários alunos, **desde que o Módulo 2 ficasse
+concluído**.
 
-A prioridade é entregar o Módulo 2 funcional e integrado. O avanço do Módulo 3 fica condicionado à conclusão e integração das tarefas necessárias do Módulo 2.
+A prioridade era o Módulo 2 funcional e integrado. O Módulo 3 ficava condicionado às
+dependências do Módulo 2.
 
-## Planeamento das actividades
+## Ponto de partida
 
-### A. Pimba — Backend Módulo 2 (#45)
+| Módulo | Estado à entrada da S4 |
+|---|---|
+| M1 — Autenticação e perfis | API concluída (#16, #17, #18). Falta o ecrã de login ligado à API (#20). |
+| M2 — Turmas e alunos | Não iniciado. |
+| M3 — Ocorrências | Não iniciado. |
+| M4 — Medidas aplicadas | Não iniciado. |
+| M5 — Histórico do aluno | Não iniciado. |
 
-| ID | Actividade | Pré-requisito/Saída |
-|---|---|---|
-| A1 | Publicar o contrato da API: rotas, métodos, DTOs, perfis, erros e exemplos. | Permite a Mayele e Juciano começarem os ecrãs. |
-| A2 | Confirmar/criar modelos Prisma de turno, curso, classe, turma e aluno; executar migração e seed com 1 turno, 2 cursos, 2 turmas e 5 alunos. | Permite testes manuais do frontend com dados reais. |
-| A3 | CRUD de turnos, cursos, classes e turmas, com guards por perfil. | A2 concluída; frontend pode integrar turmas. |
-| A4 | CRUD de alunos, pesquisa por nome/processo e processo único. | A3 concluída. |
-| A5 | Corrigir a revisão do Juciano e fazer merge. | A4 e revisão concluídas; Mayele pode substituir os mocks pela API real. |
+## Planeamento e resultado
 
-### B. Mayele — Frontend Módulo 2 (#46)
+| ID | Actividade | Responsável | Resultado na S4 |
+|---|---|---|---|
+| A1–A4 | Backend do M2: contrato, modelos/seed, CRUD de turnos/cursos/classes/turmas, CRUD de alunos e pesquisa | Pimba | **Não executado** — transitou para a S5 |
+| A5 | Corrigir revisão e integrar o backend do M2 | Pimba | **Não executado** |
+| B1–B5 | Frontend do M2: páginas e cliente com mock, turmas, alunos, integração com a API | Mayele | **Não executado** — transitou para a S5 |
+| C1–C4 | Backend do M3: contrato, ocorrências, filtros, testemunhas e integração | Pimba | **Não executado** — transitou para a S5 |
+| D1–D4 | Frontend do M3: lista, filtros, formulário e integração | Juciano | **Não executado** — transitou para a S5 |
+| E1 | Quadro: #20 e #45–#49 na Sprint 4; #23/#24 na S4; #25/#26 na S5 | Yuri | Pendente — feito à mão no Projects |
+| E2 | Dailies de 08/12 e 09/12 no próprio dia | Yuri | 08/12 registada; 09/12 sem registo |
+| E3 | Revisão do #46 com comentário concreto | Yuri | Sem PR para rever |
+| E4 | Plano de testes e evidências | Yuri | Transitou para a S5 |
+| E5 | Fechar o `sprint-4.md` e criar a tag | Yuri | Concluído a 09–10/12 |
+| F1–F5 | Âmbito, revisões, PR final e verificação | Juciano | PR final transitou para a S5 |
+| S4-01 | Ecrã de login ligado à API (#20) | Mayele | **Concluído** — PR #41 mergeado a 07/12 (`7744b65`) |
 
-| ID | Actividade | Pré-requisito/Saída |
-|---|---|---|
-| B1 | Ler o contrato e o protótipo; criar páginas e cliente API com adaptador mock. | Ecrãs navegáveis sem backend. |
-| B2 | Criar lista e formulário de turmas. | B1 concluída; turmas a funcionar com mock. |
-| B3 | Criar lista, formulário e pesquisa de alunos, incluindo estados de erro. | B2 concluída; alunos a funcionar com mock. |
-| B4 | #45 integrada; PR #46 até às 12h. | #45 integrada. |
-| B5 | Corrigir a revisão do Yuri e fazer merge. | B4 e revisão concluídas; fecho da S4. |
-
-### C. Pimba — Backend Módulo 3 (#47)
-
-| ID | Actividade | Pré-requisito/Saída |
-|---|---|---|
-| C1 | Publicar o contrato das ocorrências. | A2 concluída; Juciano começa o ecrã de ocorrências. |
-| C2 | Criar, listar e filtrar ocorrências e associar vários alunos. | A4 integrada; API utilizável. |
-| C3 | Implementar testemunhas e intervenientes. | C2 concluída. |
-| C4 | Corrigir a revisão da Mayele e fazer merge. | C3 e revisão concluídas; integração do #48. |
-
-### D. Juciano — Frontend Módulo 3 (#48)
-
-| ID | Actividade | Pré-requisito/Saída |
-|---|---|---|
-| D1 | Estruturar a lista e o formulário de ocorrência com mock e contrato. | Ecrã navegável. |
-| D2 | Criar lista com filtros por turma/data e formulário com alunos e testemunhas. | D1 concluída; fluxo completo com mock. |
-| D3 | Integrar a API real quando o #47 estiver integrado. | PR #48 | 
-| D4 | Corrigir a revisão do Pimba e fazer merge. | D3 e revisão concluídas; fecho da S4. |
-
-### E. Yuri — Scrum Master, processo, QA e fecho (#49)
-
-| ID | Actividade | Saída |
-|---|---|---|
-| E1 | Actualizar o quadro: #20 e #45–#49 para Sprint 4; #23/#24 para S4; #25/#26 para S5. | Quadro coerente com o plano. |
-| E2 | Registar as Daily Scrums de 08/12 e 09/12 no próprio dia | Registo real das reuniões. | Rever a PR #46 e deixar um comentário concreto. |
-| E3 | Rever a PR #46 e deixar um comentário concreto. | PR revista e desbloqueada. |
-| E4 |  Preparar e executar plano de testes: testes unitários, E2E, clone limpo pelo README, resoluções 360/1280px e teclado; guardar evidências | Evidências para a entrega. |
-| E5 | Fechar sprint-4.md, incluindo revisão, retrospectiva e métricas de fluxo; criar a tag sprint-4 no commit final da main. | Sprint fechada. |
-
-### F. Juciano — Product Owner, revisões e aceitação
-| ID | Actividade | Saída |
-|---|---|---|
-| F1 | Confirmar o âmbito e a linha de corte na reunião; impedir abertura de trabalho fora do âmbito acordado. | Scope freeze. |
-| F2 |  Rever a PR #45 (backend Módulo 2) | Pimba desbloqueado. |
-| F3 | Rever a PR #49 (registo do Yuri). | Registo validado. | 
-| F4 | Abrir PR final devJuciano → main, incluindo os Closes #20, #45, #46, #47, #48 e #49; garantir merge commit. | S4 na main. |
-| F5 | Verificar o fecho da #20, os critérios da Definition of Done e se a tag aponta para o commit correcto. | Fecho verificável. |
+**Desvio declarado.** O único item funcional entregue foi o #20. Os cinco itens do M2 e M3
+(A a D) não começaram dentro da sprint. A linha de corte combinada — 08/12 às 16:00 — foi
+ultrapassada sem decisão registada; o trabalho só arrancou a 10/12, já na S5.
 
 ## Reuniões diárias
 
 | Data | Registo |
 |---|---|
-| 06/12 | Sem registo escrito. |
-| 07/12 | Ver abaixo. |
-| 08/12 | Sem registo escrito. |
+| 06/12 | Sem registo escrito. O PR #41 foi aberto às 21:26. |
+| 07/12 | **Planeamento da S4.** Escrito o âmbito das actividades A a F, revisões cruzadas e linha de corte. O PR #41 foi sincronizado com a `main` e mergeado. |
+| 08/12 | **Sem tarefas concluídas.** As actividades previstas continuaram em curso, sem nenhuma atingir o estado de concluída. Progresso dependente de trabalho por integrar e das revisões. |
 | 09/12 | Sem registo escrito. |
 
+**Nota honesta.** As dailies de 06/12 e 09/12 não existem. A de 08/12 regista explicitamente
+que nada foi concluído. O trabalho visível no GitHub é a única fonte do que aconteceu.
 
-## 07/12/2026
+## O que foi entregue
 
-Planeamento e preparação da Sprint 4. Registar as actividades efectivamente realizadas pelos membros e a confirmação do âmbito.
+### PR #41 — ecrã de login ligado à API (#20) · Mayele · mergeado a 07/12
 
-## 08/12/2026
+Substitui o `Login.tsx` estático por login real: `POST /api/auth/login`, validação do
+formulário, mensagens de erro da API, guarda do token e validação da sessão em
+`GET /api/auth/profile`. O ramo foi sincronizado com a `main` (`9cae706`), retargetado para
+`devJuciano` e revisto antes do merge. `tsc` e `vite build` limpos.
 
-Não foram concluídas tarefas durante este dia. As actividades previstas continuaram em desenvolvimento, sem que nenhuma atingisse o estado de concluída.
+### Documentação e processo (Juciano, 07/12)
 
-Ponto de situação da equipa:
+| PR | Conteúdo |
+|---|---|
+| #42 | Fecho administrativo da S3: estado real, revisão em falta registada, «Rascunho» removido e tags `sprint-2`/`sprint-3` |
+| #43 | Requisitos e diagramas alinhados com o código: `COORDINATOR`/`EMPLOYEE`, `argon2id`, PostgreSQL 16, campo `userType` |
+| #44 | Links reais do repositório e do quadro, com o replaneamento da S4 |
+| #50 | Plano da S4 ligado às issues #45–#49 |
+| #51 | Revisões cruzadas distribuídas (autor ≠ revisor) |
 
-- As tarefas em andamento mantiveram-se em execução.
+### O que não foi entregue
 
-- Não houve novas tarefas concluídas para integrar.
+- **#45** backend do M2, **#46** frontend do M2, **#47** backend do M3 e **#48** frontend do M3.
+- **#49** registo da S4 — concluído fora da sprint, a 10/12, para fechar o registo.
+- A integração do M2 no ecrã e a demonstração de turmas/alunos.
 
-- O progresso da Sprint continuou dependente da conclusão das actividades em curso e das respectivas revisões.
+Todos passaram para a **Sprint 5**, com o âmbito e as dependências registados em
+[`sprint-5.md`](sprint-5.md).
 
-Impedimentos: A registar conforme os impedimentos efectivamente identificados pelos membros.
+## Revisão da Sprint (09/12/2026)
 
-Próximo passo: Dar continuidade às tarefas pendentes, acompanhar as dependências entre backend e frontend e procurar evitar novos atrasos.
+**Demonstração possível.** Login real pela API: a conta do seed entra, credenciais erradas
+devolvem 401. No frontend, o ecrã deixa de ser estático e valida a sessão ao recarregar.
+Turmas, alunos e ocorrências **não têm código** nesta sprint — não havia nada para demonstrar.
+
+**Retorno do coordenador de turno.** Não há retorno registado; o PO representa-o, como o
+enunciado permite.
+
+**Backlog reordenado?** Sim, no papel: o M2 e o M3 passaram para a S5 e o M4/M5 ficaram
+condicionados. No quadro, a atribuição de `Iteration` continua pendente.
+
+## Retrospectiva (09–10/12/2026)
+
+| O que correu bem | O que correu mal | O que vamos mudar |
+|---|---|---|
+| O #20 ficou concluído e revisto: o login passou a falar com a API a sério. | A sprint não produziu o M2 nem o M3, que eram o objectivo. | Cada item da sprint tem de ter um PR aberto até ao fim do dia 2. |
+| O plano da S4 ficou escrito, com responsáveis, dependências e linha de corte. | O plano existia, mas ninguém o executou; a linha de corte de 08/12 passou sem decisão. | A linha de corte é uma decisão registada na daily, não uma nota no documento. |
+| A documentação ficou alinhada com o código (perfis, hashing, base de dados). | Duas dailies em falta (06/12 e 09/12) e nenhum registo de impedimentos. | Daily escrita no próprio dia, mesmo que seja «nada concluído». |
+| As revisões cruzadas ficaram distribuídas antes do código existir. | O Pimba não teve contribuição nem revisão na S4. | O trabalho em atraso passa para a frente seguinte com dono explícito. |
+
+**Desafio a vigiar:** *planear sem executar*. A S4 teve o plano mais detalhado até agora e o
+pior resultado em entregas. O plano não substitui trabalho feito.
+
+## Contribuições e revisões
+
+| Membro | Contribuição na S4 | Revisão na S4 |
+|---|---|---|
+| Juciano | PRs #42, #43, #44, #50 e #51 (fecho da S3, alinhamento e plano da S4) | #41 revisto e mergeado |
+| Mayele | #41 — ecrã de login ligado à API (#20), mergeado a 07/12 | — |
+| Yuri | Registo da S4 (`sprint-4.md`), com as dailies de 07/12 e 08/12 | — |
+| Pimba | — (backend do M2/M3 não iniciado) | — |
+
+**Critérios por membro.** Juciano, Mayele e Yuri têm contribuição. Só o Juciano tem revisão.
+O Pimba não tem contribuição nem revisão nesta sprint. Os dois critérios continuam em falta
+para o Pimba e a revisão continua concentrada no Juciano — fica registado, não corrigido.
+
+## Medidas de fluxo (S4)
+
+| Medida | Valor | Nota |
+|---|---|---|
+| **WIP máximo** | não medido | O quadro não foi mantido com os itens da S4. |
+| **Débito** | 1 item concluído (#20) | Merge do #41 a 07/12. |
+| **Idade do item mais antigo em curso** | ≥ 6 dias (#45–#48) | Criados a 07/12 e sem trabalho até 10/12. |
+| **Tempo de ciclo** | ≈ 23,5 h (PR #41) | 06/12 21:26 → 07/12 20:57. PRs de documentação: minutos. |
+
+**Interpretação honesta.** O tempo de ciclo mede um PR, não uma sprint. O WIP não é zero:
+é desconhecido, porque o quadro não refletiu o trabalho.
+
+## Pendências para a Sprint 5
+
+- **#45** backend do M2 e **#47** backend do M3.
+- **#46** frontend do M2 e **#48** frontend do M3.
+- **#49** registo da S4 — concluído a 10/12; o registo da S5 é o #49 sucessor.
+- Atribuir a `Iteration` das issues #20, #45–#49, #23 e #24 (S4) e #25/#26 (S5) no Projects.
+- Entrega final a **13/12/2026**.
+
+## Fecho
+
+A etiqueta `sprint-4` aponta para o merge deste registo na `main`
+(`docs(sprint-4): fecha o registo da Sprint 4`). O estado de código da sprint é o de 07/12
+(`e492469`): autenticação completa, login ligado à API e documentação alinhada.
+
+```bash
+git tag -a sprint-4 -m "Sprint 4 - login ligado a API; M2/M3 transitados para a S5"
+git push origin sprint-4
+```

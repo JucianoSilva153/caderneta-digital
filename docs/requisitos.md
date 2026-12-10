@@ -20,9 +20,9 @@ turmas e alunos, ocorrências, medidas aplicadas e histórico do aluno.
 
 | Ator | Utilizador? | Perfil | O que pode fazer |
 |---|---|---|---|
-| **Coordenador de Turno** | Sim | `COORDENADOR` | Gere turmas, alunos, ocorrências, medidas e contactos; consulta o histórico; emite relatórios |
+| **Coordenador de Turno** | Sim | `COORDINATOR` | Gere turmas, alunos, ocorrências, medidas e contactos; consulta o histórico; emite relatórios |
 | **Administrador** | Sim | `ADMIN` | Tudo o que o coordenador faz + gestão de utilizadores e permissões |
-| **Funcionário / Professor** | Sim | `FUNCIONARIO` | Consulta alunos e turmas; registe ocorrências; **não** aplica medidas |
+| **Funcionário / Professor** | Sim | `EMPLOYEE` | Consulta alunos e turmas; registe ocorrências; **não** aplica medidas |
 | **Aluno** | Não | — | Objeto do registo; não acede ao sistema |
 | **Encarregado de Educação** | Não | — | É contactado; os dados são registados, mas não tem conta |
 | **Direção** | Não | — | Recebe relatórios impressos; não justifica conta no produto mínimo |
@@ -66,10 +66,10 @@ RF-21) e o Encarregado pelo registo de contactos (RF-18).
 | RNF-01 | Usabilidade | Seguir as 10 heurísticas de Nielsen; toda a mensagem de erro diz **como corrigir** | Revisão de cada ecrã antes do fim da sprint |
 | RNF-02 | Acessibilidade | WCAG 2.2 nível AA: contraste ≥ 4,5:1; `alt` nas imagens informativas; etiqueta em todos os campos; uso só por teclado com foco visível | Navegação por Tab + verificador de contraste |
 | RNF-03 | Responsividade | Funcionar de 360 px (telemóvel) a 1280 px (computador) | Modo dispositivo do navegador |
-| RNF-04 | Segurança | bcrypt nas palavras-passe; JWT com expiração; autorização por perfil **no servidor** | Testes de 401 e 403 |
+| RNF-04 | Segurança | argon2id nas palavras-passe; JWT com expiração; autorização por perfil **no servidor** | Testes de 401 e 403 |
 | RNF-05 | Privacidade | Apenas dados fictícios; Lei n.º 22/11; nenhum dado pessoal enviado a terceiros | Revisão do seed e das dependências |
 | RNF-06 | Desempenho | Listagens respondem em menos de 1 s em ambiente local; listas paginadas | Medição manual com dados de exemplo |
-| RNF-07 | Portabilidade | Correr localmente seguindo apenas o README; SQLite em desenvolvimento, preparado para PostgreSQL | Instalação numa máquina limpa |
+| RNF-07 | Portabilidade | Correr localmente seguindo apenas o README; PostgreSQL 16 em desenvolvimento (Docker Compose), preparado para produção | Instalação numa máquina limpa |
 | RNF-08 | Manutenibilidade | TypeScript; migrações versionadas no Git; testes nos fluxos críticos | `npm run build` e `npm test` |
 | RNF-09 | Idioma | Interface integralmente em português | Revisão textual |
 
@@ -81,7 +81,7 @@ RF-21) e o Encarregado pelo registo de contactos (RF-18).
 | RN-02 | Uma ocorrência tem pelo menos um aluno associado. |
 | RN-03 | Uma medida pertence a uma ocorrência e a um dos alunos dessa ocorrência. |
 | RN-04 | Uma ocorrência com medida registada não pode ser eliminada — apenas corrigida. |
-| RN-05 | Apenas `ADMIN` e `COORDENADOR` aplicam ou alteram medidas. |
+| RN-05 | Apenas `ADMIN` e `COORDINATOR` aplicam ou alteram medidas. |
 | RN-06 | O histórico de um aluno é apresentado por ordem cronológica e não é editável. |
 | RN-07 | Uma conta desativada não pode iniciar sessão nem manter sessão ativa. |
 

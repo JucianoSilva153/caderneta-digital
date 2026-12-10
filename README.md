@@ -23,8 +23,8 @@ individual de cada aluno.
 
 ## Links
 
-- **Repositório:** (preencher após criar no GitHub)
-- **Quadro Kanban (GitHub Projects):** (preencher após criar)
+- **Repositório:** https://github.com/JucianoSilva153/caderneta-digital
+- **Quadro Kanban (GitHub Projects):** https://github.com/users/JucianoSilva153/projects/4
 - **Aplicação publicada:** ainda não publicada
 
 ## Stack
@@ -87,6 +87,30 @@ npm run dev
 # Aplicação em http://localhost:5173
 ```
 
+O ecrã **Entrar** envia `POST /api/auth/login` e guarda o token JWT; ao reabrir a
+aplicação, valida a sessão com `GET /api/auth/profile`. O Vite reencaminha `/api` para
+`http://localhost:3000` (ver `frontend/vite.config.ts`). Para apontar para outra API,
+copiar `frontend/.env.example` para `.env` e definir `VITE_API_URL`.
+
+Depois de entrar, a aplicação tem três secções: **Ocorrências**, **Turmas** e **Alunos**.
+A escrita está reservada a `ADMIN` e `COORDINATOR`; o perfil `EMPLOYEE` consulta e registra
+ocorrências.
+
+### API (Módulos 2 e 3)
+
+| Rota | Métodos | Perfis com escrita |
+|---|---|---|
+| `/api/shifts` | GET, POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
+| `/api/courses` | GET, POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
+| `/api/grades` | GET, POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
+| `/api/classes` | GET, POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
+| `/api/students` | GET (`?search=` e `?classId=`), POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
+| `/api/incidents` | GET (`?classId=&studentId=&from=&to=&severity=`), POST | `ADMIN`, `COORDINATOR`, `EMPLOYEE` |
+| `/api/incidents/:id/cancel` | PATCH | `ADMIN`, `COORDINATOR` |
+
+A leitura está aberta aos três perfis. As rotas exigem `Authorization: Bearer <token>`,
+exceto `POST /api/auth/login`.
+
 ## Documentação
 
 - [processo.md](processo.md) — acordo de trabalho da equipa (Parte I do laboratório).
@@ -96,8 +120,7 @@ npm run dev
   [design system](docs/prototipo/design-system.md), [decisões de design](docs/prototipo/decisoes.md)
   e as seis imagens em 360 px e 1280 px (galeria abaixo).
 - [Guia de implementação frontend](docs/frontend/componentes.md) — estrutura de pastas,
-  responsabilidade dos componentes e checklist de acessibilidade.
-- [Resumo do projeto — estado atual](docs/estado-atual.md) — entregas, produto mínimo e próximos passos.
+  responsabilidade dos componentes, contrato com a API e checklist de acessibilidade.
 - **Manual do utilizador:** a preencher na Sprint 5.
 - **Relatório de testes:** a preencher na Sprint 5.
 

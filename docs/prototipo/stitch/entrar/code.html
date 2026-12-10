@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar · Caderneta Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #EDEBE6;
+      color: #232323;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-numbers {
+      font-family: 'Space Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .focus-ring:focus {
+      outline: 3px solid #B23A1E;
+      outline-offset: 2px;
+    }
+  </style>
+<style>
+  .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:#FFFFFF;color:#232323;border:1px solid #8B8378;border-radius:8px;padding:10px 14px;font:600 14px/20px Manrope,system-ui,sans-serif;}
+  .skip-link:focus{left:16px;top:16px;outline:3px solid #B23A1E;outline-offset:2px;}
+  :focus-visible{outline:3px solid #B23A1E !important;outline-offset:2px !important;}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .filtro-rotulado{display:flex;flex-direction:column;gap:4px;}
+  .filtro-rotulado::before{content:attr(data-rotulo);font:600 11px/16px Manrope,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5C564D;}
+  .filtro-rotulado>span.material-symbols-outlined{top:calc(50% + 10px) !important;}
+  .css-titulo{align-items:flex-start !important;}
+</style><style>
+  @media (max-width:900px){
+    body{display:block !important;padding:0 0 76px 0 !important;}
+    body.login-body{padding-bottom:0 !important;}
+    body>div.app-shell{display:block !important;max-width:100% !important;height:auto !important;min-height:100vh;border-radius:0 !important;border-left:0 !important;border-right:0 !important;margin:0 !important;overflow:visible !important;}
+    aside{display:none !important;}
+    aside.menu-aberto{display:flex !important;width:100% !important;border-right:0 !important;border-bottom:1px solid #E7E2D9;}
+    main{overflow:visible !important;padding:16px !important;}
+    .grid-cols-12{display:block !important;}
+    .col-span-8,.col-span-7,.col-span-5,.col-span-4{display:block !important;width:100% !important;}
+    .grid-cols-2,.grid-cols-3{grid-template-columns:1fr !important;}
+    [class*="h-[76px]"]{height:auto !important;min-height:76px;flex-direction:column !important;align-items:stretch !important;gap:10px !important;padding:12px 16px !important;}
+    [class*="h-[76px]"]>div:last-child{width:100%;justify-content:space-between !important;gap:8px !important;flex-wrap:wrap;}
+    [class*="h-[76px]"] .truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    [class*="h-[76px]"] a[class*="w-11"]{width:auto !important;text-align:left !important;white-space:nowrap;}
+    header{height:auto !important;flex-wrap:wrap;gap:10px !important;padding:12px 16px !important;}
+    header>div:first-child{width:100%;}
+    header>div:last-child{width:100%;display:flex;flex-wrap:wrap;gap:8px;}
+    header [class*="w-[320px]"]{width:100% !important;flex:1 1 100%;}
+    input,select,textarea{font-size:16px !important;}
+    select{text-overflow:ellipsis;}
+    main h1.truncate{font-size:22px !important;line-height:1.3 !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    .css-topo{flex-direction:column !important;align-items:flex-start !important;gap:10px !important;}
+    .css-topo>div{width:100%;flex-wrap:wrap;}
+    .css-topo a{flex-shrink:0;}
+    .css-acoes{flex-wrap:wrap !important;width:100%;gap:8px !important;}
+    .css-acoes>button,.css-acoes>a{flex:1 1 auto;justify-content:center;}
+    .grid-cols-4{grid-template-columns:1fr 1fr !important;}
+    .timeline-row{flex-wrap:wrap !important;}
+    .timeline-row>div:last-child{flex:1 1 100% !important;padding-left:0 !important;margin-top:4px;}
+    .timeline-row .truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    main section>div.flex.items-center.justify-between:first-child{flex-wrap:wrap;gap:8px;}
+    .css-titulo{flex-direction:column !important;align-items:flex-start !important;gap:4px !important;}
+    [class*="left-[78px]"]{display:none !important;}
+
+    /* Entrar: uma coluna, faixa escura de 140 px e formulário a toda a largura */
+    body>main{display:flex !important;flex-direction:column !important;width:100% !important;height:auto !important;min-height:100vh;padding:0 !important;border:0 !important;border-radius:0 !important;margin:0 !important;box-shadow:none !important;}
+    body>main>section:first-child{width:100% !important;min-height:140px;padding:20px 16px !important;gap:0 !important;}
+    body>main>section:first-child h1{font-size:22px !important;line-height:1.25 !important;margin-bottom:12px !important;}
+    body>main>section:first-child .login-destaques,body>main>section:first-child .login-rodape{display:none !important;}
+    body>main>section:first-child .w-12.h-1{margin-bottom:0 !important;}
+    body>main>section:last-child{width:100% !important;padding:24px 16px 40px !important;align-items:flex-start !important;}
+    body>main>section:last-child>div{width:100% !important;max-width:none !important;}
+  }
+</style></head>
+<body class="login-body min-h-screen flex items-center justify-center p-6 bg-[#EDEBE6]"><a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+
+  <!-- Shell principal centrado de 1120x720 com cantos arredondados de 24px -->
+  <main id="conteudo" class="login-shell w-full max-w-[1120px] min-h-[720px] bg-white rounded-[24px] overflow-hidden flex shadow-[0_24px_60px_rgba(35,35,35,0.08)] border border-[#E7E2D9]">
+    
+    <!-- Coluna Esquerda: Fundo #232323, proporção ~48%, padding 48px -->
+    <section class="login-painel w-[48%] bg-[#232323] p-12 flex flex-col justify-between relative text-white">
+      <div>
+        <!-- Logótipo / Instituição -->
+        <div class="flex items-center gap-2 mb-8">
+          <span class="text-[#F2B705] text-[12px] font-semibold tracking-wider uppercase font-mono-numbers">ISPTEC</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#5C564D]"></span>
+          <span class="text-[#8B8378] text-[12px] font-medium tracking-wide uppercase">Ensino Secundário</span>
+        </div>
+
+        <!-- Título Principal -->
+        <h1 class="text-[32px] font-bold text-white leading-[1.25] tracking-tight mb-6">
+          Caderneta Digital do Coordenador de Turno
+        </h1>
+
+        <!-- Filete amarelo 48x4 -->
+        <div class="w-12 h-1 bg-[#F2B705] rounded-full mb-10"></div>
+
+        <!-- Três linhas de destaque com ícone e texto -->
+        <div class="login-destaques space-y-6">
+          <!-- Linha 1: Ocorrências do turno -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-[10px] bg-[#2F2D2A] border border-[#3E3A34] flex items-center justify-center flex-shrink-0 text-[#F2B705]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-[15px] font-semibold text-[#F1EFEA] leading-snug">Ocorrências do turno</h2>
+              <p class="text-[13px] text-[#A8A196] leading-relaxed mt-0.5">Registo disciplinar imediato, encaminhamento e acompanhamento.</p>
+            </div>
+          </div>
+
+          <!-- Linha 2: Medidas e prazos -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-[10px] bg-[#2F2D2A] border border-[#3E3A34] flex items-center justify-center flex-shrink-0 text-[#F2B705]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-[15px] font-semibold text-[#F1EFEA] leading-snug">Medidas e prazos</h2>
+              <p class="text-[13px] text-[#A8A196] leading-relaxed mt-0.5">Acompanhamento contínuo de tarefas pedagógicas e procedimentos em atraso.</p>
+            </div>
+          </div>
+
+          <!-- Linha 3: Histórico do aluno -->
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-[10px] bg-[#2F2D2A] border border-[#3E3A34] flex items-center justify-center flex-shrink-0 text-[#F2B705]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-[15px] font-semibold text-[#F1EFEA] leading-snug">Histórico do aluno</h2>
+              <p class="text-[13px] text-[#A8A196] leading-relaxed mt-0.5">Consulta consolidada de contactos familiares, reincidências e processos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rodapé da coluna esquerda -->
+      <div class="login-rodape pt-8 border-t border-[#36322C] flex items-center justify-between">
+        <span class="text-[12px] text-[#8B8378] font-mono-numbers">Dados fictícios · Lei n.º 22/11</span>
+        
+      </div>
+    </section>
+
+    <!-- Coluna Direita: Fundo branco, proporção ~52%, formulário de 360px centrado -->
+    <section class="w-[52%] bg-white p-12 flex flex-col justify-center items-center relative">
+      <div class="w-[360px] flex flex-col">
+        
+        <!-- Cabeçalho do formulário -->
+        <div class="mb-8">
+          
+          <h2 class="text-[24px] font-bold text-[#232323] tracking-tight">Entrar</h2>
+          <p class="text-[14px] text-[#5C564D] mt-1">Entre com a sua conta institucional para consultar alunos, turmas e ocorrências.</p>
+        </div>
+
+        <!-- Formulário (sem cartão dentro do cartão) -->
+        <form class="space-y-5" onsubmit="event.preventDefault();">
+          
+          <!-- Campo E-mail -->
+          <div>
+            <label for="email" class="block text-[12px] font-semibold text-[#232323] mb-1.5 uppercase tracking-wide">
+              E-mail
+            </label>
+            <div class="relative">
+              <input
+                id="email"
+                type="email"
+                placeholder="coordenador@isptec.co.ao"
+                value="mayele.cruz@isptec.co.ao"
+                class="w-full h-10 px-3.5 bg-white border border-[#8B8378] rounded-[10px] text-[14px] text-[#232323] placeholder-[#8B8378] focus-ring transition-all outline-none font-normal"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Campo Palavra-passe -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="password" class="block text-[12px] font-semibold text-[#232323] uppercase tracking-wide">
+                Palavra-passe
+              </label>
+              
+            </div>
+            <div class="relative">
+              <input
+                id="password"
+                type="password"
+                value="••••••••••••"
+                placeholder="••••••••"
+                class="w-full h-10 px-3.5 bg-white border border-[#8B8378] rounded-[10px] text-[14px] text-[#232323] placeholder-[#8B8378] focus-ring transition-all outline-none font-mono-numbers"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Opções auxiliares -->
+          
+
+          <!-- Botão Entrar full-width de 44px -->
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full h-[44px] bg-[#B23A1E] hover:bg-[#9E331A] active:bg-[#8B2C15] text-white text-[14px] font-semibold rounded-[10px] shadow-sm flex items-center justify-center gap-2 focus-ring transition-all cursor-pointer"
+            >
+              <span>Entrar</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Nota de protótipo 12/400 abaixo do botão -->
+        <div class="mt-8 pt-6 border-t border-[#E7E2D9] text-center">
+          <p class="text-[12px] font-normal text-[#5C564D] leading-relaxed">
+            Protótipo: validação demonstrada no ecrã. A autenticação com JWT está implementada na aplicação React. Use dados fictícios.
+          </p>
+          
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
