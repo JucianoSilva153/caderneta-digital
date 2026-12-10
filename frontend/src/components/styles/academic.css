@@ -1,0 +1,372 @@
+/* Módulos 2 e 3: turmas, alunos e ocorrências */
+
+/* Navegação principal */
+.navegacao-principal {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.navegacao-botao {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--raio-controlo);
+  background: transparent;
+  color: var(--cor-tinta-suave);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.navegacao-botao:hover {
+  background: var(--cor-neutra);
+  color: var(--cor-tinta);
+}
+
+.navegacao-botao[aria-current='page'] {
+  background: var(--cor-destaque);
+  border-color: var(--cor-borda);
+  color: var(--cor-tinta);
+}
+
+/* Blocos e formulários */
+.bloco {
+  margin-bottom: 16px;
+}
+
+.bloco-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.formulario-linha {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.formulario-linha .campo {
+  flex: 1 1 220px;
+  margin-bottom: 0;
+}
+
+.formulario-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 16px;
+  align-items: end;
+  margin-bottom: 8px;
+}
+
+.formulario-pesquisa {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 16px;
+  align-items: end;
+}
+
+.acoes-formulario {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.formulario-linha .botao-primario,
+.formulario-grade .botao-primario,
+.formulario-pesquisa .botao-primario,
+.acoes-formulario .botao-primario {
+  width: auto;
+  padding: 0 18px;
+  margin-top: 0;
+}
+
+.acoes-formulario .botao-secundario {
+  margin-bottom: 0;
+}
+
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0 12px;
+  font-size: 16px;
+  color: var(--cor-tinta);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-controlo);
+}
+
+.campo select {
+  height: 44px;
+}
+
+.campo textarea {
+  padding: 10px 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.campo select:disabled {
+  background: var(--cor-neutra);
+  color: var(--cor-tinta-suave);
+}
+
+.grupo-campo {
+  margin: 0 0 16px;
+  padding: 12px 16px 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+}
+
+.grupo-campo legend {
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.formulario-ocorrencia > .botao-primario {
+  width: auto;
+  padding: 0 18px;
+}
+
+/* Tabelas */
+.tabela-envolvente {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabela th,
+.tabela td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+  vertical-align: top;
+}
+
+.tabela thead th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-suave);
+  background: var(--cor-neutra);
+}
+
+.tabela tbody th {
+  font-weight: 600;
+}
+
+.tabela tbody tr:hover {
+  background: var(--cor-neutra);
+}
+
+/* Botões de ligação */
+.botao-ligacao {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cor-primaria);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.botao-ligacao.perigo {
+  color: var(--cor-erro);
+}
+
+/* Mensagens de estado */
+.alerta-sucesso {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--cor-sucesso);
+  border-radius: 8px;
+  background: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.estado-vazio {
+  padding: 16px;
+  border: 1px dashed var(--cor-borda-campo);
+  border-radius: var(--raio-controlo);
+  color: var(--cor-tinta-suave);
+}
+
+.texto-suave {
+  color: var(--cor-tinta-suave);
+  font-weight: 400;
+}
+
+/* Seleção de alunos */
+.lista-selecao {
+  display: grid;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.lista-selecao li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: var(--raio-controlo);
+}
+
+.lista-selecao li:hover {
+  background: var(--cor-neutra);
+}
+
+.opcao-aluno {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.opcao-aluno input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--cor-primaria);
+}
+
+.lista-selecao select {
+  width: auto;
+  min-width: 170px;
+  height: 36px;
+  padding: 0 8px;
+  font-size: 13px;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-controlo);
+  background: var(--cor-superficie);
+}
+
+/* Testemunhas */
+.lista-testemunhas {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lista-testemunhas li {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.lista-testemunhas .campo {
+  margin-bottom: 0;
+}
+
+/* Lista de ocorrências */
+.lista-ocorrencias {
+  display: grid;
+  gap: 12px;
+}
+
+.ocorrencia {
+  padding: 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-superficie);
+}
+
+.ocorrencia-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.ocorrencia-data {
+  font-family: var(--fonte-dados);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ocorrencia-descricao {
+  margin-bottom: 8px;
+}
+
+.ocorrencia-alunos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.etiqueta-aluno {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cor-neutra);
+}
+
+.selo {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.selo-low {
+  background: var(--cor-info-fundo);
+  color: var(--cor-info);
+}
+
+.selo-medium {
+  background: #fdf1d6;
+  color: #7a5600;
+}
+
+.selo-high {
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+}
+
+@media (max-width: 600px) {
+  .lista-testemunhas li {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario-linha .botao-primario,
+  .formulario-grade .botao-primario,
+  .formulario-pesquisa .botao-primario,
+  .acoes-formulario .botao-primario {
+    width: 100%;
+  }
+
+  .lista-selecao li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lista-selecao select {
+    width: 100%;
+  }
+}
