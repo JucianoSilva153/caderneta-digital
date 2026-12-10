@@ -92,6 +92,25 @@ aplicação, valida a sessão com `GET /api/auth/profile`. O Vite reencaminha `/
 `http://localhost:3000` (ver `frontend/vite.config.ts`). Para apontar para outra API,
 copiar `frontend/.env.example` para `.env` e definir `VITE_API_URL`.
 
+Depois de entrar, a aplicação tem três secções: **Ocorrências**, **Turmas** e **Alunos**.
+A escrita está reservada a `ADMIN` e `COORDINATOR`; o perfil `EMPLOYEE` consulta e registra
+ocorrências.
+
+### API (Módulos 2 e 3)
+
+| Rota | Métodos | Perfis com escrita |
+|---|---|---|
+| `/api/shifts` | GET, POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
+| `/api/courses` | GET, POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
+| `/api/grades` | GET, POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
+| `/api/classes` | GET, POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
+| `/api/students` | GET (`?search=` e `?classId=`), POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
+| `/api/incidents` | GET (`?classId=&studentId=&from=&to=&severity=`), POST | `ADMIN`, `COORDINATOR`, `EMPLOYEE` |
+| `/api/incidents/:id/cancel` | PATCH | `ADMIN`, `COORDINATOR` |
+
+A leitura está aberta aos três perfis. As rotas exigem `Authorization: Bearer <token>`,
+exceto `POST /api/auth/login`.
+
 ## Documentação
 
 - [processo.md](processo.md) — acordo de trabalho da equipa (Parte I do laboratório).
