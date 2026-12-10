@@ -92,24 +92,23 @@ aplicação, valida a sessão com `GET /api/auth/profile`. O Vite reencaminha `/
 `http://localhost:3000` (ver `frontend/vite.config.ts`). Para apontar para outra API,
 copiar `frontend/.env.example` para `.env` e definir `VITE_API_URL`.
 
-Depois de entrar, a aplicação tem três secções: **Ocorrências**, **Turmas** e **Alunos**.
-A escrita está reservada a `ADMIN` e `COORDINATOR`; o perfil `EMPLOYEE` consulta e registra
-ocorrências.
+Depois de entrar, a aplicação mostra o ecrã **Ocorrências** em **dados fictícios**: a lista,
+os filtros, o registo e a anulação funcionam em memória (`frontend/src/components/features/
+incidents/dadosFicticios.ts`) e recarregar repõe o estado inicial. A API do Módulo 3 (issue
+#47) ainda não existe, por isso o ecrã não lê nem escreve no servidor.
 
-### API (Módulos 2 e 3)
+### API
 
-| Rota | Métodos | Perfis com escrita |
+A API implementada é a de autenticação:
+
+| Rota | Métodos | Acesso |
 |---|---|---|
-| `/api/shifts` | GET, POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
-| `/api/courses` | GET, POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
-| `/api/grades` | GET, POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
-| `/api/classes` | GET, POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
-| `/api/students` | GET (`?search=` e `?classId=`), POST, PATCH, DELETE | `ADMIN`, `COORDINATOR` |
-| `/api/incidents` | GET (`?classId=&studentId=&from=&to=&severity=`), POST | `ADMIN`, `COORDINATOR`, `EMPLOYEE` |
-| `/api/incidents/:id/cancel` | PATCH | `ADMIN`, `COORDINATOR` |
+| `GET /api/health` | GET | público |
+| `POST /api/auth/login` | POST | público |
+| `GET /api/auth/profile` | GET | `Authorization: Bearer <token>` |
 
-A leitura está aberta aos três perfis. As rotas exigem `Authorization: Bearer <token>`,
-exceto `POST /api/auth/login`.
+Perfis: `ADMIN`, `COORDINATOR` e `EMPLOYEE`. O controlo por perfil está nas rotas
+protegidas por `JwtAuthGuard` e `RolesGuard`.
 
 ## Documentação
 
