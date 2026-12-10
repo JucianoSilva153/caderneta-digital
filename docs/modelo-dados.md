@@ -11,7 +11,7 @@ erDiagram
         string name
         string email UK
         string passwordHash
-        UserType profile "default FUNCIONARIO"
+        UserType userType "default EMPLOYEE"
         boolean active
         datetime createdAt
         datetime updatedAt

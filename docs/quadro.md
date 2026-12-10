@@ -78,6 +78,10 @@ Sprint 4, épico 5 → Sprint 4. Colocá-las na coluna **Backlog**.
 
 > Na Sprint 2, a atividade 10 substitui estes épicos por histórias de utilizador detalhadas,
 > mantendo o épico como pai.
+>
+> **Replaneamento após a Sprint 3.** A S3 fechou apenas a autenticação da API. O M2 e o M3
+> passaram para a Sprint 4 e o M4 e o M5 para a Sprint 5 — ver `sprints/sprint-4.md`. As issues
+> (`#23`, `#24`, `#25`, `#26`) devem refletir esta atribuição no campo **Iteration**.
 
 ## 7. Verificação final
 
