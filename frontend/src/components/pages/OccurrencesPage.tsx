@@ -1,28 +1,24 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
+import Navbar from '../layout/Navbar.tsx';
 import PageContainer from '../layout/PageContainer.tsx';
-import { mensagemDeErro } from '../features/api/client.ts';
+import { type Utilizador } from '../features/auth/authApi.ts';
 import {
-  listarAlunos,
-  listarTurmas,
-  type Aluno,
-  type Turma,
-} from '../features/academic/academicApi.ts';
-import {
+  ALUNOS,
   NOMES_GRAVIDADE,
   NOMES_LIGACAO,
   NOMES_PAPEL,
-  anularOcorrencia,
-  criarOcorrencia,
-  listarOcorrencias,
+  OCORRENCIAS,
+  TURMAS,
+  turmaDoAluno,
   type Gravidade,
   type LigacaoTestemunha,
   type Ocorrencia,
   type PapelAluno,
-} from '../features/incidents/incidentsApi.ts';
+} from '../features/incidents/dadosFicticios.ts';
 
 type Props = {
-  token: string;
-  podeCoordenar: boolean;
+  utilizador: Utilizador;
+  aoTerminarSessao: () => void;
 };
 
 const GRAVIDADES: Gravidade[] = ['LOW', 'MEDIUM', 'HIGH'];
@@ -38,16 +34,35 @@ const formatarData = (valor: string) =>
     year: 'numeric',
   });
 
-export default function OccurrencesPage({ token, podeCoordenar }: Props) {
-  const [ocorrencias, setOcorrencias] = useState<Ocorrencia[]>([]);
-  const [turmas, setTurmas] = useState<Turma[]>([]);
-  const [alunos, setAlunos] = useState<Aluno[]>([]);
+const proximoId = (prefixo: string) =>
+  `${prefixo}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
-  const [filtros, setFiltros] = useState({ classId: '', from: '', to: '' });
-  const [aCarregar, setACarregar] = useState(true);
-  const [aGuardar, setAGuardar] = useState(false);
-  const [erro, setErro] = useState<string | null>(null);
+/** Filtros aplicados: `null` devolve tudo. */
+type Filtros = { classId: string; from: string; to: string };
+
+const SEM_FILTROS: Filtros = { classId: '', from: '', to: '' };
+
+/**
+ * M3 — ocorrências.
+ *
+ * Lista, filtros, registo com vários alunos e testemunhas, e anulação com
+ * motivo. A API do M3 (issue #47) ainda não existe, por isso a página trabalha
+ * sobre dados fictícios em memória (`dadosFicticios.ts`). O ecrã já segue o
+ * contrato previsto para `/api/incidents`.
+ */
+export default function OccurrencesPage({ utilizador, aoTerminarSessao }: Props) {
+  const podeCoordenar =
+    utilizador.userType === 'ADMIN' || utilizador.userType === 'COORDINATOR';
+
+  const [ocorrencias, setOcorrencias] = useState<Ocorrencia[]>(() => [
+    ...OCORRENCIAS,
+  ]);
+
+  const [filtros, setFiltros] = useState<Filtros>(SEM_FILTROS);
+  const [aplicados, setAplicados] = useState<Filtros>(SEM_FILTROS);
+
   const [aviso, setAviso] = useState<string | null>(null);
+  const [erroFormulario, setErroFormulario] = useState<string | null>(null);
 
   const [formulario, setFormulario] = useState({
     description: '',
@@ -59,55 +74,40 @@ export default function OccurrencesPage({ token, podeCoordenar }: Props) {
   const [testemunhas, setTestemunhas] = useState<
     { name: string; bond: LigacaoTestemunha }[]
   >([{ name: '', bond: 'TEACHER' }]);
-  const [erroFormulario, setErroFormulario] = useState<string | null>(null);
 
-  const carregarOcorrencias = useCallback(
-    async (classId: string, from: string, to: string) => {
-      try {
-        const lista = await listarOcorrencias(token, {
-          classId: classId || undefined,
-          from: from || undefined,
-          to: to || undefined,
-        });
-        setOcorrencias(lista);
-        setErro(null);
-      } catch (e) {
-        setErro(mensagemDeErro(e));
-      } finally {
-        setACarregar(false);
-      }
-    },
-    [token],
-  );
+  const [aAnular, setAAnular] = useState<string | null>(null);
+  const [motivo, setMotivo] = useState('');
+  const [erroAnulacao, setErroAnulacao] = useState<string | null>(null);
 
-  useEffect(() => {
-    async function iniciar() {
-      try {
-        const [turmasApi, alunosApi, ocorrenciasApi] = await Promise.all([
-          listarTurmas(token),
-          listarAlunos(token),
-          listarOcorrencias(token),
-        ]);
-        setTurmas(turmasApi);
-        setAlunos(alunosApi);
-        setOcorrencias(ocorrenciasApi);
-      } catch (e) {
-        setErro(mensagemDeErro(e));
-      } finally {
-        setACarregar(false);
-      }
-    }
-    void iniciar();
-  }, [token]);
+  const visiveis = useMemo(() => {
+    return ocorrencias
+      .filter((ocorrencia) => {
+        if (aplicados.classId) {
+          const pertence = ocorrencia.incidentStudents.some(
+            (item) => item.classAtIncident.id === aplicados.classId,
+          );
+          if (!pertence) return false;
+        }
+        if (aplicados.from && ocorrencia.date < aplicados.from) return false;
+        if (aplicados.to && ocorrencia.date > aplicados.to) return false;
+        return true;
+      })
+      .sort((a, b) => b.date.localeCompare(a.date));
+  }, [ocorrencias, aplicados]);
 
-  async function aplicarFiltros(evento: FormEvent<HTMLFormElement>) {
+  const alunosDaTurma = filtros.classId
+    ? ALUNOS.filter((aluno) => aluno.classId === filtros.classId)
+    : ALUNOS;
+
+  function aplicarFiltros(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
-    await carregarOcorrencias(filtros.classId, filtros.from, filtros.to);
+    setAplicados(filtros);
+    setAviso(null);
   }
 
   function limparFiltros() {
-    setFiltros({ classId: '', from: '', to: '' });
-    void carregarOcorrencias('', '', '');
+    setFiltros(SEM_FILTROS);
+    setAplicados(SEM_FILTROS);
   }
 
   function alternarAluno(id: string) {
@@ -139,16 +139,11 @@ export default function OccurrencesPage({ token, podeCoordenar }: Props) {
     );
   }
 
-  async function submeterOcorrencia(evento: FormEvent<HTMLFormElement>) {
+  function submeterOcorrencia(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
-    setErro(null);
     setAviso(null);
 
-    const escolhidos = Object.entries(selecionados).map(([studentId, role]) => ({
-      studentId,
-      role,
-    }));
-
+    const escolhidos = Object.entries(selecionados);
     if (escolhidos.length === 0) {
       setErroFormulario(
         'Associe pelo menos um aluno à ocorrência antes de guardar.',
@@ -157,391 +152,477 @@ export default function OccurrencesPage({ token, podeCoordenar }: Props) {
     }
 
     setErroFormulario(null);
-    setAGuardar(true);
 
-    try {
-      const criada = await criarOcorrencia(token, {
-        description: formulario.description,
-        local: formulario.local,
-        severity: formulario.severity,
-        date: formulario.date || undefined,
-        students: escolhidos,
-        witnesses: testemunhas
-          .filter((item) => item.name.trim().length >= 2)
-          .map((item) => ({ name: item.name.trim(), bond: item.bond })),
-      });
+    const alunosEnvolvidos = escolhidos.flatMap(([studentId, role]) => {
+      const aluno = ALUNOS.find((item) => item.id === studentId);
+      if (!aluno) return [];
+      return [
+        {
+          student: aluno,
+          classAtIncident: turmaDoAluno(aluno),
+          role,
+        },
+      ];
+    });
 
-      setAviso(
-        `Ocorrência de ${formatarData(criada.date)} registada em ${criada.local}.`,
-      );
-      setFormulario({
-        description: '',
-        local: '',
-        severity: 'MEDIUM',
-        date: hoje(),
-      });
-      setSelecionados({});
-      setTestemunhas([{ name: '', bond: 'TEACHER' }]);
-      await carregarOcorrencias(filtros.classId, filtros.from, filtros.to);
-    } catch (e) {
-      setErro(mensagemDeErro(e));
-    } finally {
-      setAGuardar(false);
-    }
-  }
+    const nova: Ocorrencia = {
+      id: proximoId('oc'),
+      description: formulario.description.trim(),
+      local: formulario.local.trim(),
+      severity: formulario.severity,
+      date: formulario.date || hoje(),
+      canceled: false,
+      incidentStudents: alunosEnvolvidos,
+      witnesses: testemunhas
+        .filter((item) => item.name.trim().length >= 2)
+        .map((item) => ({
+          id: proximoId('test'),
+          name: item.name.trim(),
+          bond: item.bond,
+        })),
+    };
 
-  async function anular(ocorrencia: Ocorrencia) {
-    const motivo = window.prompt(
-      'Motivo da anulação (fica registado no histórico):',
+    setOcorrencias((atuais) => [...atuais, nova]);
+    setAviso(
+      `Ocorrência de ${formatarData(nova.date)} registada em ${nova.local}.`,
     );
-    if (!motivo || motivo.trim().length < 3) return;
-
-    setErro(null);
-    setAviso(null);
-    try {
-      await anularOcorrencia(token, ocorrencia.id, motivo.trim());
-      setAviso('Ocorrência anulada.');
-      await carregarOcorrencias(filtros.classId, filtros.from, filtros.to);
-    } catch (e) {
-      setErro(mensagemDeErro(e));
-    }
+    setFormulario({
+      description: '',
+      local: '',
+      severity: 'MEDIUM',
+      date: hoje(),
+    });
+    setSelecionados({});
+    setTestemunhas([{ name: '', bond: 'TEACHER' }]);
   }
 
-  const alunosDaTurma = filtros.classId
-    ? alunos.filter((aluno) => aluno.classId === filtros.classId)
-    : alunos;
+  function confirmarAnulacao(ocorrencia: Ocorrencia) {
+    const texto = motivo.trim();
+    if (texto.length < 3) {
+      setErroAnulacao('Indique o motivo da anulação (pelo menos 3 caracteres).');
+      return;
+    }
+
+    setOcorrencias((atuais) =>
+      atuais.map((item) =>
+        item.id === ocorrencia.id
+          ? {
+              ...item,
+              canceled: true,
+              cancelReason: texto,
+              canceladaPor: utilizador.name,
+            }
+          : item,
+      ),
+    );
+    setAAnular(null);
+    setMotivo('');
+    setErroAnulacao(null);
+    setAviso(`Ocorrência de ${formatarData(ocorrencia.date)} anulada.`);
+  }
 
   return (
-    <PageContainer
-      etiqueta="M3 · Ocorrências"
-      titulo="Ocorrências"
-      subtitulo="Registe o que aconteceu, associe os alunos envolvidos e consulte por turma ou período."
-    >
-      {erro && (
-        <p className="alerta-erro" role="alert">
-          {erro}
-        </p>
-      )}
-      {aviso && (
-        <p className="alerta-sucesso" role="status">
-          {aviso}
-        </p>
-      )}
+    <div className="aplicacao">
+      <a className="skip-link" href="#conteudo-principal">
+        Saltar para o conteúdo
+      </a>
 
-      <section className="cartao bloco" aria-labelledby="filtros">
-        <h2 id="filtros">Filtrar</h2>
-        <form className="formulario-pesquisa" onSubmit={aplicarFiltros}>
-          <div className="campo">
-            <label htmlFor="filtro-turma-oc">Turma</label>
-            <select
-              id="filtro-turma-oc"
-              value={filtros.classId}
-              onChange={(e) =>
-                setFiltros({ ...filtros, classId: e.target.value })
-              }
-            >
-              <option value="">Todas as turmas</option>
-              {turmas.map((turma) => (
-                <option key={turma.id} value={turma.id}>
-                  {turma.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="campo">
-            <label htmlFor="filtro-de">De</label>
-            <input
-              id="filtro-de"
-              type="date"
-              value={filtros.from}
-              onChange={(e) => setFiltros({ ...filtros, from: e.target.value })}
-            />
-          </div>
-          <div className="campo">
-            <label htmlFor="filtro-ate">Até</label>
-            <input
-              id="filtro-ate"
-              type="date"
-              value={filtros.to}
-              onChange={(e) => setFiltros({ ...filtros, to: e.target.value })}
-            />
-          </div>
-          <div className="acoes-formulario">
-            <button className="botao-primario" type="submit">
-              Aplicar
-            </button>
-            <button
-              type="button"
-              className="botao-secundario"
-              onClick={limparFiltros}
-            >
-              Limpar
-            </button>
-          </div>
-        </form>
-      </section>
+      <Navbar utilizador={utilizador} aoTerminarSessao={aoTerminarSessao} />
 
-      <section className="cartao bloco" aria-labelledby="form-ocorrencia">
-        <h2 id="form-ocorrencia">Registar ocorrência</h2>
-        <form className="formulario-ocorrencia" onSubmit={submeterOcorrencia}>
-          <div className="formulario-grade">
+      <PageContainer
+        etiqueta="M3 · Ocorrências"
+        titulo="Ocorrências"
+        subtitulo="Registe o que aconteceu, associe os alunos envolvidos e consulte por turma ou período."
+      >
+        <p className="nota-ficticia" role="note">
+          Ecrã em dados fictícios (RNF-05). A API do Módulo 3 ainda não está
+          ligada — ver issue #47. Recarregar repõe os dados iniciais.
+        </p>
+
+        {aviso && (
+          <p className="alerta-sucesso" role="status">
+            {aviso}
+          </p>
+        )}
+
+        <section className="cartao bloco" aria-labelledby="filtros">
+          <h2 id="filtros">Filtrar</h2>
+          <form className="formulario-pesquisa" onSubmit={aplicarFiltros}>
             <div className="campo">
-              <label htmlFor="oc-data">Data</label>
-              <input
-                id="oc-data"
-                type="date"
-                max={hoje()}
-                value={formulario.date}
-                onChange={(e) =>
-                  setFormulario({ ...formulario, date: e.target.value })
-                }
-                required
-              />
-            </div>
-            <div className="campo">
-              <label htmlFor="oc-local">Local</label>
-              <input
-                id="oc-local"
-                value={formulario.local}
-                onChange={(e) =>
-                  setFormulario({ ...formulario, local: e.target.value })
-                }
-                placeholder="Ex.: Pátio, Sala 3"
-                required
-              />
-            </div>
-            <div className="campo">
-              <label htmlFor="oc-gravidade">Gravidade</label>
+              <label htmlFor="filtro-turma">Turma</label>
               <select
-                id="oc-gravidade"
-                value={formulario.severity}
+                id="filtro-turma"
+                value={filtros.classId}
                 onChange={(e) =>
-                  setFormulario({
-                    ...formulario,
-                    severity: e.target.value as Gravidade,
-                  })
+                  setFiltros({ ...filtros, classId: e.target.value })
                 }
               >
-                {GRAVIDADES.map((gravidade) => (
-                  <option key={gravidade} value={gravidade}>
-                    {NOMES_GRAVIDADE[gravidade]}
+                <option value="">Todas as turmas</option>
+                {TURMAS.map((turma) => (
+                  <option key={turma.id} value={turma.id}>
+                    {turma.name}
                   </option>
                 ))}
               </select>
             </div>
-          </div>
+            <div className="campo">
+              <label htmlFor="filtro-de">De</label>
+              <input
+                id="filtro-de"
+                type="date"
+                value={filtros.from}
+                onChange={(e) => setFiltros({ ...filtros, from: e.target.value })}
+              />
+            </div>
+            <div className="campo">
+              <label htmlFor="filtro-ate">Até</label>
+              <input
+                id="filtro-ate"
+                type="date"
+                value={filtros.to}
+                onChange={(e) => setFiltros({ ...filtros, to: e.target.value })}
+              />
+            </div>
+            <div className="acoes-formulario">
+              <button className="botao-primario" type="submit">
+                Aplicar
+              </button>
+              <button
+                type="button"
+                className="botao-secundario"
+                onClick={limparFiltros}
+              >
+                Limpar
+              </button>
+            </div>
+          </form>
+        </section>
 
-          <div className="campo">
-            <label htmlFor="oc-descricao">Descrição</label>
-            <textarea
-              id="oc-descricao"
-              rows={3}
-              value={formulario.description}
-              onChange={(e) =>
-                setFormulario({ ...formulario, description: e.target.value })
-              }
-              placeholder="Descreva o que aconteceu, com detalhe suficiente para reconstituir os factos."
-              required
-            />
-          </div>
+        <section className="cartao bloco" aria-labelledby="form-ocorrencia">
+          <h2 id="form-ocorrencia">Registar ocorrência</h2>
+          <form className="formulario-ocorrencia" onSubmit={submeterOcorrencia}>
+            <div className="formulario-grade">
+              <div className="campo">
+                <label htmlFor="oc-data">Data</label>
+                <input
+                  id="oc-data"
+                  type="date"
+                  max={hoje()}
+                  value={formulario.date}
+                  onChange={(e) =>
+                    setFormulario({ ...formulario, date: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <div className="campo">
+                <label htmlFor="oc-local">Local</label>
+                <input
+                  id="oc-local"
+                  value={formulario.local}
+                  onChange={(e) =>
+                    setFormulario({ ...formulario, local: e.target.value })
+                  }
+                  placeholder="Ex.: Pátio, Sala 3"
+                  required
+                />
+              </div>
+              <div className="campo">
+                <label htmlFor="oc-gravidade">Gravidade</label>
+                <select
+                  id="oc-gravidade"
+                  value={formulario.severity}
+                  onChange={(e) =>
+                    setFormulario({
+                      ...formulario,
+                      severity: e.target.value as Gravidade,
+                    })
+                  }
+                >
+                  {GRAVIDADES.map((gravidade) => (
+                    <option key={gravidade} value={gravidade}>
+                      {NOMES_GRAVIDADE[gravidade]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
 
-          <fieldset className="grupo-campo">
-            <legend>Alunos envolvidos</legend>
-            <p className="nota-pequena">
-              Marque os alunos e indique o papel de cada um. A turma é registada
-              no momento da ocorrência.
-            </p>
-            {alunosDaTurma.length === 0 ? (
-              <p className="estado-vazio">
-                Não há alunos nesta turma. Registe primeiro os alunos no módulo
-                «Alunos».
+            <div className="campo">
+              <label htmlFor="oc-descricao">Descrição</label>
+              <textarea
+                id="oc-descricao"
+                rows={3}
+                value={formulario.description}
+                onChange={(e) =>
+                  setFormulario({ ...formulario, description: e.target.value })
+                }
+                placeholder="Descreva o que aconteceu, com detalhe suficiente para reconstituir os factos."
+                required
+              />
+            </div>
+
+            <fieldset className="grupo-campo">
+              <legend>Alunos envolvidos</legend>
+              <p className="nota-pequena">
+                Marque os alunos e indique o papel de cada um. A turma fica
+                registada no momento da ocorrência.
               </p>
-            ) : (
-              <ul className="lista-selecao">
-                {alunosDaTurma.map((aluno) => {
-                  const marcado = Boolean(selecionados[aluno.id]);
-                  return (
-                    <li key={aluno.id}>
-                      <label className="opcao-aluno">
-                        <input
-                          type="checkbox"
-                          checked={marcado}
-                          onChange={() => alternarAluno(aluno.id)}
-                        />
-                        <span>
-                          <strong>{aluno.name}</strong>{' '}
-                          <span className="texto-suave">
-                            {aluno.processNumber}
-                            {aluno.class ? ` · ${aluno.class.name}` : ''}
+              {alunosDaTurma.length === 0 ? (
+                <p className="estado-vazio">
+                  Não há alunos nesta turma na lista fictícia.
+                </p>
+              ) : (
+                <ul className="lista-selecao">
+                  {alunosDaTurma.map((aluno) => {
+                    const marcado = Boolean(selecionados[aluno.id]);
+                    return (
+                      <li key={aluno.id}>
+                        <label className="opcao-aluno">
+                          <input
+                            type="checkbox"
+                            checked={marcado}
+                            onChange={() => alternarAluno(aluno.id)}
+                          />
+                          <span>
+                            <strong>{aluno.name}</strong>{' '}
+                            <span className="texto-suave">
+                              {aluno.processNumber} ·{' '}
+                              {turmaDoAluno(aluno).name}
+                            </span>
                           </span>
-                        </span>
+                        </label>
+                        <select
+                          aria-label={`Papel de ${aluno.name}`}
+                          value={selecionados[aluno.id] ?? 'SUSPECT'}
+                          disabled={!marcado}
+                          onChange={(e) =>
+                            alterarPapel(aluno.id, e.target.value as PapelAluno)
+                          }
+                        >
+                          {PAPEIS.map((papel) => (
+                            <option key={papel} value={papel}>
+                              {NOMES_PAPEL[papel]}
+                            </option>
+                          ))}
+                        </select>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              {erroFormulario && (
+                <p className="mensagem-erro" role="alert">
+                  {erroFormulario}
+                </p>
+              )}
+            </fieldset>
+
+            <fieldset className="grupo-campo">
+              <legend>Testemunhas</legend>
+              <p className="nota-pequena">
+                Opcional. Registe quem viu o sucedido e a ligação à escola.
+              </p>
+              <ul className="lista-testemunhas">
+                {testemunhas.map((testemunha, indice) => (
+                  <li key={`testemunha-${indice}`}>
+                    <div className="campo">
+                      <label htmlFor={`testemunha-nome-${indice}`}>Nome</label>
+                      <input
+                        id={`testemunha-nome-${indice}`}
+                        value={testemunha.name}
+                        onChange={(e) =>
+                          alterarTestemunha(indice, 'name', e.target.value)
+                        }
+                        placeholder="Ex.: Professor Silva"
+                      />
+                    </div>
+                    <div className="campo">
+                      <label htmlFor={`testemunha-ligacao-${indice}`}>
+                        Ligação
                       </label>
                       <select
-                        aria-label={`Papel de ${aluno.name}`}
-                        value={selecionados[aluno.id] ?? 'SUSPECT'}
-                        disabled={!marcado}
+                        id={`testemunha-ligacao-${indice}`}
+                        value={testemunha.bond}
                         onChange={(e) =>
-                          alterarPapel(aluno.id, e.target.value as PapelAluno)
+                          alterarTestemunha(indice, 'bond', e.target.value)
                         }
                       >
-                        {PAPEIS.map((papel) => (
-                          <option key={papel} value={papel}>
-                            {NOMES_PAPEL[papel]}
+                        {LIGACOES.map((ligacao) => (
+                          <option key={ligacao} value={ligacao}>
+                            {NOMES_LIGACAO[ligacao]}
                           </option>
                         ))}
                       </select>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-            {erroFormulario && (
-              <p className="mensagem-erro" role="alert">
-                {erroFormulario}
-              </p>
-            )}
-          </fieldset>
-
-          <fieldset className="grupo-campo">
-            <legend>Testemunhas</legend>
-            <p className="nota-pequena">
-              Opcional. Registe quem viu o sucedido e a ligação à escola.
-            </p>
-            <ul className="lista-testemunhas">
-              {testemunhas.map((testemunha, indice) => (
-                <li key={`testemunha-${indice}`}>
-                  <div className="campo">
-                    <label htmlFor={`testemunha-nome-${indice}`}>Nome</label>
-                    <input
-                      id={`testemunha-nome-${indice}`}
-                      value={testemunha.name}
-                      onChange={(e) =>
-                        alterarTestemunha(indice, 'name', e.target.value)
-                      }
-                      placeholder="Ex.: Professor Silva"
-                    />
-                  </div>
-                  <div className="campo">
-                    <label htmlFor={`testemunha-ligacao-${indice}`}>
-                      Ligação
-                    </label>
-                    <select
-                      id={`testemunha-ligacao-${indice}`}
-                      value={testemunha.bond}
-                      onChange={(e) =>
-                        alterarTestemunha(indice, 'bond', e.target.value)
+                    </div>
+                    <button
+                      type="button"
+                      className="botao-ligacao"
+                      onClick={() =>
+                        setTestemunhas((atuais) =>
+                          atuais.filter((_, i) => i !== indice),
+                        )
                       }
                     >
-                      {LIGACOES.map((ligacao) => (
-                        <option key={ligacao} value={ligacao}>
-                          {NOMES_LIGACAO[ligacao]}
-                        </option>
-                      ))}
-                    </select>
+                      Remover
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                className="botao-secundario"
+                onClick={() =>
+                  setTestemunhas((atuais) => [
+                    ...atuais,
+                    { name: '', bond: 'TEACHER' },
+                  ])
+                }
+              >
+                Adicionar testemunha
+              </button>
+            </fieldset>
+
+            <button className="botao-primario" type="submit">
+              Registar ocorrência
+            </button>
+          </form>
+        </section>
+
+        <section className="cartao bloco" aria-labelledby="lista-ocorrencias">
+          <h2 id="lista-ocorrencias">Registadas ({visiveis.length})</h2>
+
+          {visiveis.length === 0 ? (
+            <p className="estado-vazio">
+              Não há ocorrências para estes filtros. Limpe os filtros ou registe
+              a primeira.
+            </p>
+          ) : (
+            <ul className="lista-ocorrencias">
+              {visiveis.map((ocorrencia) => (
+                <li
+                  key={ocorrencia.id}
+                  className={
+                    ocorrencia.canceled ? 'ocorrencia cancelada' : 'ocorrencia'
+                  }
+                >
+                  <div className="ocorrencia-topo">
+                    <span className="ocorrencia-data">
+                      {formatarData(ocorrencia.date)}
+                    </span>
+                    <span
+                      className={`selo selo-${ocorrencia.severity.toLowerCase()}`}
+                    >
+                      {NOMES_GRAVIDADE[ocorrencia.severity]}
+                    </span>
+                    <span className="texto-suave">{ocorrencia.local}</span>
+                    {ocorrencia.canceled && (
+                      <span className="selo selo-anulada">Anulada</span>
+                    )}
                   </div>
-                  <button
-                    type="button"
-                    className="botao-ligacao"
-                    onClick={() =>
-                      setTestemunhas((atuais) =>
-                        atuais.filter((_, i) => i !== indice),
-                      )
-                    }
-                  >
-                    Remover
-                  </button>
+
+                  <p className="ocorrencia-descricao">{ocorrencia.description}</p>
+
+                  <p className="ocorrencia-alunos">
+                    {ocorrencia.incidentStudents.map((item) => (
+                      <span key={item.student.id} className="etiqueta-aluno">
+                        {item.student.name}
+                        <span className="texto-suave">
+                          {' '}
+                          · {NOMES_PAPEL[item.role]} · {item.classAtIncident.name}
+                        </span>
+                      </span>
+                    ))}
+                  </p>
+
+                  {ocorrencia.witnesses.length > 0 && (
+                    <p className="nota-pequena">
+                      Testemunhas:{' '}
+                      {ocorrencia.witnesses
+                        .map(
+                          (testemunha) =>
+                            `${testemunha.name} (${NOMES_LIGACAO[testemunha.bond]})`,
+                        )
+                        .join(', ')}
+                      .
+                    </p>
+                  )}
+
+                  {ocorrencia.canceled && ocorrencia.cancelReason && (
+                    <p className="nota-pequena texto-anulada">
+                      Motivo da anulação: {ocorrencia.cancelReason}
+                      {ocorrencia.canceladaPor
+                        ? ` — ${ocorrencia.canceladaPor}`
+                        : ''}
+                    </p>
+                  )}
+
+                  {podeCoordenar && !ocorrencia.canceled && (
+                    <>
+                      {aAnular === ocorrencia.id ? (
+                        <div className="caixa-anulacao">
+                          <div className="campo">
+                            <label htmlFor={`motivo-${ocorrencia.id}`}>
+                              Motivo da anulação
+                            </label>
+                            <textarea
+                              id={`motivo-${ocorrencia.id}`}
+                              rows={2}
+                              value={motivo}
+                              onChange={(e) => {
+                                setMotivo(e.target.value);
+                                setErroAnulacao(null);
+                              }}
+                              placeholder="Ex.: registo duplicado"
+                            />
+                          </div>
+                          {erroAnulacao && (
+                            <p className="mensagem-erro" role="alert">
+                              {erroAnulacao}
+                            </p>
+                          )}
+                          <div className="acoes-formulario">
+                            <button
+                              type="button"
+                              className="botao-primario"
+                              onClick={() => confirmarAnulacao(ocorrencia)}
+                            >
+                              Confirmar anulação
+                            </button>
+                            <button
+                              type="button"
+                              className="botao-secundario"
+                              onClick={() => {
+                                setAAnular(null);
+                                setMotivo('');
+                                setErroAnulacao(null);
+                              }}
+                            >
+                              Desistir
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          className="botao-ligacao perigo"
+                          onClick={() => {
+                            setAAnular(ocorrencia.id);
+                            setMotivo('');
+                            setErroAnulacao(null);
+                          }}
+                        >
+                          Anular ocorrência
+                        </button>
+                      )}
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
-            <button
-              type="button"
-              className="botao-secundario"
-              onClick={() =>
-                setTestemunhas((atuais) => [
-                  ...atuais,
-                  { name: '', bond: 'TEACHER' },
-                ])
-              }
-            >
-              Adicionar testemunha
-            </button>
-          </fieldset>
-
-          <button className="botao-primario" type="submit" disabled={aGuardar}>
-            {aGuardar ? 'A guardar…' : 'Registar ocorrência'}
-          </button>
-        </form>
-      </section>
-
-      <section className="cartao bloco" aria-labelledby="lista-ocorrencias">
-        <h2 id="lista-ocorrencias">
-          Registadas ({ocorrencias.length})
-        </h2>
-
-        {aCarregar ? (
-          <p role="status">A carregar ocorrências…</p>
-        ) : ocorrencias.length === 0 ? (
-          <p className="estado-vazio">
-            Não há ocorrências para estes filtros. Limpe os filtros ou registe a
-            primeira.
-          </p>
-        ) : (
-          <ul className="lista-ocorrencias">
-            {ocorrencias.map((ocorrencia) => (
-              <li key={ocorrencia.id} className="ocorrencia">
-                <div className="ocorrencia-topo">
-                  <span className="ocorrencia-data">
-                    {formatarData(ocorrencia.date)}
-                  </span>
-                  <span
-                    className={`selo selo-${ocorrencia.severity.toLowerCase()}`}
-                  >
-                    {NOMES_GRAVIDADE[ocorrencia.severity]}
-                  </span>
-                  <span className="texto-suave">{ocorrencia.local}</span>
-                </div>
-
-                <p className="ocorrencia-descricao">{ocorrencia.description}</p>
-
-                <p className="ocorrencia-alunos">
-                  {ocorrencia.incidentStudents.map((item) => (
-                    <span key={item.student.id} className="etiqueta-aluno">
-                      {item.student.name}
-                      <span className="texto-suave">
-                        {' '}
-                        · {NOMES_PAPEL[item.role]} · {item.classAtIncident.name}
-                      </span>
-                    </span>
-                  ))}
-                </p>
-
-                {ocorrencia.witnesses.length > 0 && (
-                  <p className="nota-pequena">
-                    Testemunhas:{' '}
-                    {ocorrencia.witnesses
-                      .map(
-                        (testemunha) =>
-                          `${testemunha.name} (${NOMES_LIGACAO[testemunha.bond]})`,
-                      )
-                      .join(', ')}
-                    .
-                  </p>
-                )}
-
-                {podeCoordenar && (
-                  <button
-                    type="button"
-                    className="botao-ligacao perigo"
-                    onClick={() => void anular(ocorrencia)}
-                  >
-                    Anular ocorrência
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    </PageContainer>
+          )}
+        </section>
+      </PageContainer>
+    </div>
   );
 }
