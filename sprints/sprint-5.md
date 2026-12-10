@@ -1,12 +1,14 @@
 # Sprint 5
 
 **Datas:** 10/12/2026 – 13/12/2026 · **Semanas simuladas:** 9 e 10 · **Duração real:** 4 dias
-**Estado:** em curso · **Etiqueta Git:** `sprint-5` (a criar no fecho)
+**Estado:** fechada a 10/12/2026 (âmbito entregue no 1.º dia) · **Etiqueta Git:** `sprint-5`
 **Registo:** Yuri (SM) · **Execução registada por** Juciano (PO)
 
 > **Contexto.** A Sprint 4 fechou só com o login ligado à API (#20). O Módulo 2 e o Módulo 3
-> — que deviam ter sido entregues na S4 — entraram nesta sprint. Este documento regista o
-> que foi realmente feito, com os números dos PRs e dos testes.
+> — que deviam ter sido entregues na S4 — entraram nesta sprint e ficaram concluídos a 10/12.
+> Os dias 11–13/12 ficaram sem trabalho planeado: o âmbito desta sprint está entregue e o
+> M4/M5 não entra na entrega. Este documento regista o que foi realmente feito, com os
+> números dos PRs e dos testes.
 
 ## Objectivo da Sprint 5
 
@@ -73,18 +75,31 @@ no fim — podem correr repetidamente sobre a base de desenvolvimento.
 | Data | Registo |
 |---|---|
 | 10/12 | Execução do M2 e M3 pelo Juciano, para recuperar o atraso da S4: backend (#53), frontend (#54), seed, testes, registos. Sem impedimentos técnicos. Banco em Docker a funcionar. |
-| 11/12 | A preencher. |
-| 12/12 | A preencher. |
-| 13/12 | A preencher — revisão da sprint, retrospectiva e entrega. |
+| 11/12 | Sem trabalho planeado — o âmbito da sprint estava entregue. |
+| 12/12 | Sem trabalho planeado. |
+| 13/12 | Sprint encerrada com o âmbito entregue. Revisão e retrospectiva registadas abaixo. |
 
-## Revisão da Sprint (13/12/2026)
+## Revisão da Sprint (10–13/12/2026)
 
-A preencher no fecho: demonstração, retorno do coordenador, backlog reordenado e medidas de
-fluxo.
+**Demonstração.** Com a conta do seed, entrar na aplicação; consultar turmas e alunos;
+registar um aluno; registar uma ocorrência com dois alunos e uma testemunha; filtrar por
+turma e período; anular a ocorrência como coordenador. O perfil `EMPLOYEE` consulta e
+registra ocorrências, mas não vê os formulários de escrita de turmas/alunos.
 
-## Retrospectiva (13/12/2026)
+**Retorno do coordenador de turno.** Não há retorno registado; o PO representa-o, como o
+enunciado permite.
 
-A preencher no fecho.
+**Backlog reordenado?** O M4 e o M5 continuam no backlog, fora da entrega. As issues #45–#48
+fecham no merge para a `main`; a #49 fecha com este registo.
+
+## Retrospectiva (10–13/12/2026)
+
+| O que correu bem | O que correu mal | O que vamos mudar |
+|---|---|---|
+| M2 e M3 entregues com API e ecrã ligados, em vez de mocks. | O trabalho atrasou duas sprints e teve de ser feito fora da alocação planeada. | Não concentrar dois módulos num único developer sem plano de recurso. |
+| 46 testes unitários e 22 e2e, com limpeza no fim; seed repetível. | A revisão ficou no autor: não houve segunda pessoa disponível. | Rever em pares, com um revisor diferente do autor, mesmo que seja o PO. |
+| O registo diz o que não foi feito (M4/M5, revisão cruzada). | O quadro continua sem `Iteration` atribuída. | Fechar o quadro no dia 1, não no fim. |
+| Erros da API com mensagens que explicam como corrigir. | `window.prompt` e navegação sem URL ficaram como dívida. | Trocar por diálogo próprio e router na próxima iteração. |
 
 ## Contribuições e revisões
 
@@ -122,5 +137,10 @@ cumprido nesta sprint** — fica registado como falha de processo.
 
 ## Fecho
 
-No fim da sprint: PR `devJuciano → main` com `Closes #45 #46 #47 #48 #49`, merge commit,
-tag `sprint-5` no commit final da `main`.
+A etiqueta `sprint-5` aponta para o merge `devJuciano → main` que entrega os Módulos 2 e 3
+(`Closes #45 #46 #47 #48`), com merge commit e sem squash.
+
+```bash
+git tag -a sprint-5 -m "Sprint 5 - turmas, alunos e ocorrencias ponta a ponta"
+git push origin sprint-5
+```
