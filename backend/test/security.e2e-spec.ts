@@ -51,11 +51,7 @@ describe('Security E2E (JWT + Perfis)', () => {
     app.enableCors();
     app.setGlobalPrefix('api');
     app.useGlobalPipes(
-      new ValidationPipe({
-        whitelist: true,
-        forbidNonWhitelisted: true,
-        transform: true,
-      }),
+      new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }),
     );
     await app.init();
 

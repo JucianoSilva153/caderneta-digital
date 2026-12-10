@@ -80,9 +80,10 @@ Sprint 4, épico 5 → Sprint 4. Colocá-las na coluna **Backlog**.
 > mantendo o épico como pai.
 >
 > **Replaneamento após a Sprint 3.** A S3 fechou apenas a autenticação da API. O M2 e o M3
-> passaram para a Sprint 4 e o M4 e o M5 para a Sprint 5. O M2 e o M3 só foram entregues a
-> 10/12, já na Sprint 5 — ver `sprints/sprint-4.md` e `sprints/sprint-5.md`. As issues
-> (`#23`, `#24`, `#25`, `#26`) devem refletir esta atribuição no campo **Iteration**.
+> passaram para a Sprint 4 e o M4 e o M5 para a Sprint 5. O M2 e o M3 **não foram entregues**:
+> a 10/12 houve uma tentativa fora do âmbito atribuído, que foi revertida no mesmo dia (ver
+> `sprints/sprint-5.md`). As issues #45–#48 continuam abertas e as #25/#26 seguem no backlog.
+> O campo **Iteration** deve refletir isto no Projects.
 
 ## 7. Verificação final
 
