@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -6,7 +7,10 @@ import {
 import { CreateShiftDto } from './dto/create-shift.dto.js';
 import { UpdateShiftDto } from './dto/update-shift.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { ShiftResponseDto } from './dto/shift-response.dto.js';
+import {
+  PaginatedShiftResponseDto,
+  ShiftResponseDto,
+} from './dto/shift-response.dto.js';
 import { Prisma } from '../../generated/prisma/client.js';
 
 @Injectable()
@@ -19,11 +23,17 @@ export class ShiftService {
         data: {
           name: createShiftDto.name,
         },
+        select: {
+          id: true,
+          name: true,
+        },
       });
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
         if (error.code === 'P2002') {
-          throw new ConflictException('Já existe um turno com esse nome');
+          throw new ConflictException(
+            'Já existe um turno com esse nome.  Escolha outro nome para o turno.',
+          );
         }
       }
 
@@ -31,18 +41,40 @@ export class ShiftService {
     }
   }
 
-  async getAllShifts(): Promise<ShiftResponseDto[]> {
-    const shifts = await this.prisma.shift.findMany({
-      select: {
-        id: true,
-        name: true,
-      },
-      orderBy: {
-        name: 'asc',
-      },
-    });
+  async getAllShifts(
+    page: number,
+    limit: number,
+  ): Promise<PaginatedShiftResponseDto> {
+    if (!Number.isInteger(page) || page < 1) {
+      throw new BadRequestException(
+        'A página deve ser um inteiro maior que zero.',
+      );
+    }
 
-    return shifts;
+    if (!Number.isInteger(limit) || limit < 1 || limit > 15) {
+      throw new BadRequestException('O limite deve estar entre 1 e 15.');
+    }
+
+    const skip = (page - 1) * limit;
+    const [shifts, total] = await Promise.all([
+      this.prisma.shift.findMany({
+        skip,
+        take: limit,
+        orderBy: { name: 'asc' },
+        select: {
+          id: true,
+          name: true,
+        },
+      }),
+      this.prisma.shift.count(),
+    ]);
+
+    return {
+      data: shifts,
+      page,
+      limit,
+      total,
+    };
   }
 
   async updateShift(
@@ -61,11 +93,15 @@ export class ShiftService {
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
         if (error.code === 'P2002') {
-          throw new ConflictException('Já existe um turno com esse nome');
+          throw new ConflictException(
+            'Já existe um turno com esse nome. Escolha outro nome para o turno.',
+          );
         }
 
         if (error.code === 'P2025') {
-          throw new NotFoundException('Turno não encontrado');
+          throw new NotFoundException(
+            'Turno não encontrado. Verifique se o ID do turno está correto.',
+          );
         }
       }
 
@@ -88,7 +124,7 @@ export class ShiftService {
 
         if (error.code === 'P2003') {
           throw new ConflictException(
-            'Não é possível remover o turno porque existem turmas associadas',
+            'Não é possível remover o turno porque existem turmas associadas. Remova as turmas associadas antes de remover o turno.',
           );
         }
       }

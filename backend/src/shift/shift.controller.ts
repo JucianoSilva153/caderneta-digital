@@ -9,13 +9,16 @@ import {
   HttpCode,
   HttpStatus,
   ParseUUIDPipe,
+  Query,
+  DefaultValuePipe,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { ShiftService } from './shift.service.js';
 import { CreateShiftDto } from './dto/create-shift.dto.js';
 import { UpdateShiftDto } from './dto/update-shift.dto.js';
 import { UserType } from '../../generated/prisma/enums.js';
 import { Profile } from '../security/jwt/decorators/profiles.decorator.js';
-import { ShiftResponseDto } from './dto/shift-response.dto.js';
+import { PaginatedShiftResponseDto } from './dto/shift-response.dto.js';
 
 @Controller('shift')
 export class ShiftController {
@@ -30,8 +33,11 @@ export class ShiftController {
 
   @Get()
   @Profile(UserType.ADMIN, UserType.COORDINATOR)
-  async listAllShifts(): Promise<ShiftResponseDto[]> {
-    return this.shiftService.getAllShifts();
+  async listAllShifts(
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(15), ParseIntPipe) limit: number,
+  ): Promise<PaginatedShiftResponseDto> {
+    return this.shiftService.getAllShifts(page, limit);
   }
 
   @Patch(':id')
