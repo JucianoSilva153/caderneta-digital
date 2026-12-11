@@ -1,7 +1,7 @@
 # Sprint 2
 
 **Datas:** 28/11/2026 – 01/12/2026 · **Semanas simuladas:** 3 e 4
-**Etiqueta Git:** `sprint-2` (a criar no fim)
+**Etiqueta Git:** `sprint-2` (commit `d9b7eb4`)
 
 ## ⚠️ Impedimento
 

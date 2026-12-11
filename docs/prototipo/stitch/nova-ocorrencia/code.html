@@ -2,32 +2,66 @@
 
 <html lang="pt-PT"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>Nova ocorrência · Caderneta Digital</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-container":"#addafe","inverse-surface":"#303030","on-primary-fixed-variant":"#891d03","surface-bright":"#fcf9f8","surface":"#fcf9f8","secondary-fixed-dim":"#9fccef","on-surface":"#1b1c1c","tertiary-container":"#7f5e00","error-container":"#ffdad6","on-primary":"#ffffff","outline-variant":"#e0bfb8","on-secondary-fixed":"#001e2f","surface-container-lowest":"#ffffff","primary-fixed":"#ffdad2","on-primary-fixed":"#3d0600","on-secondary-container":"#32607f","surface-container":"#f0eded","on-secondary":"#ffffff","tertiary-fixed":"#ffdf9d","on-background":"#1b1c1c","inverse-primary":"#ffb4a3","on-tertiary-fixed":"#251a00","on-primary-container":"#ffd8cf","primary-fixed-dim":"#ffb4a3","on-tertiary":"#ffffff","on-error":"#ffffff","surface-dim":"#dcd9d9","on-tertiary-container":"#ffdc95","primary-container":"#b23a1e","on-error-container":"#93000a","secondary":"#356382","on-secondary-fixed-variant":"#194b69","surface-container-high":"#eae7e7","error":"#ba1a1a","tertiary":"#614700","surface-container-low":"#f6f3f2","inverse-on-surface":"#f3f0ef","surface-container-highest":"#e5e2e1","surface-variant":"#e5e2e1","secondary-fixed":"#c9e6ff","background":"#fcf9f8","on-tertiary-fixed-variant":"#5b4300","on-surface-variant":"#58413c","primary":"#912207","outline":"#8c716b","surface-tint":"#ab3519","tertiary-fixed-dim":"#f9bd14"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.25rem","space-xs":"0.25rem",gutter:"1rem",margin:"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","space-xl":"1.5rem"},fontFamily:{"headline-lg":["Manrope"],"body-default":["Manrope"],metadata:["Manrope"],"data-mono-sm":["Space Mono"],"body-strong":["Manrope"],"label-caps":["Manrope"],"data-mono":["Space Mono"],"headline-sm":["Manrope"],"metadata-strong":["Manrope"]},fontSize:{"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-default":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],metadata:["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"400"}],"data-mono-sm":["11px",{lineHeight:"14px",letterSpacing:"0em",fontWeight:"500"}],"body-strong":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"600"}],"label-caps":["11px",{lineHeight:"14px",letterSpacing:"0.08em",fontWeight:"600"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"-0.02em",fontWeight:"500"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"metadata-strong":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"600"}]}}}};</script>
-<style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-container":"#addafe","inverse-surface":"#303030","on-primary-fixed-variant":"#891d03","surface-bright":"#fcf9f8","surface":"#fcf9f8","secondary-fixed-dim":"#9fccef","on-surface":"#1b1c1c","tertiary-container":"#7f5e00","error-container":"#ffdad6","on-primary":"#ffffff","outline-variant":"#e0bfb8","on-secondary-fixed":"#001e2f","surface-container-lowest":"#ffffff","primary-fixed":"#ffdad2","on-primary-fixed":"#3d0600","on-secondary-container":"#32607f","surface-container":"#f0eded","on-secondary":"#ffffff","tertiary-fixed":"#ffdf9d","on-background":"#1b1c1c","inverse-primary":"#ffb4a3","on-tertiary-fixed":"#251a00","on-primary-container":"#ffd8cf","primary-fixed-dim":"#ffb4a3","on-tertiary":"#ffffff","on-error":"#ffffff","surface-dim":"#dcd9d9","on-tertiary-container":"#ffdc95","primary-container":"#b23a1e","on-error-container":"#93000a","secondary":"#356382","on-secondary-fixed-variant":"#194b69","surface-container-high":"#eae7e7","error":"#ba1a1a","tertiary":"#614700","surface-container-low":"#f6f3f2","inverse-on-surface":"#f3f0ef","surface-container-highest":"#e5e2e1","surface-variant":"#e5e2e1","secondary-fixed":"#c9e6ff","background":"#fcf9f8","on-tertiary-fixed-variant":"#5b4300","on-surface-variant":"#58413c","primary":"#912207","outline":"#8c716b","surface-tint":"#ab3519","tertiary-fixed-dim":"#f9bd14"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.25rem","space-xs":"0.25rem",gutter:"1rem",margin:"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","space-xl":"1.5rem"},fontFamily:{"headline-lg":["Manrope"],"body-default":["Manrope"],metadata:["Manrope"],"data-mono-sm":["Space Mono"],"body-strong":["Manrope"],"label-caps":["Manrope"],"data-mono":["Space Mono"],"headline-sm":["Manrope"],"metadata-strong":["Manrope"]},fontSize:{"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-default":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],metadata:["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"400"}],"data-mono-sm":["11px",{lineHeight:"14px",letterSpacing:"0em",fontWeight:"500"}],"body-strong":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"600"}],"label-caps":["11px",{lineHeight:"14px",letterSpacing:"0.08em",fontWeight:"600"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"-0.02em",fontWeight:"500"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"metadata-strong":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"600"}]}}}};</script><style>
   .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:#FFFFFF;color:#232323;border:1px solid #8B8378;border-radius:8px;padding:10px 14px;font:600 14px/20px Manrope,system-ui,sans-serif;}
   .skip-link:focus{left:16px;top:16px;outline:3px solid #B23A1E;outline-offset:2px;}
   :focus-visible{outline:3px solid #B23A1E !important;outline-offset:2px !important;}
   .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .filtro-rotulado{display:flex;flex-direction:column;gap:4px;}
+  .filtro-rotulado::before{content:attr(data-rotulo);font:600 11px/16px Manrope,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5C564D;}
+  .filtro-rotulado>span.material-symbols-outlined{top:calc(50% + 10px) !important;}
+  .css-titulo{align-items:flex-start !important;}
+</style><style>
   @media (max-width:900px){
-    body{padding:0 !important;display:block !important;}
-    body>div{max-width:100% !important;height:auto !important;min-height:100vh;border-radius:0 !important;display:block !important;overflow:visible !important;}
-    aside{width:100% !important;border-right:0 !important;border-bottom:1px solid #E7E2D9;padding:16px !important;}
-    aside nav{flex-direction:row !important;flex-wrap:wrap;}
-    header{height:auto !important;flex-wrap:wrap;gap:8px;padding:12px !important;}
-    header>div:nth-child(2){width:100% !important;order:3;}
-    main{padding:16px !important;overflow:visible !important;}
+    body{display:block !important;padding:0 0 76px 0 !important;}
+    body.login-body{padding-bottom:0 !important;}
+    body>div.app-shell{display:block !important;max-width:100% !important;height:auto !important;min-height:100vh;border-radius:0 !important;border-left:0 !important;border-right:0 !important;margin:0 !important;overflow:visible !important;}
+    aside{display:none !important;}
+    aside.menu-aberto{display:flex !important;width:100% !important;border-right:0 !important;border-bottom:1px solid #E7E2D9;}
+    main{overflow:visible !important;padding:16px !important;}
     .grid-cols-12{display:block !important;}
-    .col-span-7,.col-span-5{width:100% !important;}
-    .grid-cols-2{grid-template-columns:1fr !important;}
+    .col-span-8,.col-span-7,.col-span-5,.col-span-4{display:block !important;width:100% !important;}
+    .grid-cols-2,.grid-cols-3{grid-template-columns:1fr !important;}
+    [class*="h-[76px]"]{height:auto !important;min-height:76px;flex-direction:column !important;align-items:stretch !important;gap:10px !important;padding:12px 16px !important;}
+    [class*="h-[76px]"]>div:last-child{width:100%;justify-content:space-between !important;gap:8px !important;flex-wrap:wrap;}
+    [class*="h-[76px]"] .truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    [class*="h-[76px]"] a[class*="w-11"]{width:auto !important;text-align:left !important;white-space:nowrap;}
+    header{height:auto !important;flex-wrap:wrap;gap:10px !important;padding:12px 16px !important;}
+    header>div:first-child{width:100%;}
+    header>div:last-child{width:100%;display:flex;flex-wrap:wrap;gap:8px;}
+    header [class*="w-[320px]"]{width:100% !important;flex:1 1 100%;}
     input,select,textarea{font-size:16px !important;}
+    select{text-overflow:ellipsis;}
+    main h1.truncate{font-size:22px !important;line-height:1.3 !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    .css-topo{flex-direction:column !important;align-items:flex-start !important;gap:10px !important;}
+    .css-topo>div{width:100%;flex-wrap:wrap;}
+    .css-topo a{flex-shrink:0;}
+    .css-acoes{flex-wrap:wrap !important;width:100%;gap:8px !important;}
+    .css-acoes>button,.css-acoes>a{flex:1 1 auto;justify-content:center;}
+    .grid-cols-4{grid-template-columns:1fr 1fr !important;}
+    .timeline-row{flex-wrap:wrap !important;}
+    .timeline-row>div:last-child{flex:1 1 100% !important;padding-left:0 !important;margin-top:4px;}
+    .timeline-row .truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+    main section>div.flex.items-center.justify-between:first-child{flex-wrap:wrap;gap:8px;}
+    .css-titulo{flex-direction:column !important;align-items:flex-start !important;gap:4px !important;}
+    [class*="left-[78px]"]{display:none !important;}
+
+    /* Entrar: uma coluna, faixa escura de 140 px e formulário a toda a largura */
+    body>main{display:flex !important;flex-direction:column !important;width:100% !important;height:auto !important;min-height:100vh;padding:0 !important;border:0 !important;border-radius:0 !important;margin:0 !important;box-shadow:none !important;}
+    body>main>section:first-child{width:100% !important;min-height:140px;padding:20px 16px !important;gap:0 !important;}
+    body>main>section:first-child h1{font-size:22px !important;line-height:1.25 !important;margin-bottom:12px !important;}
+    body>main>section:first-child .login-destaques,body>main>section:first-child .login-rodape{display:none !important;}
+    body>main>section:first-child .w-12.h-1{margin-bottom:0 !important;}
+    body>main>section:last-child{width:100% !important;padding:24px 16px 40px !important;align-items:flex-start !important;}
+    body>main>section:last-child>div{width:100% !important;max-width:none !important;}
   }
-</style>
-</head><body class="bg-[#EDEBE6] font-body-default text-on-surface min-h-screen py-6 px-6 flex items-center justify-center"><a class="skip-link" href="#conteudo">Saltar para o conteúdo</a><div class="w-full max-w-[1232px] h-[852px] bg-surface-container-lowest rounded-[24px] border border-[#E7E2D9] shadow-[0_24px_60px_rgba(35,35,35,0.08)] flex overflow-hidden"><aside class="w-[232px] shrink-0 border-r border-[#E7E2D9] p-5 flex flex-col justify-between bg-surface-container-lowest"><div class="flex flex-col"><div class="flex flex-col gap-0.5 mb-6"><span class="font-headline-sm text-headline-sm text-[#232323] leading-tight">Caderneta Digital</span><span class="font-label-caps text-label-caps uppercase text-primary-container tracking-wider">ISPTEC</span></div><div class="h-px w-full bg-[#E7E2D9] mb-4"></div><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2">GESTÃO</span><nav aria-label="Navegação principal" class="flex flex-col gap-1.5" data-active-classes="bg-[#F8E9E2] text-primary-container font-body-strong"><a aria-current="page" class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 bg-[#F8E9E2] text-primary-container font-body-strong" data-path="ocorrencias" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">assignment_late</span><span class="font-body-default text-body-default">Ocorrências</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="alunos" href="#"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">groups</span><span class="font-body-default text-body-default">Alunos</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="turmas" href="#"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">class</span><span class="font-body-default text-body-default">Turmas</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="medidas" href="#"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">monitor_heart</span><span class="font-body-default text-body-default">Medidas</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="relatorios" href="#"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">description</span><span class="font-body-default text-body-default">Relatórios</span></a></nav></div><div class="pt-4 border-t border-[#E7E2D9] flex items-center gap-3"><div aria-hidden="true" class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div><div class="flex flex-col overflow-hidden min-w-0"><span class="font-body-strong text-[13px] text-[#232323] truncate leading-tight">Mayele da Cruz</span><span class="font-metadata text-metadata text-on-surface-variant truncate leading-tight">Coordenador de turno</span><a class="font-metadata text-metadata text-primary-container hover:underline cursor-pointer leading-tight mt-0.5" data-path="login" href="#">Terminar sessão</a></div></div></aside><div class="flex-1 flex flex-col min-w-0 h-full"><header class="h-16 border-b border-[#E7E2D9] px-6 flex items-center justify-between bg-surface-container-lowest shrink-0"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45] shrink-0"></span><div class="flex items-center gap-1 font-body-strong text-[13px] text-[#232323]"><span>Turno da manhã</span><span class="text-outline">·</span><span class="font-data-mono text-data-mono text-[#232323]">30/11/2026</span></div></div><div class="w-[320px] h-10 border border-[#8B8378] rounded-[10px] px-3 flex items-center gap-2 bg-surface-container-lowest"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">search</span><input class="w-full bg-transparent border-none outline-none font-body-default text-[13px] text-on-surface placeholder:text-on-surface-variant" aria-label="Pesquisar aluno, turma ou ocorrência" placeholder="Pesquisar aluno, turma ou ocorrência" type="text"/></div><div class="flex items-center gap-3"><button class="h-10 bg-primary-container text-on-primary px-4 rounded-[10px] font-body-strong text-body-strong hover:bg-primary transition-colors flex items-center gap-2 shadow-none border-none cursor-pointer" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span><span>Nova ocorrência</span></button><div aria-hidden="true" class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div></div></header><main class="flex-1 p-6 overflow-y-auto bg-surface-container-lowest" id="conteudo"><div class="flex flex-col w-full pb-8">
+</style></head><body class="bg-[#EDEBE6] font-body-default text-on-surface min-h-screen py-6 px-6 flex items-start justify-center"><a class="skip-link" href="#conteudo">Saltar para o conteúdo</a><div class="min-[900px]:hidden flex items-center justify-between gap-3 px-4 py-3 border-b border-[#E7E2D9] bg-surface-container-lowest"><div class="flex flex-col gap-0.5"><span class="font-headline-sm text-headline-sm text-[#232323] leading-tight">Caderneta Digital</span><span class="font-label-caps text-label-caps uppercase text-primary-container tracking-wider">ISPTEC</span></div><button aria-controls="menu-lateral" aria-expanded="false" class="h-10 px-3 rounded-[10px] bg-surface-container-lowest border border-[#8B8378] text-[#232323] font-body-strong text-body-strong flex items-center gap-2 cursor-pointer" id="btn-menu" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">menu</span><span>Menu</span></button></div><div class="app-shell w-full max-w-[1232px] h-[852px] bg-surface-container-lowest rounded-[24px] border border-[#E7E2D9] shadow-[0_24px_60px_rgba(35,35,35,0.08)] flex overflow-hidden"><aside id="menu-lateral" class="w-[232px] shrink-0 border-r border-[#E7E2D9] p-5 flex flex-col justify-between bg-surface-container-lowest"><div class="flex flex-col"><div class="flex flex-col gap-0.5 mb-6"><span class="font-headline-sm text-headline-sm text-[#232323] leading-tight">Caderneta Digital</span><span class="font-label-caps text-label-caps uppercase text-primary-container tracking-wider">ISPTEC</span></div><div class="h-px w-full bg-[#E7E2D9] mb-4"></div><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2 mt-4">Principal</span><nav aria-label="Navegação principal" class="flex flex-col gap-1.5"><a aria-current="page" class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 bg-[#F8E9E2] text-primary-container font-body-strong" data-path="ocorrencias" href="../ocorrencias/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">assignment_late</span><span class="font-body-default text-body-default">Ocorrências</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="alunos" href="../alunos/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">groups</span><span class="font-body-default text-body-default">Alunos</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="turmas" href="../turmas/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">class</span><span class="font-body-default text-body-default">Turmas</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="medidas" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">monitor_heart</span><span class="font-body-default text-body-default">Medidas</span></a></nav><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2 mt-4">Gestão</span><nav aria-label="Navegação gestão" class="flex flex-col gap-1.5"><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="relatorios" href="../relatorios/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">description</span><span class="font-body-default text-body-default">Relatórios</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="encarregados" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">family_restroom</span><span class="font-body-default text-body-default">Encarregados</span></a><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="reunioes" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">event</span><span class="font-body-default text-body-default">Reuniões</span></a></nav><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider mb-2 mt-4">Sistema</span><nav aria-label="Navegação sistema" class="flex flex-col gap-1.5"><a class="h-[44px] px-3 rounded-[10px] flex items-center gap-3 text-on-surface-variant hover:bg-[#F1EFEA] hover:text-on-surface transition-colors" data-path="configuracoes" href="../index.html"><span aria-hidden="true" class="material-symbols-outlined text-[20px]">settings</span><span class="font-body-default text-body-default">Configurações</span></a></nav></div><div class="pt-4 border-t border-[#E7E2D9] flex items-center gap-3"><div aria-hidden="true" class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div><div class="flex flex-col overflow-hidden min-w-0"><span class="font-body-strong text-[13px] text-[#232323] truncate leading-tight">Mayele da Cruz</span><span class="font-metadata text-metadata text-on-surface-variant truncate leading-tight">Coordenador de turno</span><a class="font-metadata text-metadata text-primary-container hover:underline cursor-pointer leading-tight mt-0.5" href="../entrar/code.html">Terminar sessão</a></div></div></aside><div class="flex-1 flex flex-col min-w-0 h-full"><header class="h-16 border-b border-[#E7E2D9] px-6 flex items-center justify-between bg-surface-container-lowest shrink-0"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#1F6B45] shrink-0"></span><div class="flex items-center gap-1 font-body-strong text-[13px] text-[#232323]"><span>Turno da manhã</span><span class="text-outline">·</span><span class="font-data-mono text-data-mono text-[#232323]">30/11/2026</span></div></div><div class="w-[320px] h-10 border border-[#8B8378] rounded-[10px] px-3 flex items-center gap-2 bg-surface-container-lowest"><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">search</span><input aria-label="Pesquisar aluno, turma ou ocorrência" class="w-full bg-transparent border-none outline-none font-body-default text-[13px] text-on-surface placeholder:text-on-surface-variant" placeholder="Pesquisar aluno, turma ou ocorrência" type="text"/></div><div class="flex items-center gap-3"><a class="h-10 bg-primary-container text-on-primary px-4 rounded-[10px] font-body-strong text-body-strong hover:bg-primary transition-colors flex items-center gap-2 shadow-none border-none cursor-pointer" type="button" href="../nova-ocorrencia/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span><span>Nova ocorrência</span></a><div aria-hidden="true" class="w-9 h-9 rounded-full bg-[#232323] text-[#F6F2EA] flex items-center justify-center font-metadata-strong text-metadata-strong shrink-0">MC</div></div></header><main class="flex-1 p-6 overflow-y-auto bg-surface-container-lowest" id="conteudo"><div class="flex flex-col w-full pb-8">
 <!-- Top Navigation & Header -->
 <div class="flex flex-col gap-2 mb-6">
-<div class="flex items-center justify-between">
+<div class="css-topo flex items-center justify-between">
 <div class="flex items-center gap-2">
-<a class="inline-flex items-center gap-1.5 font-body-strong text-body-strong text-on-surface-variant hover:text-primary-container transition-colors" href="../index.html">
+<a class="inline-flex items-center gap-1.5 font-body-strong text-body-strong text-on-surface-variant hover:text-primary-container transition-colors" href="#">
 <span aria-hidden="true" class="material-symbols-outlined text-[18px]">arrow_back</span>
 <span>Voltar às ocorrências</span>
 </a>
@@ -35,21 +69,21 @@
 <span class="font-metadata-strong text-metadata-strong text-on-surface">Nova ocorrência</span>
 </div>
 <div class="flex items-center gap-2">
-<span class="px-2 py-0.5 rounded-[4px] bg-surface-container font-data-mono text-data-mono text-on-surface-variant tracking-wider">REGISTO · #147</span>
+<span class="px-2 py-0.5 rounded-[4px] bg-surface-container font-data-mono text-data-mono text-on-surface-variant tracking-wider">REGISTO #147</span>
 <span class="text-outline-variant">·</span>
 <span class="font-data-mono text-data-mono text-on-surface-variant">30/11/2026 · 10:15</span>
 </div>
 </div>
 <div class="flex flex-col mt-1">
 <h1 class="font-headline-lg text-headline-lg text-[#232323]">Nova ocorrência</h1>
-<p class="font-body-default text-body-default text-[#5C564D] mt-0.5">Registe o sucedido. A medida é aplicada depois, na ocorrência.</p>
+<p class="font-body-default text-body-default text-[#5C564D] mt-0.5">Preencha os dados da ocorrência disciplinar ou incidente reportado no turno.</p>
 </div>
 </div>
 <!-- 7 + 5 Columns Layout -->
 <div class="grid grid-cols-12 gap-4 items-start">
 <!-- LEFT COLUMN: Formulário de Registo (7 Colunas) -->
 <div class="col-span-7 bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] p-6 shadow-sm">
-<form class="flex flex-col gap-6" id="form-ocorrencia">
+<form class="flex flex-col gap-6" id="form-ocorrencia" onsubmit="event.preventDefault();">
 <!-- Secção 1: Identificação do Aluno e Enquadramento -->
 <div class="flex flex-col gap-3">
 <div class="flex items-center justify-between">
@@ -57,9 +91,9 @@
 <span class="font-metadata text-metadata text-primary-container font-medium">Obrigatório</span>
 </div>
 <div class="flex flex-col gap-1.5">
-<label class="font-metadata-strong text-metadata-strong text-[#232323]" for="aluno-input">Aluno envolvido</label>
+<label class="font-metadata-strong text-metadata-strong text-[#232323]" for="aluno-input">Aluno envolvido (nome ou n.º de processo)</label>
 <div class="relative">
-<input class="w-full h-[40px] px-3.5 bg-surface-container-lowest border border-[#8B8378] rounded-[8px] font-body-default text-body-default text-[#232323] focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-colors" id="aluno-input" placeholder="Nome ou n.º de processo" type="text" value="Ana Costa"/>
+<input class="w-full h-[40px] px-3.5 bg-surface-container-lowest border border-[#8B8378] rounded-[8px] font-body-default text-body-default text-[#232323] focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-colors" id="aluno-input" placeholder="Pesquisar aluno... ex: Ana Costa (ALU-10A)" type="text" value="Ana Costa"/>
 <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#5C564D] absolute right-3 top-2.5 pointer-events-none">search</span>
 </div>
 <!-- Chip de pré-visualização rápida do aluno -->
@@ -70,10 +104,10 @@
                 </div>
 <div class="flex flex-col">
 <div class="flex items-center gap-2">
-<span class="font-body-strong text-body-strong text-[#232323]">Ana Costa</span>
-<span class="font-data-mono-sm text-data-mono-sm text-primary-container bg-[#F8E9E2] px-1.5 py-0.5 rounded-[4px]">10.º A</span>
+<span class="font-body-strong text-body-strong text-[#232323]">Ana Rita da Costa</span>
+<span class="font-data-mono-sm text-data-mono-sm text-primary-container bg-[#F8E9E2] px-1.5 py-0.5 rounded-[4px]">ALU-10A</span>
 </div>
-<span class="font-metadata text-metadata text-[#5C564D]">Processo: <span class="font-data-mono-sm">2026-0142</span> · Turma 10.º A</span>
+<span class="font-metadata text-metadata text-[#5C564D]">Processo: <span class="font-data-mono-sm">2026-0142</span> · Regularmente matriculada</span>
 </div>
 </div>
 <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#1F6B45]">check_circle</span>
@@ -85,23 +119,23 @@
 <label class="font-metadata-strong text-metadata-strong text-[#232323]" for="select-turma">Turma</label>
 <div class="relative">
 <select class="w-full h-[40px] px-3 bg-surface-container-lowest border border-[#8B8378] rounded-[8px] font-body-default text-body-default text-[#232323] focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none appearance-none cursor-pointer" id="select-turma">
-<option selected="" value="10A">10.º A · Informática</option>
-<option value="10B">10.º B · Informática</option>
-<option value="11A">11.º C · Eletrónica</option>
-<option value="12A">12.º A · Gestão</option>
+<option selected="" value="10A">10.º Ano - Turma A (Ciências Físicas e Biológicas)</option>
+<option value="10B">10.º Ano - Turma B</option>
+<option value="11A">11.º Ano - Turma A</option>
+<option value="12A">12.º Ano - Turma A</option>
 </select>
 <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#5C564D] absolute right-3 top-2.5 pointer-events-none">expand_more</span>
 </div>
 </div>
 <div class="flex flex-col gap-1.5">
-<label class="font-metadata-strong text-metadata-strong text-[#232323]" for="select-local">Local</label>
+<label class="font-metadata-strong text-metadata-strong text-[#232323]" for="select-local">Local do incidente</label>
 <div class="relative">
 <select class="w-full h-[40px] px-3 bg-surface-container-lowest border border-[#8B8378] rounded-[8px] font-body-default text-body-default text-[#232323] focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none appearance-none cursor-pointer" id="select-local">
-<option selected="" value="S204">Sala 204 · Bloco A</option>
-<option value="PORT">Portaria principal</option>
-<option value="CORR_B">Corredor do bloco B</option>
-<option value="REF">Refeitório central</option>
-<option value="PAT">Pátio central</option>
+<option selected="" value="S204">Sala 204 (Piso 2 - Bloco A)</option>
+<option value="PORT">Portaria Principal</option>
+<option value="CORR_B">Corredor do Bloco B</option>
+<option value="REF">Refeitório Central</option>
+<option value="PAT">Pátio Interior</option>
 </select>
 <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#5C564D] absolute right-3 top-2.5 pointer-events-none">expand_more</span>
 </div>
@@ -118,10 +152,10 @@
 <div class="relative">
 <select class="w-full h-[40px] px-3 bg-surface-container-lowest border border-[#8B8378] rounded-[8px] font-body-default text-body-default text-[#232323] focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none appearance-none cursor-pointer" id="tipo-infracao">
 <option selected="" value="uso_telemovel">Uso indevido de telemóvel na aula</option>
-<option value="atraso">Atraso injustificado</option>
-<option value="saida">Saída da sala sem autorização</option>
-<option value="comportamental">Discussão no intervalo</option>
-<option value="dano">Dano material</option>
+<option value="atraso">Atraso injustificado (&gt; 15 min)</option>
+<option value="saida">Saída do recinto sem autorização</option>
+<option value="comportamental">Incidente comportamental / discussão</option>
+<option value="dano">Dano material / equipamento escolar</option>
 </select>
 <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#5C564D] absolute right-3 top-2.5 pointer-events-none">expand_more</span>
 </div>
@@ -130,9 +164,9 @@
 <label class="font-metadata-strong text-metadata-strong text-[#232323]" for="nivel-gravidade">Gravidade</label>
 <div class="relative">
 <select class="w-full h-[40px] px-3 bg-surface-container-lowest border border-[#8B8378] rounded-[8px] font-body-default text-body-default text-[#232323] focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none appearance-none cursor-pointer" id="nivel-gravidade">
-<option value="leve">Baixa</option>
-<option selected="" value="media">Média</option>
-<option value="grave">Alta</option>
+<option value="leve">Leve / Advertência verbal simples</option>
+<option selected="" value="media">Média / Notificação ao encarregado</option>
+<option value="grave">Grave / Medida corretiva formal</option>
 </select>
 <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#5C564D] absolute right-3 top-2.5 pointer-events-none">expand_more</span>
 </div>
@@ -140,48 +174,47 @@
 </div>
 <div class="flex flex-col gap-1.5 mt-1">
 <label class="font-metadata-strong text-metadata-strong text-[#232323]" for="docente-relator">Registado por</label>
-<input class="w-full h-[40px] px-3.5 bg-surface-container-lowest border border-[#8B8378] rounded-[8px] font-body-default text-body-default text-[#232323] focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-colors" id="docente-relator" type="text" value="Prof. Domingos Kiala"/>
+<input class="w-full h-[40px] px-3.5 bg-surface-container-lowest border border-[#8B8378] rounded-[8px] font-body-default text-body-default text-[#232323] focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-colors" id="docente-relator" type="text" value="Prof. Joaquim Baptista"/>
 </div>
 </div>
 <div class="h-px bg-[#E7E2D9] w-full"></div>
 <!-- Secção 3: Descrição dos Factos -->
 <div class="flex flex-col gap-2">
 <div class="flex items-center justify-between">
-<label class="font-metadata-strong text-metadata-strong text-[#232323]" for="descricao-factos">Descrição</label>
+<label class="font-metadata-strong text-metadata-strong text-[#232323]" for="descricao-factos">Descrição detalhada dos factos ocorridos</label>
 <span class="font-data-mono-sm text-data-mono-sm text-[#5C564D]">Caracteres: 184 / 1000</span>
 </div>
-<textarea class="w-full h-[110px] p-3 bg-surface-container-lowest border border-[#8B8378] rounded-[10px] font-body-default text-body-default text-[#232323] placeholder:text-[#5C564D] focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none resize-none leading-relaxed" id="descricao-factos" placeholder="Descreva o sucedido em pelo menos 20 caracteres." rows="4">A aluna utilizou o telemóvel durante a avaliação, apesar de advertida pelo docente. O equipamento foi recolhido e entregue à coordenação de turno.</textarea>
+<textarea class="w-full h-[110px] p-3 bg-surface-container-lowest border border-[#8B8378] rounded-[10px] font-body-default text-body-default text-[#232323] placeholder:text-[#5C564D] focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none resize-none leading-relaxed" id="descricao-factos" placeholder="Descreva de forma clara e factual o comportamento observado, circunstâncias e intervenção inicial do turno..." rows="4">A aluna foi reiteradamente advertida pelo docente em aula teórica devido à utilização continuada de dispositivo eletrónico móvel. Após a recusa de desligar o equipamento, foi encaminhada à coordenação de turno para registo formal.</textarea>
 </div>
 <div class="h-px bg-[#E7E2D9] w-full"></div>
 <!-- Secção 4: Alunos e testemunhas -->
 <div class="flex flex-col gap-2.5">
 <span class="font-label-caps text-label-caps uppercase text-[#5C564D] tracking-wider">4. Alunos e testemunhas</span>
 <div class="grid grid-cols-1 gap-2">
-<label class="flex items-center gap-3 p-2.5 rounded-[8px] bg-surface-container-low border border-[#E7E2D9] cursor-pointer hover:bg-[#F1EFEA] transition-colors">
-<input checked="" class="w-4 h-4 rounded text-primary-container accent-[#B23A1E] focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex items-center gap-3 p-2.5 rounded-[8px] bg-surface-container-low border border-[#E7E2D9]">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#5C564D]">person</span>
 <div class="flex flex-col">
-<span class="font-body-strong text-body-strong text-[#232323]">Ana Costa · 10.º A</span>
-<span class="font-metadata text-metadata text-[#5C564D]">Aluna envolvida · 2026-0142</span>
+<span class="font-body-strong text-body-strong text-[#232323]">Ana Rita da Costa · 10.º A</span>
+<span class="font-metadata text-metadata text-[#5C564D]">Aluna envolvida · processo 2026-0142</span>
 </div>
-</label>
-<label class="flex items-center gap-3 p-2.5 rounded-[8px] bg-surface-container-low border border-[#E7E2D9] cursor-pointer hover:bg-[#F1EFEA] transition-colors">
-<input checked="" class="w-4 h-4 rounded text-primary-container accent-[#B23A1E] focus:ring-0 cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-[8px] bg-surface-container-low border border-[#E7E2D9]">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#5C564D]">family_restroom</span>
 <div class="flex flex-col">
-<span class="font-body-strong text-body-strong text-[#232323]">Miguel Pena · 10.º A</span>
-<span class="font-metadata text-metadata text-[#5C564D]">Aluno envolvido · 2026-0157</span>
+<span class="font-body-strong text-body-strong text-[#232323]">Maria Costa</span>
+<span class="font-metadata text-metadata text-[#5C564D]">Encarregada de educação · contacto a registar</span>
 </div>
-</label>
-<label class="flex items-center gap-3 p-2.5 rounded-[8px] bg-surface-container-low border border-[#E7E2D9] cursor-pointer hover:bg-[#F1EFEA] transition-colors">
-<input checked="" class="w-4 h-4 rounded text-primary-container accent-[#B23A1E] focus:ring-0 cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-[8px] bg-surface-container-low border border-[#E7E2D9]">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#5C564D]">groups</span>
 <div class="flex flex-col">
-<span class="font-body-strong text-body-strong text-[#232323]">Domingos Kiala · Professor</span>
-<span class="font-metadata text-metadata text-[#5C564D]">Testemunha · presenciou os factos</span>
+<span class="font-body-strong text-body-strong text-[#232323]">Domingos Kiala</span>
+<span class="font-metadata text-metadata text-[#5C564D]">Testemunha · professor</span>
 </div>
-</label>
+</div>
 </div>
 <p class="font-metadata text-metadata text-[#5C564D]">A medida é aplicada depois, na ocorrência, pelo coordenador ou administrador.</p>
 </div>
-<div class="h-px bg-[#E7E2D9] w-full"></div>
 <!-- Barra de Ações Inferior -->
 <div class="pt-4 border-t border-[#E7E2D9] flex items-center justify-between">
 <div class="flex items-center gap-3">
@@ -191,7 +224,7 @@
 </button>
 
 </div>
-<a class="font-body-default text-body-default text-[#5C564D] hover:text-[#232323] hover:underline cursor-pointer" href="../index.html">
+<a class="font-body-default text-body-default text-[#5C564D] hover:text-[#232323] hover:underline cursor-pointer" href="../ocorrencias/code.html">
             Cancelar
           </a>
 </div>
@@ -215,22 +248,22 @@
 </div>
 </div>
 <div class="py-3 flex items-center justify-between">
-<span class="font-label-caps text-label-caps uppercase text-[#5C564D]">N.º da ocorrência</span>
+<span class="font-label-caps text-label-caps uppercase text-[#5C564D]">Código gerado</span>
 <span class="font-data-mono text-data-mono text-primary-container font-bold">#147</span>
 </div>
 <div class="py-3 flex flex-col gap-1">
-<span class="font-label-caps text-label-caps uppercase text-[#5C564D]">Histórico do aluno</span>
+<span class="font-label-caps text-label-caps uppercase text-[#5C564D]">Impacto no processo</span>
 <div class="flex items-center gap-2">
 <span class="w-1.5 h-1.5 rounded-full bg-[#A61B1B]"></span>
 <p class="font-body-default text-body-default text-[#232323]">
-<strong class="font-body-strong">2 ocorrências anteriores</strong> neste ano letivo.
+<strong class="font-body-strong">3.ª ocorrência</strong> registada no ano letivo para este processo.
               </p>
 </div>
 </div>
 <div class="pt-3 flex flex-col gap-1">
 <span class="font-label-caps text-label-caps uppercase text-[#5C564D]">Contacto com o encarregado</span>
 <p class="font-metadata text-metadata text-[#5C564D] leading-relaxed">
-              O contacto é registado manualmente após a validação. Não há envio automático de SMS ou e-mail.
+              O contacto com o encarregado de educação é registado manualmente após a validação final da coordenação.
             </p>
 </div>
 </div>
@@ -239,7 +272,7 @@
 <div class="bg-surface-container-lowest rounded-[16px] border border-[#E7E2D9] p-5 shadow-sm flex flex-col gap-4">
 <div>
 <h2 class="font-headline-sm text-headline-sm text-[#232323]">O que acontece a seguir</h2>
-<span class="font-metadata text-metadata text-[#5C564D]">Fluxo da Caderneta Digital</span>
+<span class="font-metadata text-metadata text-[#5C564D]">Procedimento regulamentar institucional</span>
 </div>
 <!-- 3 passos verticais -->
 <div class="relative flex flex-col gap-4 pl-1">
@@ -251,9 +284,9 @@
               1
             </div>
 <div class="flex flex-col">
-<span class="font-body-strong text-body-strong text-[#232323]">A ocorrência fica Registada</span>
+<span class="font-body-strong text-body-strong text-[#232323]">Validação da coordenação</span>
 <p class="font-metadata text-metadata text-[#5C564D] mt-0.5 leading-normal">
-                Entra no turno com o estado <span class="font-body-strong text-[#232323]">«Registada»</span> e fica disponível para acompanhamento.
+                A ocorrência entra de imediato no estado <span class="font-body-strong text-[#232323]">«Registada»</span> para acompanhamento e homologação de medidas.
               </p>
 </div>
 </div>
@@ -263,9 +296,9 @@
               2
             </div>
 <div class="flex flex-col">
-<span class="font-body-strong text-body-strong text-[#232323]">O coordenador aplica a medida</span>
+<span class="font-body-strong text-body-strong text-[#232323]">Comunicação à família</span>
 <p class="font-metadata text-metadata text-[#5C564D] mt-0.5 leading-normal">
-                A medida é registada por aluno, com prazo e estado de cumprimento.
+                O contacto com a encarregada (<strong class="font-body-strong text-[#232323]">Maria Costa</strong>) é registado no histórico, com prazo regulamentar de resposta de 48 horas.
               </p>
 </div>
 </div>
@@ -275,9 +308,9 @@
               3
             </div>
 <div class="flex flex-col">
-<span class="font-body-strong text-body-strong text-[#232323]">O contacto fica no histórico</span>
+<span class="font-body-strong text-body-strong text-[#232323]">Audiência / Regularização</span>
 <p class="font-metadata text-metadata text-[#5C564D] mt-0.5 leading-normal">
-                O registo do contacto com o encarregado é manual e visível na ficha do aluno.
+                Registo compulsório no livro de turma e agendamento de conversa pedagógica em caso de reincidência continuada.
               </p>
 </div>
 </div>
@@ -286,10 +319,44 @@
 <div class="bg-[#F1EFEA] rounded-[8px] p-3 flex items-start gap-2.5 border border-[#E7E2D9]">
 <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#5C564D] shrink-0 mt-0.5">policy</span>
 <p class="font-metadata text-metadata text-[#5C564D] leading-tight">
-            Dados fictícios, ao abrigo da <strong class="font-metadata-strong text-[#232323]">Lei n.º 22/11</strong>. As medidas são aplicadas apenas pelo coordenador ou administrador.
+            Em estrita conformidade com o <strong class="font-metadata-strong text-[#232323]">Regulamento Interno do ISPTEC</strong> e o regime disciplinar da <strong class="font-metadata-strong text-[#232323]">Lei n.º 22/11</strong>.
           </p>
 </div>
 </div>
 </div>
 </div>
-</div></main></div></div></body></html>
+</div></main></div></div><nav aria-label="Atalhos" class="min-[900px]:hidden fixed bottom-0 left-0 right-0 h-[64px] bg-surface-container-lowest border-t border-[#E7E2D9] flex items-stretch z-50"><a aria-current="page" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-primary-container" href="../ocorrencias/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">assignment_late</span><span class="font-metadata text-metadata">Ocorrências</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[#5C564D]" href="../alunos/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">groups</span><span class="font-metadata text-metadata">Alunos</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[#5C564D]" href="../turmas/code.html"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">class</span><span class="font-metadata text-metadata">Turmas</span></a><button aria-controls="menu-lateral" aria-expanded="false" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-[#5C564D] cursor-pointer" id="btn-mais" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[22px]">menu</span><span class="font-metadata text-metadata">Mais</span></button></nav><script>
+  (function () {
+    var b = document.getElementById('btn-menu');
+    var m = document.getElementById('menu-lateral');
+    var mais = document.getElementById('btn-mais');
+    if (!b || !m) return;
+    function abrir() {
+      b.setAttribute('aria-expanded', 'true');
+      if (mais) mais.setAttribute('aria-expanded', 'true');
+      m.classList.add('menu-aberto');
+    }
+    function fechar() {
+      b.setAttribute('aria-expanded', 'false');
+      if (mais) mais.setAttribute('aria-expanded', 'false');
+      m.classList.remove('menu-aberto');
+    }
+    b.addEventListener('click', function () {
+      if (b.getAttribute('aria-expanded') === 'true') fechar(); else abrir();
+    });
+    if (mais) {
+      mais.addEventListener('click', function () {
+        abrir();
+        window.scrollTo(0, 0);
+        var primeiro = m.querySelector('a');
+        if (primeiro) primeiro.focus();
+      });
+    }
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape' && m.classList.contains('menu-aberto')) {
+        fechar();
+        b.focus();
+      }
+    });
+  })();
+</script></body></html>

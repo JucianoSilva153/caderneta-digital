@@ -1,0 +1,201 @@
+/* Shell da aplicação autenticada */
+
+.aplicacao {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.barra-aplicacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.barra-marca {
+  display: flex;
+  flex-direction: column;
+}
+
+.barra-marca-titulo {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.barra-marca-subtitulo {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-primaria);
+}
+
+.barra-utilizador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cor-tinta);
+  color: #f6f2ea;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.barra-identidade {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.barra-identidade strong {
+  font-size: 13px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barra-identidade span {
+  font-size: 12px;
+  color: var(--cor-tinta-suave);
+}
+
+.botao-secundario {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-controlo);
+  background: var(--cor-superficie);
+  color: var(--cor-tinta);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.botao-secundario:hover {
+  background: var(--cor-neutra);
+}
+
+/* Conteúdo das páginas autenticadas */
+.conteudo-principal {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  flex: 1;
+}
+
+/* O h1 recebe foco programático ao mudar de página; não é um controlo. */
+.conteudo-principal h1 {
+  outline: none;
+}
+
+.cabecalho-pagina {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.etiqueta-seccao {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-primaria);
+}
+
+.cabecalho-pagina h1 {
+  margin-top: 4px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.subtitulo-pagina {
+  margin-top: 4px;
+  max-width: 70ch;
+  color: var(--cor-tinta-suave);
+}
+
+.grelha-painel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cartao {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+  padding: 20px;
+}
+
+.cartao h2 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.cartao p {
+  color: var(--cor-tinta-suave);
+}
+
+.nota-pequena {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.lista-definicoes {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.lista-definicoes div {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 12px;
+}
+
+.lista-definicoes dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-suave);
+}
+
+.lista-definicoes dd {
+  font-size: 14px;
+  word-break: break-word;
+}
+
+.pagina-estado {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.pagina-estado p {
+  color: var(--cor-tinta-suave);
+  font-weight: 600;
+}

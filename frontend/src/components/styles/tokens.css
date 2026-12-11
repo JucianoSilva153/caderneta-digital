@@ -1,0 +1,47 @@
+/*
+ * Tokens canónicos da Caderneta Digital.
+ * Fonte: docs/prototipo/design-system.md (v2.0, «Campus Caderneta»).
+ * Não escrever cores à mão nos componentes: usar sempre estas variáveis.
+ */
+:root {
+  /* Superfícies */
+  --cor-fundo: #edebe6;
+  --cor-superficie: #ffffff;
+  --cor-neutra: #f1efea;
+  --cor-destaque: #fbe7de;
+
+  /* Texto */
+  --cor-tinta: #232323;
+  --cor-tinta-suave: #5c564d;
+
+  /* Ação e destaque */
+  --cor-primaria: #b23a1e;
+  --cor-primaria-escura: #912207;
+  --cor-acento: #f2b705;
+
+  /* Estados */
+  --cor-sucesso: #1f6b45;
+  --cor-sucesso-fundo: #e7f2ea;
+  --cor-info: #2f5d7c;
+  --cor-info-fundo: #e6eef4;
+  --cor-erro: #a61b1b;
+  --cor-erro-fundo: #fbe7e2;
+  --cor-erro-texto: #7a1414;
+
+  /* Bordas */
+  --cor-borda: #e7e2d9;
+  --cor-borda-campo: #8b8378;
+
+  /* Forma */
+  --raio-shell: 24px;
+  --raio-cartao: 16px;
+  --raio-controlo: 10px;
+  --sombra-shell: 0 24px 60px rgba(35, 35, 35, 0.08);
+
+  /* Acessibilidade */
+  --foco: 3px solid var(--cor-primaria);
+
+  /* Tipografia */
+  --fonte-texto: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-dados: 'Space Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+}

@@ -1,11 +1,11 @@
 # Sprint 3
 
 **Datas:** 02/12/2026 – 05/12/2026 · **Semanas simuladas:** 5 e 6 · **Duração real:** 4 dias
-**Estado:** em fecho (05/12/2026) · **Etiqueta Git:** `sprint-3` (a criar no fim)
+**Estado:** fechada (05/12/2026) · **Fecho administrativo:** 07/12/2026 · **Etiqueta Git:** `sprint-3`
 
-> **Rascunho.** Preparado pelo **Juciano (PO)** a 05/12/2026, para acelerar o fecho, a partir do
-> histórico do GitHub. O registo da sprint é do **Yuri (SM)**: cabe-lhe validar, completar e
-> assumir este documento. Não foram inventadas reuniões, datas nem contribuições.
+> **Registo validado no PR #40.** Aprovação do **Yuri (SM)** a 06/12/2026 e fecho
+> administrativo a 07/12/2026. Documento preparado pelo **Juciano (PO)** a partir do histórico
+> do GitHub. Não foram inventadas reuniões, datas nem contribuições.
 
 ## Objectivo da Sprint 3
 
@@ -128,13 +128,14 @@ merge na `main`.
 |---|---|---|
 | Juciano | Correção do seed/setup (PR #39), correção da tabela do `sprint-2.md`, rascunho deste registo e correção do e2e do #38 (`0dec7d1`) | #37 e #38 aprovados |
 | Yuri | PR #37 — correção do registo da S2 (mergeado a 05/12) | #39 aprovado |
-| Pimba | Tarefas transportadas da S2 e executadas na S3: S2-05/#16 e S2-06/#17 (PR #36, mergeado a 03/12) e S2-07/#18 (PR #38, mergeado a 05/12) | — (revisão pedida no #39) |
+| Pimba | Tarefas transportadas da S2 e executadas na S3: S2-05/#16 e S2-06/#17 (PR #36, mergeado a 03/12) e S2-07/#18 (PR #38, mergeado a 05/12) | — (revisão pedida no #39 e no #40) |
 | Mayele | — (o #20 foi cortado para a S4) | #36 aprovado |
 
 **Critérios por membro.** Juciano e Yuri têm contribuição e revisão na S3. O Mayele tem a
 revisão do #36, mas **não tem contribuição** — o #20 passou para a S4. O Pimba tem contribuição
-(#36 e #38), mas **não tem revisão** — o #39 foi mergeado sem a revisão que lhe foi pedida.
-São os dois critérios em falta; o PR de fecho ainda pode dar ao Pimba a revisão que falta.
+(#36 e #38), mas **não tem revisão** — o #39 e o #40 foram mergeados sem a revisão que lhe foi
+pedida. São os dois critérios em falta e **fecharam a sprint em falta**: o PR #40 foi aprovado
+só pelo Yuri e mergeado a 07/12. Fica registado, sem os inventar.
 
 ## Medidas de fluxo (Sprint 3)
 
@@ -150,14 +151,19 @@ WIP não é zero: é desconhecido, porque o quadro não foi mantido.
 
 ## Pendências para a Sprint 4
 
-- Fechar o PR de fecho `devJuciano → main`, com revisão do Pimba.
+- ~~Fechar o PR de fecho `devJuciano → main`~~ — feito a 07/12 (#40, merge `caaf65f`).
+- Revisão do Pimba em falta na S3 — fica como critério a cumprir na S4.
 - S3-09 (#20): ligar o `Login.tsx` à API — cortado da S3 a 05/12.
 - Módulo 2 (turmas e alunos) — bloqueia ocorrências, medidas e histórico.
 - Módulos 3, 4 e 5 — por começar. Entrega final a 13/12/2026.
 
 ## Fecho
 
+O código da Sprint 3 está na `main` em `caaf65f` (merge do PR #40, 07/12/2026). A etiqueta
+`sprint-3` aponta para esse commit; a `sprint-2` aponta para `d9b7eb4`.
+
 ```bash
-git tag -a sprint-3 -m "Sprint 3 - autenticacao e controlo de acesso"
-git push --tags
+git tag -a sprint-2 d9b7eb4 -m "Sprint 2 - requisitos, modelo de dados e protótipo"
+git tag -a sprint-3 caaf65f -m "Sprint 3 - autenticacao e controlo de acesso"
+git push origin sprint-2 sprint-3
 ```

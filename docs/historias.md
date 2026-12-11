@@ -115,7 +115,7 @@ como issues novas, atribuídas à sprint indicada.
 > Como coordenador, quero registar a medida aplicada a um aluno, para formalizar a decisão.
 
 - **Dado** uma ocorrência com alunos, **quando** registo uma medida para um deles, **então** a medida fica ligada a essa ocorrência e a esse aluno.
-- **Dado** um perfil `FUNCIONARIO`, **quando** tento aplicar uma medida, **então** a aplicação recusa e explica que só o coordenador o pode fazer.
+- **Dado** um perfil `EMPLOYEE`, **quando** tento aplicar uma medida, **então** a aplicação recusa e explica que só o coordenador o pode fazer.
 
 ### H-11 · Acompanhar cumprimento
 **RF-15** · **Ator:** Coordenador
@@ -203,6 +203,6 @@ como issues novas, atribuídas à sprint indicada.
 
 ## Nota sobre duplicação
 
-As histórias H-06 e H-08 descrevem ações que o perfil `FUNCIONARIO` inicia, mas a associação
+As histórias H-06 e H-08 descrevem ações que o perfil `EMPLOYEE` inicia, mas a associação
 de vários alunos (H-07) é do coordenador. Isto é intencional: o funcionário regista o
 sucedido; o coordenador decide quem fica associado e que medida se aplica.

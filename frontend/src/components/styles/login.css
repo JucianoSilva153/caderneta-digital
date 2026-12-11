@@ -1,0 +1,251 @@
+/* Ecrã «Entrar» — docs/prototipo/referencias.md §1 e prompts-stitch.md §5.1 */
+
+.pagina-login {
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.login-shell {
+  width: 100%;
+  max-width: 1120px;
+  min-height: 720px;
+  display: flex;
+  overflow: hidden;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-shell);
+  box-shadow: var(--sombra-shell);
+}
+
+/* Painel escuro de apresentação */
+.login-marca {
+  width: 48%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 48px;
+  background: var(--cor-tinta);
+  color: #ffffff;
+}
+
+.login-marca-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.login-instituicao {
+  color: var(--cor-acento);
+  font-family: var(--fonte-dados);
+}
+
+.login-separador {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cor-tinta-suave);
+}
+
+.login-ensino {
+  color: #a8a196;
+}
+
+.login-marca h1 {
+  margin-top: 32px;
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.login-filete {
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin: 24px 0 32px;
+  border-radius: 999px;
+  background: var(--cor-acento);
+}
+
+.login-destaques {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.login-destaques li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.destaque-icone {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--raio-controlo);
+  background: #2f2d2a;
+  border: 1px solid #3e3a34;
+  color: var(--cor-acento);
+}
+
+.login-destaques h2 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.login-destaques p {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a8a196;
+}
+
+.login-rodape {
+  padding-top: 24px;
+  border-top: 1px solid #36322c;
+  color: #a8a196;
+  font-family: var(--fonte-dados);
+  font-size: 12px;
+}
+
+/* Formulário */
+.login-formulario-painel {
+  width: 52%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+
+.login-formulario {
+  width: 100%;
+  max-width: 360px;
+}
+
+.login-contexto {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cor-tinta-suave);
+}
+
+.login-formulario h2 {
+  margin-top: 8px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.login-subtitulo {
+  margin-top: 4px;
+  color: var(--cor-tinta-suave);
+}
+
+.login-formulario form {
+  margin-top: 24px;
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.campo input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+  color: var(--cor-tinta);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-controlo);
+}
+
+.campo input::placeholder {
+  color: var(--cor-tinta-suave);
+}
+
+.campo input[aria-invalid='true'] {
+  border: 2px solid var(--cor-erro);
+  background: #fff9f8;
+}
+
+.mensagem-erro {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--cor-erro);
+}
+
+.alerta-erro {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--cor-erro);
+  border-radius: 8px;
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.botao-primario {
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--cor-primaria);
+  color: #ffffff;
+  border: 0;
+  border-radius: var(--raio-controlo);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.botao-primario:hover {
+  background: var(--cor-primaria-escura);
+}
+
+.botao-primario:disabled {
+  background: #7e6b64;
+  cursor: progress;
+}
+
+.login-nota {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cor-borda);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--cor-tinta-suave);
+}
+
+.login-nota strong {
+  color: var(--cor-tinta);
+}

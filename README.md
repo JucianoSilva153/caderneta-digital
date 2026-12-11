@@ -23,8 +23,8 @@ individual de cada aluno.
 
 ## Links
 
-- **Repositório:** (preencher após criar no GitHub)
-- **Quadro Kanban (GitHub Projects):** (preencher após criar)
+- **Repositório:** https://github.com/JucianoSilva153/caderneta-digital
+- **Quadro Kanban (GitHub Projects):** https://github.com/users/JucianoSilva153/projects/4
 - **Aplicação publicada:** ainda não publicada
 
 ## Stack
@@ -87,6 +87,29 @@ npm run dev
 # Aplicação em http://localhost:5173
 ```
 
+O ecrã **Entrar** envia `POST /api/auth/login` e guarda o token JWT; ao reabrir a
+aplicação, valida a sessão com `GET /api/auth/profile`. O Vite reencaminha `/api` para
+`http://localhost:3000` (ver `frontend/vite.config.ts`). Para apontar para outra API,
+copiar `frontend/.env.example` para `.env` e definir `VITE_API_URL`.
+
+Depois de entrar, a aplicação mostra o ecrã **Ocorrências** em **dados fictícios**: a lista,
+os filtros, o registo e a anulação funcionam em memória (`frontend/src/components/features/
+incidents/dadosFicticios.ts`) e recarregar repõe o estado inicial. A API do Módulo 3 (issue
+#47) ainda não existe, por isso o ecrã não lê nem escreve no servidor.
+
+### API
+
+A API implementada é a de autenticação:
+
+| Rota | Métodos | Acesso |
+|---|---|---|
+| `GET /api/health` | GET | público |
+| `POST /api/auth/login` | POST | público |
+| `GET /api/auth/profile` | GET | `Authorization: Bearer <token>` |
+
+Perfis: `ADMIN`, `COORDINATOR` e `EMPLOYEE`. O controlo por perfil está nas rotas
+protegidas por `JwtAuthGuard` e `RolesGuard`.
+
 ## Documentação
 
 - [processo.md](processo.md) — acordo de trabalho da equipa (Parte I do laboratório).
@@ -96,8 +119,7 @@ npm run dev
   [design system](docs/prototipo/design-system.md), [decisões de design](docs/prototipo/decisoes.md)
   e as seis imagens em 360 px e 1280 px (galeria abaixo).
 - [Guia de implementação frontend](docs/frontend/componentes.md) — estrutura de pastas,
-  responsabilidade dos componentes e checklist de acessibilidade.
-- [Resumo do projeto — estado atual](docs/estado-atual.md) — entregas, produto mínimo e próximos passos.
+  responsabilidade dos componentes, contrato com a API e checklist de acessibilidade.
 - **Manual do utilizador:** a preencher na Sprint 5.
 - **Relatório de testes:** a preencher na Sprint 5.
 
