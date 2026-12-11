@@ -58,7 +58,7 @@ model Grade {
   name     String
   courseId String @db.Uuid
 
-  course  Course  @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  course  Course       @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   classes ClassGroup[]
 
   @@unique([name, courseId])
@@ -73,7 +73,7 @@ model Course {
 }
 
 model Shift {
-  id      String  @id @default(uuid()) @db.Uuid
+  id      String       @id @default(uuid()) @db.Uuid
   name    String
   classes ClassGroup[]
 
@@ -89,7 +89,7 @@ model Student {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  class            ClassGroup             @relation(fields: [classId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  class            ClassGroup        @relation(fields: [classId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   studentParents   StudentParent[]
   incidentStudents IncidentStudent[]
 }
@@ -97,8 +97,8 @@ model Student {
 model Parent {
   id             String          @id @default(uuid()) @db.Uuid
   name           String
-  phone          String
-  email          String
+  phone          String          @unique
+  email          String?          @unique
   studentParents StudentParent[]
   meetings       Meeting[]
 }
@@ -164,9 +164,9 @@ model IncidentStudent {
   role       IncidentRole
   measures   Measure[]
 
-  incident        Incident @relation(fields: [incidentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  student         Student  @relation(fields: [studentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  classAtIncident ClassGroup    @relation(fields: [classId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  incident        Incident   @relation(fields: [incidentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  student         Student    @relation(fields: [studentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  classAtIncident ClassGroup @relation(fields: [classId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
   @@unique([incidentId, studentId])
   @@index([studentId, incidentId])
