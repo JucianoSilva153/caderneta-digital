@@ -4,6 +4,11 @@ import { AppController } from './app.controller.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { UserModule } from './user/user.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { StudentModule } from './student/student.module.js';
+import { ClassModule } from './class-group/class-group.module.js';
+import { GradeModule } from './grade/grade.module.js';
+import { CourseModule } from './course/course.module.js';
+import { ShiftModule } from './shift/shift.module.js';
 
 @Module({
   controllers: [AppController],
@@ -12,6 +17,11 @@ import { AuthModule } from './auth/auth.module.js';
     PrismaModule,
     UserModule,
     AuthModule,
+    StudentModule,
+    ClassModule,
+    GradeModule,
+    CourseModule,
+    ShiftModule,
   ],
 })
 export class AppModule {}
