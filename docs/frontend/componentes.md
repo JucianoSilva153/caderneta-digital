@@ -19,23 +19,36 @@ frontend/
     ├── main.tsx                      ← monta <App /> e importa os CSS na ordem correta
     ├── vite-env.d.ts
     └── components/
-        ├── App.tsx                   ← decide entre LoginPage e OccurrencesPage
+        ├── App.tsx                   ← decide entre LoginPage e shell autenticado (rotas por hash)
         ├── features/
-        │   └── auth/
-        │       ├── authApi.ts        ← POST /api/auth/login e GET /api/auth/profile
-        │       ├── validarLogin.ts   ← mensagens de erro do formulário
-        │       └── useAutenticacao.ts← sessão, token, restauro e término de sessão
+        │   ├── auth/
+        │   │   ├── authApi.ts        ← POST /api/auth/login e GET /api/auth/profile
+        │   │   ├── validarLogin.ts   ← mensagens de erro do formulário
+        │   │   └── useAutenticacao.ts← sessão, token, restauro e término de sessão
+        │   ├── dados/
+        │   │   └── ficticios.ts      ← alunos, turmas, ocorrências e indicadores fictícios
+        │   └── navegacao/
+        │       └── useRota.ts        ← rotas por hash e parâmetros de consulta
         ├── layout/
-        │   ├── Navbar.tsx            ← marca, perfil e «Terminar sessão»
+        │   ├── AppShell.tsx          ← sidebar, topbar, menu móvel e navegação inferior
         │   └── PageContainer.tsx     ← <main>, h1 com foco e cabeçalho de página
         ├── pages/
         │   ├── LoginPage.tsx         ← ecrã «Entrar» ligado à API
-        │   └── OccurrencesPage.tsx   ← ponto de entrada autenticado (lista na Sprint 3)
+        │   ├── OccurrencesPage.tsx   ← lista de ocorrências com filtros
+        │   ├── NewOccurrencePage.tsx ← registo de ocorrência (validação local)
+        │   ├── OccurrenceDetailPage.tsx ← detalhe, medidas e procedimento
+        │   ├── StudentsPage.tsx      ← listagem e pesquisa de alunos
+        │   ├── StudentRecordPage.tsx ← ficha do aluno com histórico
+        │   ├── ClassesPage.tsx       ← turmas do turno
+        │   └── ReportsPage.tsx       ← indicadores e relatórios
+        ├── ui/
+        │   ├── Icone.tsx             ← ícones SVG decorativos (aria-hidden)
+        │   └── estado.ts             ← chips de estado partilhados
         └── styles/
             ├── tokens.css            ← paleta «Campus Caderneta» (design-system.md v2)
             ├── global.css            ← reset, foco visível, skip-link
             ├── login.css             ← composição do ecrã Entrar
-            ├── app.css               ← shell autenticado
+            ├── app.css               ← shell autenticado e componentes
             └── responsive.css        ← ponto de quebra único de 900 px
 ```
 
@@ -50,8 +63,15 @@ frontend/
 | Tela | Componente de página | Apoios | Estado |
 |---|---|---|---|
 | Entrar | `pages/LoginPage.tsx` | `features/auth/validarLogin.ts`, `useAutenticacao.ts`, `authApi.ts` | ✅ ligado à API |
-| Painel de ocorrências | `pages/OccurrencesPage.tsx` | `layout/Navbar.tsx`, `layout/PageContainer.tsx` | ⏳ shell e sessão; lista na Sprint 3 |
-| Ficha do aluno | `pages/StudentProfilePage.tsx` (a criar) | `features/students/*` | ⏳ Sprint 4 |
+| Ocorrências | `pages/OccurrencesPage.tsx` | `layout/AppShell.tsx`, `features/dados/ficticios.ts` | ✅ lista e filtros com dados fictícios |
+| Nova ocorrência | `pages/NewOccurrencePage.tsx` | `layout/PageContainer.tsx`, `ui/Icone.tsx` | ✅ formulário local (gravação na API na Sprint 3) |
+| Detalhe da ocorrência | `pages/OccurrenceDetailPage.tsx` | `features/dados/ficticios.ts` | ✅ medidas, contacto e procedimento |
+| Alunos | `pages/StudentsPage.tsx` | `features/dados/ficticios.ts` | ✅ pesquisa e filtros |
+| Ficha do aluno | `pages/StudentRecordPage.tsx` | `features/dados/ficticios.ts` | ✅ histórico, medidas e encarregado |
+| Turmas | `pages/ClassesPage.tsx` | `features/dados/ficticios.ts` | ✅ indicadores e cartões de turma |
+| Relatórios | `pages/ReportsPage.tsx` | `features/dados/ficticios.ts` | ✅ KPIs, distribuição e eficácia |
+
+Rotas por hash: `#/ocorrencias`, `#/ocorrencias/nova`, `#/ocorrencias/:id`, `#/alunos`, `#/alunos/:id`, `#/turmas` e `#/relatorios` (implementadas em `features/navegacao/useRota.ts`, sem router externo).
 
 Textos exatos, estados e ordem de leitura: [docs/prototipo/referencias.md](../prototipo/referencias.md) e [prompts-stitch.md](../prototipo/prompts-stitch.md). Cores, tipografia e componentes: [docs/prototipo/design-system.md](../prototipo/design-system.md).
 
@@ -92,17 +112,18 @@ Se a base de dados ainda não tiver utilizadores, correr o seed do backend (`bac
 
 ## 4. Responsabilidades dos componentes
 
-### 4.1 `layout/Navbar.tsx`
+### 4.1 `layout/AppShell.tsx`
 
-- `<header>` com a marca «Caderneta Digital», o nome e o perfil do utilizador e o botão «Terminar sessão».
-- Recebe `utilizador` e `aoTerminarSessao`; **não** decide autenticação.
-- Iniciais do avatar são decorativas (`aria-hidden="true"`).
-- Em 600 px: marca na primeira linha, perfil e ação na segunda; alvos de 48 px.
+- Moldura autenticada: sidebar de 232 px (`Menu lateral`), topbar de 64 px e navegação inferior em mobile.
+- Sidebar: marca, navegação principal (Ocorrências, Alunos e Turmas), gestão (Relatórios) e bloco do utilizador com «Terminar sessão».
+- Navegação com `aria-current="page"` na secção ativa; ícones `aria-hidden`.
+- Abaixo de 900 px: o menu abre em painel deslizante com fundo, botão «Fechar menu», `Escape` para fechar e foco movido para dentro do painel; ao fechar, o foco regressa ao botão «Menu». A sidebar fechada fica `visibility: hidden` para sair da ordem de tabulação.
+- Recebe `pagina`, `utilizador` e `aoTerminarSessao`; **não** decide autenticação.
 
 ### 4.2 `layout/PageContainer.tsx`
 
-- `<main id="conteudo-principal">` com largura máxima de 1200 px e margens de 16/24 px.
-- Recebe `etiqueta`, `titulo`, `subtitulo` e `acoes`; move o foco para o `h1` ao montar (WCAG 2.2, 2.4.3).
+- `<main id="conteudo">` com cabeçalho de página e largura fluida dentro do shell.
+- Recebe `etiqueta`, `titulo`, `subtitulo`, `acoes` e `antes` (migalhas); move o foco para o `h1` ao montar (WCAG 2.2, 2.4.3).
 - Não contém lógica de dados.
 
 ### 4.3 `pages/LoginPage.tsx`
@@ -118,10 +139,27 @@ Se a base de dados ainda não tiver utilizadores, correr o seed do backend (`bac
 ### 4.4 `pages/OccurrencesPage.tsx`
 
 - Cabeçalho «Ocorrências» + subtítulo com o aviso de dados fictícios.
-- Enquanto a lista não está ligada, mostra o estado da ligação à API e a sessão atual (nome, e-mail, perfil). Não inventa ocorrências.
-- Na Sprint 3 passa a compor `features/occurrences/FilterBar.tsx`, a tabela (≥ 640 px) e os cartões (< 640 px), com os estados carregar/vazio/erro definidos no guião.
+- Filtros por período (Hoje/7/30 dias), turma, estado e gravidade, com botão «Limpar filtros» e estado vazio recuperável.
+- Lista com ligação «Abrir ocorrência» para `#/ocorrencias/:id` e resumo lateral do turno (medidas em atraso e últimos contactos).
+- Os dados vêm de `features/dados/ficticios.ts`; a ligação à API substitui essa fonte na Sprint 3.
 
-### 4.5 `features/auth/`
+### 4.5 `features/dados/ficticios.ts` e `features/navegacao/useRota.ts`
+
+| Ficheiro | Responsabilidade |
+|---|---|
+| `dados/ficticios.ts` | Tipos e constantes partilhadas: ocorrências, alunos, turmas, histórico, medidas, tipos e indicadores. Nenhum valor é real. |
+| `navegacao/useRota.ts` | Lê `window.location.hash`, expõe `pagina`, `alunoId`, `ocorrenciaId` e `parametros` e reage a `hashchange`. |
+
+### 4.6 `pages/` restantes
+
+- `NewOccurrencePage`: formulário em dois blocos (identificação, classificação, descrição e intervenientes), contador de caracteres e resumo procedural. A submissão valida localmente e explica que a gravação será ligada na Sprint 3.
+- `OccurrenceDetailPage`: descrição, metadados, aluno e testemunhas, linha temporal, medida proposta, encarregado e checklist do procedimento. A medida é derivada da gravidade e o prazo é calculado a partir da data.
+- `StudentsPage`: pesquisa por nome/processo/turma, filtros de turma, estado e turno, tabela com scroll horizontal e ligação para a ficha.
+- `StudentRecordPage`: identidade do aluno, histórico filtrável (tudo, ocorrências, contactos, reuniões), medidas e encarregado; estados manuscritos para contacto.
+- `ClassesPage`: indicadores do turno, filtros por ano/área/situação e cartões com direção de turma, sala, delegado e alertas; ligação para os alunos da turma.
+- `ReportsPage`: KPIs, distribuição por tipo (barras com texto e percentagem), quadro comparativo de turmas, relatórios oficiais e eficácia das medidas.
+
+### 4.7 `features/auth/`
 
 | Ficheiro | Responsabilidade |
 |---|---|
@@ -129,14 +167,14 @@ Se a base de dados ainda não tiver utilizadores, correr o seed do backend (`bac
 | `validarLogin.ts` | Validação local do e-mail e da palavra-passe. |
 | `useAutenticacao.ts` | Fonte de verdade da sessão: entrar, restaurar via `/auth/profile`, terminar. |
 
-### 4.6 `styles/`
+### 4.8 `styles/`
 
 | Ficheiro | Conteúdo |
 |---|---|
 | `tokens.css` | Variáveis canónicas do [design-system.md](../prototipo/design-system.md) v2: `--cor-primaria`, `--cor-fundo`, `--cor-tinta`, `--cor-borda`, etc. |
 | `global.css` | Reset, `box-sizing`, tipografia base, `:focus-visible` de 3 px, `.skip-link` e `.sr-only`. |
 | `login.css` / `app.css` | Composição específica de cada área. |
-| `responsive.css` | Ponto de quebra de 900 px (e 600 px para a barra) e `prefers-reduced-motion`. |
+| `responsive.css` | Ponto de quebra único de 900 px, menu móvel, navegação inferior e `prefers-reduced-motion`. |
 
 ---
 
@@ -146,14 +184,14 @@ Se a base de dados ainda não tiver utilizadores, correr o seed do backend (`bac
 |---|---|---|
 | 1 | Contraste ≥ 4,5:1 em texto e ≥ 3:1 em bordos/foco. | `tokens.css` + tabela do design system |
 | 2 | Bordo de campos `#8B8378` (3,7:1 com branco). Nunca usar `#d1d5db`. | `tokens.css`, `login.css` |
-| 3 | Etiqueta visível associada a **todos** os campos, incluindo pesquisa e selects. | `LoginPage.tsx`, futuros filtros |
+| 3 | Etiqueta visível associada a **todos** os campos, incluindo pesquisa e selects. | `LoginPage.tsx`, filtros de ocorrências, alunos e turmas |
 | 4 | Erro explica como corrigir; `aria-invalid` + `aria-describedby` + `role="alert"`. | `validarLogin.ts`, `LoginPage.tsx` |
 | 5 | Foco visível de 3 px com offset de 2 px em todos os controlos, incluindo 360 px. | `global.css` |
-| 6 | Percurso completo só com teclado; `Enter` submete o formulário. | `LoginPage.tsx` |
-| 7 | Alvos de 48 × 48 px no telemóvel. | `responsive.css` |
-| 8 | Ícones SVG com `aria-hidden`; nenhum termo inglês visível. | `LoginPage.tsx`, `Navbar.tsx` |
+| 6 | Percurso completo só com teclado; `Enter` submete o formulário. | `LoginPage.tsx`, `NewOccurrencePage.tsx` |
+| 7 | Alvos ≥ 40 px (≥ 24 px exigidos pela WCAG 2.2) e 48 px nos campos e botões principais no telemóvel. | `responsive.css` |
+| 8 | Ícones SVG com `aria-hidden`; nenhum termo inglês visível. | `ui/Icone.tsx`, todas as páginas |
 | 9 | `alt` descritivo em imagens informativas; `alt=""` nas decorativas. | futuras imagens |
-| 10 | Estado com texto + forma/cor, nunca só cor. | futuras listas e histórico |
+| 10 | Estado com texto + forma/cor, nunca só cor. | `ui/estado.ts`, listas e histórico |
 | 11 | Dados fictícios e aviso visível. | `LoginPage.tsx`, `OccurrencesPage.tsx` |
 | 12 | Textos em português de Portugal, sem «Dashboard», «Status» nem «clique aqui». | revisão de cada página |
 
@@ -163,15 +201,15 @@ Se a base de dados ainda não tiver utilizadores, correr o seed do backend (`bac
 
 | Critério | Onde está satisfeito | Estado |
 |---|---|---|
-| Três ecrãs: login, painel de ocorrências, ficha do aluno com histórico | protótipo em `docs/prototipo/stitch/` + `pages/` | ✅ protótipo; ⏳ React (só Entrar) |
-| Versões de 360 px e 1280 px | `imagens/`, `responsive.css` | ✅ protótipo; ✅ Entrar no React |
-| Textos em português | `referencias.md`, `prompts-stitch.md`, páginas | ✅ Entrar; ⏳ restantes |
-| Contraste WCAG 2.2 AA e etiquetas visíveis | `design-system.md` §1, `tokens.css` | ✅ Entrar |
+| Três ecrãs: login, painel de ocorrências, ficha do aluno com histórico | protótipo em `docs/prototipo/stitch/` + `pages/` | ✅ protótipo; ✅ React |
+| Versões de 360 px e 1280 px | `imagens/`, `responsive.css` | ✅ protótipo; ✅ React |
+| Textos em português | `referencias.md`, `prompts-stitch.md`, páginas | ✅ |
+| Contraste WCAG 2.2 AA e etiquetas visíveis | `design-system.md` §1, `tokens.css` | ✅ |
 | Imagens em `docs/prototipo/` e ligação no README | `docs/prototipo/README.md`, `README.md` | ✅ |
 | Declaração de uso de IA | `processo.md` → «Regras de uso da inteligência artificial» | ✅ |
 | Decisões de design justificadas | `docs/prototipo/decisoes.md` | ✅ |
 
-**Estado em 05/12/2026:** o ecrã Entrar está implementado em React, com a paleta «Campus Caderneta», validação acessível e autenticação por JWT contra a API. `npm run build` passa (`tsc --noEmit` + Vite). O fluxo foi verificado no browser (360 px e ~1000 px) contra um servidor local que respeita o contrato documentado; falta repetir com a base de dados real e com um utilizador criado pelo seed.
+**Estado em 11/12/2026:** o ecrã Entrar continua ligado à API e as páginas autenticadas estão implementadas em React com dados fictícios: Ocorrências, Nova ocorrência, Detalhe, Alunos, Ficha do aluno, Turmas e Relatórios. A navegação por hash e o shell comum (sidebar, topbar e menu móvel) estão prontos; `npm run build` passa (`tsc --noEmit` + Vite). As vistas de 360 px e 1280 px e o menu móvel foram verificados no browser; a lista de ocorrências liga cada linha ao respetivo detalhe. Falta substituir `features/dados/ficticios.ts` pela API nas sprints seguintes.
 
 ---
 

@@ -9,6 +9,7 @@
   --cor-superficie: #ffffff;
   --cor-neutra: #f1efea;
   --cor-destaque: #fbe7de;
+  --cor-superficie-suave: #faf8f5;
 
   /* Texto */
   --cor-tinta: #232323;
@@ -17,6 +18,7 @@
   /* Ação e destaque */
   --cor-primaria: #b23a1e;
   --cor-primaria-escura: #912207;
+  --cor-primaria-fundo: #f8e9e2;
   --cor-acento: #f2b705;
 
   /* Estados */
@@ -27,9 +29,14 @@
   --cor-erro: #a61b1b;
   --cor-erro-fundo: #fbe7e2;
   --cor-erro-texto: #7a1414;
+  --cor-erro-borda: #ffdad6;
+  --cor-aviso: #7a5a00;
+  --cor-aviso-fundo: #fdf3d8;
+  --cor-aviso-borda: #ecd8a4;
 
   /* Bordas */
   --cor-borda: #e7e2d9;
+  --cor-borda-tenue: #efeae1;
   --cor-borda-campo: #8b8378;
 
   /* Forma */
