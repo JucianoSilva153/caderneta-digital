@@ -67,17 +67,13 @@ export default function LoginPage({ aoEntrar }: Props) {
         <section className="login-marca" aria-labelledby="titulo-login">
           <div>
             <p className="login-marca-topo">
-              <span className="login-instituicao">ISPTEC</span>
               <span className="login-separador" aria-hidden="true" />
               <span className="login-ensino">Ensino Secundário</span>
             </p>
 
-            <h1 id="titulo-login ">Caderneta Digital do Coordenador de Turno</h1>
+            <h1 className="titulo-login ">Caderneta Digital do Coordenador de Turno</h1>
             
-
           </div>
-
-          <p className="login-rodape">Dados fictícios · Lei n.º 22/11</p>
         </section>
 
         <section
@@ -87,7 +83,6 @@ export default function LoginPage({ aoEntrar }: Props) {
           tabIndex={-1}
         >
           <div className="login-formulario">
-            <p className="login-contexto">ISPTEC · Engenharia de Software I</p>
             <h2 id="titulo-formulario">Entrar</h2>
             <p className="login-subtitulo">
               Entre com a sua conta institucional para consultar alunos, turmas e ocorrências.
@@ -109,7 +104,7 @@ export default function LoginPage({ aoEntrar }: Props) {
                   type="email"
                   inputMode="email"
                   autoComplete="username"
-                  placeholder="nome@isptec.co.ao"
+                  placeholder="nome@gmail.com"
                   value={email}
                   onChange={(evento) => alterarEmail(evento.target.value)}
                   aria-invalid={Boolean(erros.email)}
@@ -147,10 +142,6 @@ export default function LoginPage({ aoEntrar }: Props) {
               </button>
             </form>
 
-            <p className="login-nota">
-              <strong>Autenticação validada pela API.</strong> Ambiente de demonstração — use apenas
-              dados fictícios. Se ainda não tiver conta, contacte o administrador.
-            </p>
           </div>
         </section>
       </div>
