@@ -85,8 +85,8 @@ export class ClassService {
       );
     }
 
-    if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
-      throw new BadRequestException('O limite deve estar entre 1 e 100.');
+    if (!Number.isInteger(limit) || limit < 1 || limit > 10) {
+      throw new BadRequestException('O limite deve estar entre 1 e 10.');
     }
 
     const skip = (page - 1) * limit;
