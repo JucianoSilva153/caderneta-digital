@@ -1900,7 +1900,7 @@
 .historico-linha {
   padding: 12px 0;
   display: grid;
-  grid-template-columns: 64px 32px minmax(0, 1fr);
+  grid-template-columns: 88px 32px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
   border-bottom: 1px solid var(--cor-borda);

@@ -172,6 +172,19 @@ export class IncidentService {
     }
   }
 
+  async findIncidentById(incidentId: string) {
+    const incident = await this.prisma.incident.findUnique({
+      where: { id: incidentId },
+      include: createIncidentInclude,
+    });
+
+    if (!incident) {
+      throw new NotFoundException('Ocorrência não encontrada.');
+    }
+
+    return incident;
+  }
+
   async filterIncidents(
     classId?: string,
     studentId?: string,

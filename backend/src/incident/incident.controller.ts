@@ -66,6 +66,12 @@ export class IncidentController {
     return this.incidentService.removeWitnessFromIncident(id, witnessId);
   }
 
+  @Get(':id')
+  @Profile(UserType.ADMIN, UserType.COORDINATOR)
+  findIncidentById(@Param('id', ParseUUIDPipe) id: string) {
+    return this.incidentService.findIncidentById(id);
+  }
+
   @Get()
   @Profile(UserType.ADMIN, UserType.COORDINATOR)
   filterIncidents(@Query() query: FindIncidentsQueryDto) {

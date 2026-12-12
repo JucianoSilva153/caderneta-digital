@@ -1,59 +1,95 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import PageContainer from '../layout/PageContainer.tsx';
 import Icone from '../ui/Icone.tsx';
-import { TURMAS } from '../features/dados/ficticios.ts';
-
-const AREAS = [
-  'Ciências Físicas e Biológicas',
-  'Ciências Económicas e Jurídicas',
-  'Ciências Sociais',
-  'Ciências Sociais e Humanidades',
-];
+import { listarTurmas } from '../features/api/turmasApi.ts';
+import type { Turma } from '../features/api/tipos.ts';
+import { ErroApi } from '../features/auth/authApi.ts';
 
 export default function ClassesPage() {
   const [pesquisa, setPesquisa] = useState('');
   const [ano, setAno] = useState('');
-  const [area, setArea] = useState('');
-  const [situacao, setSituacao] = useState('');
+  const [turno, setTurno] = useState('');
   const [mensagem, setMensagem] = useState<string | null>(null);
+  const [turmas, setTurmas] = useState<Turma[]>([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState<string | null>(null);
+
+  useEffect(() => {
+    let ativo = true;
+
+    async function carregar() {
+      setCarregando(true);
+      setErro(null);
+
+      try {
+        const resposta = await listarTurmas();
+        if (!ativo) return;
+        setTurmas(resposta.data);
+      } catch (falha) {
+        if (!ativo) return;
+        setErro(
+          falha instanceof ErroApi
+            ? falha.message
+            : 'Não foi possível carregar as turmas.',
+        );
+      } finally {
+        if (ativo) setCarregando(false);
+      }
+    }
+
+    void carregar();
+
+    return () => {
+      ativo = false;
+    };
+  }, []);
+
+  const turnos = useMemo(
+    () => [...new Set(turmas.map((item) => item.shift.name))].sort(),
+    [turmas],
+  );
+
+  const anos = useMemo(
+    () => [...new Set(turmas.map((item) => item.grade.name))].sort(),
+    [turmas],
+  );
 
   const lista = useMemo(() => {
     const termo = pesquisa.trim().toLowerCase();
 
-    return TURMAS.filter((turma) => {
+    return turmas.filter((turma) => {
       const correspondeAoTermo =
-        !termo || `${turma.nome} ${turma.area} ${turma.dt}`.toLowerCase().includes(termo);
-      const correspondeASituacao =
-        !situacao || (situacao === 'alerta' ? Boolean(turma.alerta) : !turma.alerta);
+        !termo ||
+        `${turma.name} ${turma.grade.name} ${turma.shift.name}`
+          .toLowerCase()
+          .includes(termo);
 
       return (
-        correspondeAoTermo &&
-        (!ano || turma.ano === ano) &&
-        (!area || turma.area === area) &&
-        correspondeASituacao
+        correspondeAoTermo && (!ano || turma.grade.name === ano) && (!turno || turma.shift.name === turno)
       );
     });
-  }, [pesquisa, ano, area, situacao]);
+  }, [turmas, pesquisa, ano, turno]);
 
   function limparFiltros() {
     setPesquisa('');
     setAno('');
-    setArea('');
-    setSituacao('');
+    setTurno('');
   }
+
+  const totalAlunos = turmas.reduce((soma, turma) => soma + turma.studentCount, 0);
 
   return (
     <PageContainer
       etiqueta="M3 · TURMAS"
       titulo="Turmas"
-      subtitulo="Gestão e visão consolidada das turmas do turno da manhã. Acompanhamento disciplinar, diretores de turma e distribuição de alunos."
+      subtitulo="Gestão e visão consolidada das turmas, com os dados de alunos e turnos gravados na base de dados."
       acoes={
         <div className="acoes-cabecalho">
           <span className="chip chip-info">Ano letivo 2026/27</span>
           <button
             type="button"
             className="botao-acao botao-acao-secundario"
-            onClick={() => setMensagem('Exportação da pauta será ligada à API na próxima sprint.')}
+            onClick={() => setMensagem('A exportação da pauta será ligada numa próxima iteração.')}
           >
             <Icone nome="descarregar" tamanho={18} />
             Exportar pauta do turno
@@ -67,6 +103,12 @@ export default function ClassesPage() {
         </p>
       )}
 
+      {erro && (
+        <p className="aviso-accoes" role="alert">
+          {erro}
+        </p>
+      )}
+
       <section className="grelha-metricas" aria-label="Indicadores de gestão das turmas">
         <article className="cartao metrica">
           <span className="metrica-icone" aria-hidden="true">
@@ -74,9 +116,9 @@ export default function ClassesPage() {
           </span>
           <div>
             <span className="etiqueta-seccao">Total de turmas</span>
-            <strong className="metrica-valor">6 turmas</strong>
+            <strong className="metrica-valor">{turmas.length} turmas</strong>
           </div>
-          <span className="etiqueta-mono">100% matutino</span>
+          <span className="etiqueta-mono">{turnos.length} turnos</span>
         </article>
 
         <article className="cartao metrica">
@@ -85,9 +127,11 @@ export default function ClassesPage() {
           </span>
           <div>
             <span className="etiqueta-seccao">Efetivo discente</span>
-            <strong className="metrica-valor">148 alunos</strong>
+            <strong className="metrica-valor">{totalAlunos} alunos</strong>
           </div>
-          <span className="etiqueta-mono">Média 24,6 / turma</span>
+          <span className="etiqueta-mono">
+            Média {turmas.length ? (totalAlunos / turmas.length).toFixed(1) : '0'} / turma
+          </span>
         </article>
 
         <article className="cartao metrica metrica-destaque">
@@ -95,10 +139,12 @@ export default function ClassesPage() {
             <Icone nome="aviso" tamanho={20} />
           </span>
           <div>
-            <span className="etiqueta-seccao">Acompanhamento ativo</span>
-            <strong className="metrica-valor texto-primario">4 turmas</strong>
+            <span className="etiqueta-seccao">Turmas com alunos</span>
+            <strong className="metrica-valor texto-primario">
+              {turmas.filter((turma) => turma.studentCount > 0).length} turmas
+            </strong>
           </div>
-          <span className="chip chip-erro">3 ocorrências</span>
+          <span className="chip chip-info">{turmas.length} registadas</span>
         </article>
       </section>
 
@@ -111,27 +157,17 @@ export default function ClassesPage() {
           <input
             id="pesquisa-turmas"
             type="search"
-            placeholder="Filtrar por turma, ano ou diretor de turma..."
+            placeholder="Filtrar por turma, curso ou turno..."
             value={pesquisa}
             onChange={(evento) => setPesquisa(evento.target.value)}
           />
         </div>
 
         <div className="filtro-campo">
-          <label htmlFor="turmas-ano">Ano</label>
+          <label htmlFor="turmas-ano">Curso / ano</label>
           <select id="turmas-ano" value={ano} onChange={(evento) => setAno(evento.target.value)}>
-            <option value="">Todos os anos (10.º, 11.º, 12.º)</option>
-            <option value="10">10.º ano</option>
-            <option value="11">11.º ano</option>
-            <option value="12">12.º ano</option>
-          </select>
-        </div>
-
-        <div className="filtro-campo">
-          <label htmlFor="turmas-area">Área</label>
-          <select id="turmas-area" value={area} onChange={(evento) => setArea(evento.target.value)}>
-            <option value="">Todas as áreas</option>
-            {AREAS.map((item) => (
+            <option value="">Todos os cursos</option>
+            {anos.map((item) => (
               <option key={item} value={item}>
                 {item}
               </option>
@@ -140,15 +176,14 @@ export default function ClassesPage() {
         </div>
 
         <div className="filtro-campo">
-          <label htmlFor="turmas-situacao">Situação</label>
-          <select
-            id="turmas-situacao"
-            value={situacao}
-            onChange={(evento) => setSituacao(evento.target.value)}
-          >
-            <option value="">Todas as situações</option>
-            <option value="regular">Situação regular</option>
-            <option value="alerta">Com ocorrência / pendência</option>
+          <label htmlFor="turmas-turno">Turno</label>
+          <select id="turmas-turno" value={turno} onChange={(evento) => setTurno(evento.target.value)}>
+            <option value="">Todos os turnos</option>
+            {turnos.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
           </select>
         </div>
 
@@ -158,90 +193,89 @@ export default function ClassesPage() {
         </button>
       </section>
 
-      {lista.length === 0 ? (
+      {carregando ? (
+        <section className="cartao estado-vazio" aria-live="polite">
+          <p role="status">A carregar turmas da API…</p>
+        </section>
+      ) : lista.length === 0 ? (
         <section className="cartao estado-vazio" aria-live="polite">
           <Icone nome="pesquisar" tamanho={34} />
           <h2>Nenhuma turma encontrada</h2>
-          <p>
-            Não existem turmas do turno da manhã que correspondam aos filtros ou termo de pesquisa
-            aplicados.
-          </p>
+          <p>Não existem turmas que correspondam aos filtros ou termo de pesquisa aplicados.</p>
           <button type="button" className="botao-acao botao-acao-primario" onClick={limparFiltros}>
             Restaurar listagem
           </button>
         </section>
       ) : (
-        <section className="grelha-turmas" aria-label="Turmas do turno da manhã">
+        <section className="grelha-turmas" aria-label="Turmas registadas">
           {lista.map((turma) => (
             <article key={turma.id} className="cartao turma-cartao">
               <div className="turma-cartao-topo">
                 <div className="turma-identidade">
                   <span className="turma-codigo" aria-hidden="true">
-                    {turma.codigo}
+                    {turma.name.slice(0, 3)}
                   </span>
                   <div>
-                    <h2>Turma {turma.nome}</h2>
-                    <span className="texto-secundario pequeno">{turma.area}</span>
+                    <h2>Turma {turma.name}</h2>
+                    <span className="texto-secundario pequeno">{turma.grade.name}</span>
                   </div>
                 </div>
-                <span className="etiqueta-mono">{turma.alunos} alunos</span>
+                <span className="etiqueta-mono">{turma.studentCount} alunos</span>
               </div>
 
               <dl className="turma-info">
                 <div>
                   <dt>
+                    <Icone nome="calendario" tamanho={16} />
+                    Ano letivo
+                  </dt>
+                  <dd>{turma.academicYear}</dd>
+                </div>
+                <div>
+                  <dt>
+                    <Icone nome="relogio" tamanho={16} />
+                    Turno
+                  </dt>
+                  <dd>{turma.shift.name}</dd>
+                </div>
+                <div>
+                  <dt>
                     <Icone nome="turmas" tamanho={16} />
-                    Local habitual
+                    Curso
                   </dt>
-                  <dd>{turma.sala}</dd>
+                  <dd>{turma.grade.name}</dd>
                 </div>
                 <div>
                   <dt>
-                    <Icone nome="pessoa" tamanho={16} />
-                    Diretor de turma
+                    <Icone nome="alunos" tamanho={16} />
+                    Alunos
                   </dt>
-                  <dd>{turma.dt}</dd>
-                </div>
-                <div>
-                  <dt>
-                    <Icone nome="telefone" tamanho={16} />
-                    Contacto DT
-                  </dt>
-                  <dd className="mono pequeno">{turma.tel}</dd>
-                </div>
-                <div>
-                  <dt>
-                    <Icone nome="pessoa" tamanho={16} />
-                    Delegado
-                  </dt>
-                  <dd>{turma.delegado}</dd>
+                  <dd className="mono pequeno">{turma.studentCount}</dd>
                 </div>
               </dl>
 
-              <div className={`turma-estado ${turma.alerta ? 'alerta' : 'regular'}`}>
+              <div className={`turma-estado ${turma.studentCount > 0 ? 'regular' : 'alerta'}`}>
                 <span className="linha-com-ponto">
                   <span
-                    className={`ponto-estado ${turma.alerta ? 'ponto-vermelho' : 'ponto-verde'}`}
+                    className={`ponto-estado ${
+                      turma.studentCount > 0 ? 'ponto-verde' : 'ponto-vermelho'
+                    }`}
                     aria-hidden="true"
                   />
-                  <strong>{turma.alerta ?? 'Situação regular'}</strong>
+                  <strong>
+                    {turma.studentCount > 0 ? 'Turma com alunos' : 'Turma sem alunos'}
+                  </strong>
                 </span>
-                <span className="mono pequeno">
-                  {turma.ocorr > 0 ? `${turma.ocorr} no total` : 'Histórico OK'}
-                </span>
+                <span className="mono pequeno">{turma.academicYear}</span>
               </div>
 
               <div className="turma-cartao-acoes">
-                <a className="botao-acao botao-acao-neutro" href={`#/alunos?turma=${encodeURIComponent(turma.nome)}`}>
-                  Ver alunos ({turma.alunos})
-                  <Icone nome="avancar" tamanho={14} />
-                </a>
                 <a
-                  className="botao-acao botao-acao-secundario botao-acao-pequeno"
-                  href={`#/alunos?turma=${encodeURIComponent(turma.nome)}`}
+                  className="botao-acao botao-acao-neutro"
+                  href={`#/alunos?turma=${encodeURIComponent(turma.id)}`}
                 >
-                  <Icone nome="editar" tamanho={16} />
-                  Ficha
+                  Ver alunos ({turma.studentCount})
+                  <Icone nome="avancar" tamanho={14} />
                 </a>
               </div>
             </article>
@@ -255,7 +289,7 @@ export default function ClassesPage() {
           Regime de Gestão Pedagógica em conformidade com o Regulamento Interno ISPTEC e Lei n.º
           22/11.
         </span>
-        <span className="mono pequeno">SECRETARIA PEDAGÓGICA · ATUALIZADO ÀS 11:45</span>
+        <span className="mono pequeno">ISPTEC · DADOS DA API</span>
       </footer>
     </PageContainer>
   );

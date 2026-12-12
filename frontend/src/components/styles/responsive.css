@@ -3,6 +3,11 @@
  * Ponto de quebra único: 900 px (coincide com o protótipo e o design system v2).
  */
 
+/* Ações que só existem no layout móvel (a barra de topo desaparece a 900 px). */
+.acao-movel {
+  display: none;
+}
+
 @media (max-width: 900px) {
   /* Entrar: uma coluna, faixa escura de 140 px e formulário a toda a largura */
   .pagina-login {
@@ -160,6 +165,10 @@
     justify-content: flex-start;
   }
 
+  .acao-movel {
+    display: inline-flex;
+  }
+
   .cabecalho-pagina h1 {
     font-size: 24px;
     line-height: 32px;
@@ -247,8 +256,12 @@
   }
 
   .historico-linha {
-    grid-template-columns: 48px 28px minmax(0, 1fr);
+    grid-template-columns: 78px 28px minmax(0, 1fr);
     gap: 8px;
+  }
+
+  .historico-data .forte {
+    font-size: 12px;
   }
 
   .historico-tile {
