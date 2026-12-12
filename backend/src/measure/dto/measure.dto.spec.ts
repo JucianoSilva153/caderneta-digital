@@ -4,6 +4,7 @@ import { validateSync } from 'class-validator';
 import { describe, expect, it } from 'vitest';
 import { MeasureState } from '../../../generated/prisma/enums.js';
 import { CreateMeasureDto } from './create-measure.dto.js';
+import { FindMeasuresQueryDto } from './find-measures-query.dto.js';
 import { UpdateMeasureDto } from './update-measure.dto.js';
 
 describe('Measure DTOs', () => {
@@ -44,5 +45,26 @@ describe('Measure DTOs', () => {
     expect(updateDto.reason).toBe('Cumprida');
     expect(validateSync(updateDto)).toHaveLength(0);
     expect(validateSync(invalidUpdate)).not.toHaveLength(0);
+  });
+
+  it('validates measure filters', () => {
+    const valid = plainToInstance(FindMeasuresQueryDto, {
+      page: '2',
+      limit: '50',
+      studentId: 'c0a80101-0000-4000-8000-000000000001',
+      incidentId: 'c0a80101-0000-4000-8000-000000000002',
+      state: MeasureState.PENDING,
+    });
+    const invalid = plainToInstance(FindMeasuresQueryDto, {
+      page: '0',
+      limit: '101',
+      studentId: 'invalid',
+      state: 'INVALID',
+    });
+
+    expect(valid.page).toBe(2);
+    expect(valid.limit).toBe(50);
+    expect(validateSync(valid)).toHaveLength(0);
+    expect(validateSync(invalid)).not.toHaveLength(0);
   });
 });

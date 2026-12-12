@@ -1,10 +1,8 @@
 import {
   Body,
   Controller,
-  DefaultValuePipe,
   Get,
   Param,
-  ParseIntPipe,
   ParseUUIDPipe,
   Patch,
   Post,
@@ -14,6 +12,7 @@ import {
 import type { AuthTokenPayload } from '../security/jwt/guards/auth-token-payload.js';
 import { Profile } from '../security/jwt/decorators/profiles.decorator.js';
 import { CreateMeasureDto } from './dto/create-measure.dto.js';
+import { FindMeasuresQueryDto } from './dto/find-measures-query.dto.js';
 import { UpdateMeasureDto } from './dto/update-measure.dto.js';
 import { MeasureService } from './measure.service.js';
 import { UserType } from '../../generated/prisma/enums.js';
@@ -38,11 +37,8 @@ export class MeasureController {
 
   @Get()
   @Profile(UserType.ADMIN, UserType.COORDINATOR, UserType.EMPLOYEE)
-  listAllMeasures(
-    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
-    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
-  ) {
-    return this.measureService.getAllMeasures(page, limit);
+  listMeasures(@Query() query: FindMeasuresQueryDto) {
+    return this.measureService.getMeasures(query);
   }
 
   @Get(':id')
