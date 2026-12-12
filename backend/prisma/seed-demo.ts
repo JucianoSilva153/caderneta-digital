@@ -7,6 +7,7 @@ import {
   IncidentRole,
   IncidentSeverity,
   IncidentStatus,
+  MeasureState,
   PrismaClient,
   UserType,
   WitnessBond,
@@ -43,6 +44,15 @@ const ids = {
   witnesses: {
     first: 'f1000000-0000-4000-8000-000000000001',
     second: 'f1000000-0000-4000-8000-000000000002',
+  },
+  measures: {
+    overdue: 'f2000000-0000-4000-8000-000000000001',
+    fulfilled: 'f2000000-0000-4000-8000-000000000002',
+  },
+  measureAudits: {
+    overdueCreated: 'f3000000-0000-4000-8000-000000000001',
+    fulfilledCreated: 'f3000000-0000-4000-8000-000000000002',
+    fulfilledCompleted: 'f3000000-0000-4000-8000-000000000003',
   },
 } as const;
 
@@ -402,6 +412,107 @@ async function main() {
       }
     }
 
+    const measureData = [
+      {
+        id: ids.measures.overdue,
+        incidentId: ids.incidents.first,
+        processNumber: '20260001',
+        description: 'Acompanhamento pedagógico individual',
+        observation: 'Agendar conversa com a coordenação.',
+        state: MeasureState.PENDING,
+        date: daysAgo(5),
+        dueDate: daysAgo(1),
+        dateOfFulfillment: null,
+        registeredByEmail: 'coordenador.demo@caderneta.test',
+        audits: [
+          {
+            id: ids.measureAudits.overdueCreated,
+            previousState: null,
+            newState: MeasureState.PENDING,
+            changedAt: daysAgo(5),
+            reason: null,
+          },
+        ],
+      },
+      {
+        id: ids.measures.fulfilled,
+        incidentId: ids.incidents.first,
+        processNumber: '20260002',
+        description: 'Tarefa de reflexão orientada',
+        observation: 'Atividade concluída.',
+        state: MeasureState.FULFILLED,
+        date: daysAgo(8),
+        dueDate: daysAgo(3),
+        dateOfFulfillment: daysAgo(2),
+        registeredByEmail: 'coordenador.demo@caderneta.test',
+        audits: [
+          {
+            id: ids.measureAudits.fulfilledCreated,
+            previousState: null,
+            newState: MeasureState.PENDING,
+            changedAt: daysAgo(8),
+            reason: null,
+          },
+          {
+            id: ids.measureAudits.fulfilledCompleted,
+            previousState: MeasureState.PENDING,
+            newState: MeasureState.FULFILLED,
+            changedAt: daysAgo(2),
+            reason: 'Cumprida pelo aluno.',
+          },
+        ],
+      },
+    ];
+
+    for (const measureDataItem of measureData) {
+      const { processNumber, registeredByEmail, audits, ...measureFields } =
+        measureDataItem;
+      const student = await prisma.student.findUniqueOrThrow({
+        where: { processNumber },
+        select: { id: true },
+      });
+      const registeredBy = userIds.get(registeredByEmail);
+
+      if (!registeredBy) {
+        throw new Error(
+          `Utilizador de demonstração não encontrado: ${registeredByEmail}`,
+        );
+      }
+
+      const measure = await prisma.measure.upsert({
+        where: { id: measureFields.id },
+        update: {
+          ...measureFields,
+          studentId: student.id,
+          registeredBy,
+        },
+        create: {
+          ...measureFields,
+          studentId: student.id,
+          registeredBy,
+        },
+      });
+
+      for (const audit of audits) {
+        await prisma.measureAudit.upsert({
+          where: { id: audit.id },
+          update: {
+            measureId: measure.id,
+            actorId: registeredBy,
+            previousState: audit.previousState,
+            newState: audit.newState,
+            changedAt: audit.changedAt,
+            reason: audit.reason,
+          },
+          create: {
+            ...audit,
+            measureId: measure.id,
+            actorId: registeredBy,
+          },
+        });
+      }
+    }
+
     console.log('Seed de demonstração concluído.');
     console.log('Contas de demonstração (palavra-passe: demo12345):');
     for (const user of demoUsers) {
@@ -415,6 +526,9 @@ async function main() {
     );
     console.log(
       'As testemunhas são semeadas separadamente da associação de alunos.',
+    );
+    console.log(
+      'Incluídas medidas pendentes/atrasadas, cumpridas e respetivo histórico.',
     );
   } finally {
     await prisma.$disconnect();
