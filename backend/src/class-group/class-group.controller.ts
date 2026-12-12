@@ -7,6 +7,8 @@ import {
   Param,
   Delete,
   ParseUUIDPipe,
+  Query,
+  DefaultValuePipe,
 } from '@nestjs/common';
 import { ClassService } from './class-group.service.js';
 import { CreateClassDto } from './dto/create-class-group.dto.js';
@@ -26,8 +28,11 @@ export class ClassController {
 
   @Get()
   @Profile(UserType.ADMIN, UserType.COORDINATOR)
-  listAllClasses() {
-    return this.classService.getAllClasses();
+  listAllClasses(
+    @Query('page', new DefaultValuePipe(1)) page: number,
+    @Query('limit', new DefaultValuePipe(10)) limit: number,
+  ) {
+    return this.classService.getAllClasses(page, limit);
   }
 
   @Patch(':id')
