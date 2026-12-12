@@ -1,10 +1,16 @@
-/*
-  Warnings:
+-- Migração segura: preserva os dados de `birthYear` em `birthDate`.
+-- A versão anterior fazia DROP + ADD NOT NULL e falhava em bases com alunos.
+-- Um ano com quatro dígitos passa a 1 de Janeiro desse ano.
 
-  - You are about to drop the column `birthYear` on the `Student` table. All the data in the column will be lost.
-  - Added the required column `birthDate` to the `Student` table without a default value. This is not possible if the table is not empty.
+ALTER TABLE "Student" ADD COLUMN "birthDate" TEXT;
 
-*/
--- AlterTable
-ALTER TABLE "Student" DROP COLUMN "birthYear",
-ADD COLUMN     "birthDate" TEXT NOT NULL;
+UPDATE "Student"
+SET "birthDate" = CASE
+  WHEN "birthYear" ~ '^[0-9]{4}$' THEN "birthYear" || '-01-01'
+  ELSE "birthYear"
+END
+WHERE "birthDate" IS NULL;
+
+ALTER TABLE "Student" ALTER COLUMN "birthDate" SET NOT NULL;
+
+ALTER TABLE "Student" DROP COLUMN "birthYear";
