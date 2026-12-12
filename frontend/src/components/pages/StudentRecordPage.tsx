@@ -1,8 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import PageContainer from '../layout/PageContainer.tsx';
 import Icone from '../ui/Icone.tsx';
 import { classeChip } from '../ui/estado.ts';
-import { ALUNOS, HISTORICO_ALUNO, MEDIDAS_ALUNO } from '../features/dados/ficticios.ts';
+import { obterAluno } from '../features/api/alunosApi.ts';
+import { listarOcorrencias } from '../features/api/ocorrenciasApi.ts';
+import { listarTurmas } from '../features/api/turmasApi.ts';
+import {
+  NOMES_ESTADO,
+  NOMES_GRAVIDADE,
+  iniciais,
+  type Aluno,
+  type Ocorrencia,
+  type Turma,
+} from '../features/api/tipos.ts';
+import { ErroApi } from '../features/auth/authApi.ts';
 
 type Props = {
   alunoId?: string;
@@ -11,27 +22,114 @@ type Props = {
 const ABAS = [
   ['all', 'Tudo'],
   ['ocorrencias', 'Ocorrências'],
-  ['contactos', 'Contactos'],
-  ['reunioes', 'Reuniões'],
 ] as const;
+
+function formatarData(dataIso: string): string {
+  const data = new Date(dataIso);
+  return Number.isNaN(data.getTime()) ? '—' : data.toLocaleDateString('pt-PT');
+}
+
+function formatarHora(dataIso: string): string {
+  const data = new Date(dataIso);
+  if (Number.isNaN(data.getTime())) return '';
+  return data.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+}
+
+function resumir(texto: string, limite = 80): string {
+  return texto.length > limite ? `${texto.slice(0, limite).trimEnd()}…` : texto;
+}
 
 export default function StudentRecordPage({ alunoId }: Props) {
   const [filtro, setFiltro] = useState<(typeof ABAS)[number][0]>('all');
   const [mensagem, setMensagem] = useState<string | null>(null);
+  const [aluno, setAluno] = useState<Aluno | null>(null);
+  const [turmas, setTurmas] = useState<Turma[]>([]);
+  const [ocorrencias, setOcorrencias] = useState<Ocorrencia[]>([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState<string | null>(null);
   const tituloRef = useRef<HTMLHeadingElement>(null);
-
-  const aluno = ALUNOS.find((item) => String(item.id) === alunoId);
 
   useEffect(() => {
     tituloRef.current?.focus();
+  }, [alunoId, carregando]);
+
+  useEffect(() => {
+    let ativo = true;
+
+    async function carregar() {
+      if (!alunoId) {
+        setErro('Aluno não encontrado.');
+        setCarregando(false);
+        return;
+      }
+
+      setCarregando(true);
+      setErro(null);
+
+      try {
+        const dados = await obterAluno(alunoId);
+        if (!ativo) return;
+        setAluno(dados);
+      } catch (falha) {
+        if (!ativo) return;
+        setAluno(null);
+        setErro(
+          falha instanceof ErroApi && falha.estado === 404
+            ? 'Aluno não encontrado.'
+            : falha instanceof ErroApi
+              ? falha.message
+              : 'Não foi possível carregar a ficha do aluno.',
+        );
+        setCarregando(false);
+        return;
+      }
+
+      const [turmasOuErro, ocorrenciasOuErro] = await Promise.allSettled([
+        listarTurmas(),
+        listarOcorrencias({ studentId: alunoId }),
+      ]);
+
+      if (!ativo) return;
+
+      if (turmasOuErro.status === 'fulfilled') setTurmas(turmasOuErro.value.data);
+      if (ocorrenciasOuErro.status === 'fulfilled') setOcorrencias(ocorrenciasOuErro.value);
+
+      setCarregando(false);
+    }
+
+    void carregar();
+
+    return () => {
+      ativo = false;
+    };
   }, [alunoId]);
+
+  const turma = useMemo(
+    () => turmas.find((item) => item.id === aluno?.classId),
+    [turmas, aluno],
+  );
+
+  const itens = useMemo(
+    () => (filtro === 'ocorrencias' ? ocorrencias : ocorrencias),
+    [ocorrencias, filtro],
+  );
+
+  if (carregando) {
+    return (
+      <PageContainer etiqueta="M3 · ALUNOS" titulo="A carregar ficha do aluno…">
+        <p role="status" className="texto-secundario">
+          A obter os dados da API…
+        </p>
+      </PageContainer>
+    );
+  }
 
   if (!aluno) {
     return (
       <PageContainer
         etiqueta="M3 · ALUNOS"
         titulo="Aluno não encontrado"
-        subtitulo="O processo indicado não existe na listagem de demonstração."
+        subtitulo={erro ?? 'O processo indicado não existe.'}
       >
         <p>
           <a className="ligacao-acao" href="#/alunos">
@@ -43,14 +141,10 @@ export default function StudentRecordPage({ alunoId }: Props) {
     );
   }
 
-  const itens = HISTORICO_ALUNO.filter((item) => filtro === 'all' || item.cat === filtro);
-  const iniciais = aluno.nome
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((parte) => parte.charAt(0))
-    .join('');
-  const codigo = `ALU-${aluno.turma.replace(/[^0-9A-Za-z]/g, '')}`;
+  const encarregado = aluno.parents?.[0];
+  const emAcompanhamento = ocorrencias.some((item) => item.status === 'PENDING');
+  const estadoAluno = emAcompanhamento ? 'Em acompanhamento' : 'Regular';
+  const codigo = `ALU-${(turma?.name ?? 'SEM-TURMA').replace(/[^0-9A-Za-z]/g, '')}`;
 
   return (
     <main className="conteudo-principal" id="conteudo" aria-labelledby="titulo-aluno">
@@ -62,10 +156,10 @@ export default function StudentRecordPage({ alunoId }: Props) {
         <span aria-hidden="true">/</span>
         <span>Alunos</span>
         <span aria-hidden="true">/</span>
-        <strong>{aluno.nome.split(' ').slice(0, 2).join(' ')}</strong>
+        <strong>{aluno.name.split(' ').slice(0, 2).join(' ')}</strong>
         <span className="migalhas-meta">
-          <span className="chip chip-sucesso">Matrícula regular</span>
-          <span className="etiqueta-mono">ANO 2026/27</span>
+          <span className={classeChip(estadoAluno)}>{estadoAluno}</span>
+          <span className="etiqueta-mono">{turma?.academicYear ?? 'ANO LETIVO'}</span>
         </span>
       </div>
 
@@ -75,28 +169,34 @@ export default function StudentRecordPage({ alunoId }: Props) {
         </p>
       )}
 
+      {erro && (
+        <p className="aviso-accoes" role="alert">
+          {erro}
+        </p>
+      )}
+
       <section className="cartao identidade-aluno" aria-labelledby="titulo-aluno">
         <div className="identidade-aluno-principal">
           <span className="avatar avatar-grande" aria-hidden="true">
-            {iniciais}
+            {iniciais(aluno.name)}
           </span>
           <div className="identidade-aluno-texto">
             <div className="identidade-aluno-nome">
               <h1 id="titulo-aluno" ref={tituloRef} tabIndex={-1}>
-                {aluno.nome}
+                {aluno.name}
               </h1>
               <span className="etiqueta-mono">{codigo}</span>
             </div>
             <p className="identidade-aluno-meta">
-              <strong>Turma {aluno.turma}</strong>
+              <strong>{turma ? `Turma ${turma.name}` : 'Sem turma atribuída'}</strong>
               <span aria-hidden="true">·</span>
-              <span>Turno da manhã</span>
+              <span>{turma?.shift.name ?? 'Turno não disponível'}</span>
               <span aria-hidden="true">·</span>
-              <span className="mono">N.º {aluno.proc}</span>
+              <span className="mono">N.º {aluno.processNumber}</span>
             </p>
             <p className="texto-secundario pequeno linha-com-icone">
-              <Icone nome="alunos" tamanho={16} />
-              Encarregado: <strong>{aluno.enc}</strong> (dados fictícios)
+              <Icone nome="calendario" tamanho={16} />
+              Data de nascimento: <strong>{formatarData(aluno.birthDate)}</strong>
             </p>
           </div>
         </div>
@@ -110,7 +210,10 @@ export default function StudentRecordPage({ alunoId }: Props) {
             <Icone nome="imprimir" tamanho={18} />
             Imprimir histórico
           </button>
-          <a className="botao-acao botao-acao-primario" href="#/ocorrencias/nova">
+          <a
+            className="botao-acao botao-acao-primario"
+            href={`#/ocorrencias/nova?aluno=${encodeURIComponent(aluno.id)}`}
+          >
             <Icone nome="add" tamanho={18} />
             Registar ocorrência
           </a>
@@ -122,7 +225,7 @@ export default function StudentRecordPage({ alunoId }: Props) {
           <div className="cartao-cabecalho">
             <div className="linha-com-icone">
               <h2 id="historico-aluno">Histórico</h2>
-              <span className="contador">{HISTORICO_ALUNO.length}</span>
+              <span className="contador">{ocorrencias.length}</span>
             </div>
 
             <div className="segmentado" role="group" aria-label="Filtrar histórico">
@@ -142,33 +245,52 @@ export default function StudentRecordPage({ alunoId }: Props) {
           {itens.length === 0 ? (
             <div className="estado-vazio compacto">
               <Icone nome="pesquisar" tamanho={26} />
-              <p>Não existem registos nesta categoria para este aluno.</p>
+              <p>Este aluno ainda não tem ocorrências registadas.</p>
             </div>
           ) : (
             <ul className="historico">
-              {itens.map((item) => (
-                <li key={`${item.data}-${item.titulo}`} className="historico-linha">
+              {itens.map((ocorrencia) => (
+                <li key={ocorrencia.id} className="historico-linha">
                   <div className="historico-data">
-                    <span className="mono forte">{item.data}</span>
-                    <span className="mono pequeno texto-secundario">{item.hora}</span>
+                    <span className="mono forte">{formatarData(ocorrencia.date)}</span>
+                    <span className="mono pequeno texto-secundario">
+                      {formatarHora(ocorrencia.date)}
+                    </span>
                   </div>
 
-                  <span className={`historico-tile tile-${item.tom}`} aria-hidden="true">
-                    <Icone nome={item.icone} tamanho={17} />
+                  <span className="historico-tile tile-destaque" aria-hidden="true">
+                    <Icone nome="forum" tamanho={17} />
                   </span>
 
                   <div className="historico-conteudo">
                     <div className="historico-topo">
                       <div>
                         <p className="historico-titulo">
-                          <strong>{item.titulo}</strong>
-                          <span className="mono pequeno texto-secundario">{item.ref}</span>
+                          <strong>{resumir(ocorrencia.description)}</strong>
+                          <span className="mono pequeno texto-secundario">
+                            #{ocorrencia.id.slice(0, 8)}
+                          </span>
                         </p>
-                        <p className="texto-secundario pequeno">{item.texto}</p>
-                        <p className="texto-secundario mini">{item.meta}</p>
+                        <p className="texto-secundario pequeno">{ocorrencia.description}</p>
+                        <p className="texto-secundario mini">
+                          {ocorrencia.local} · Gravidade{' '}
+                          {NOMES_GRAVIDADE[ocorrencia.severity]} ·{' '}
+                          {ocorrencia.registeredByUser.name}
+                        </p>
                       </div>
-                      <span className={classeChip(item.estado)}>{item.estado}</span>
+                      <span className={classeChip(NOMES_ESTADO[ocorrencia.status])}>
+                        {NOMES_ESTADO[ocorrencia.status]}
+                      </span>
                     </div>
+                    <p className="texto-secundario pequeno">
+                      <a
+                        className="ligacao-acao"
+                        href={`#/ocorrencias/${encodeURIComponent(ocorrencia.id)}`}
+                      >
+                        Abrir ocorrência
+                        <Icone nome="abrir" tamanho={14} />
+                      </a>
+                    </p>
                   </div>
                 </li>
               ))}
@@ -181,22 +303,14 @@ export default function StudentRecordPage({ alunoId }: Props) {
             <div className="cartao-cabecalho">
               <div className="linha-com-icone">
                 <h2 id="medidas-aluno">Medidas</h2>
-                <span className="contador">{MEDIDAS_ALUNO.length}</span>
+                <span className="contador">0</span>
               </div>
               <span className="etiqueta-seccao">Pedagógicas</span>
             </div>
 
-            <ul className="lista-medidas">
-              {MEDIDAS_ALUNO.map((medida) => (
-                <li key={medida.titulo}>
-                  <div className="linha-entre">
-                    <strong>{medida.titulo}</strong>
-                    <span className={classeChip(medida.estado)}>{medida.estado}</span>
-                  </div>
-                  <span className="texto-secundario pequeno">{medida.detalhe}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="estado-vazio compacto">
+              <p>A gestão de medidas ainda não tem endpoint na API.</p>
+            </div>
           </section>
 
           <section className="cartao" aria-labelledby="encarregado-aluno">
@@ -205,44 +319,42 @@ export default function StudentRecordPage({ alunoId }: Props) {
               <span className="etiqueta-seccao">Família</span>
             </div>
 
-            <div className="linha-entre">
-              <div>
-                <strong className="texto-forte">{aluno.enc}</strong>
-                <span className="texto-secundario pequeno bloco">
-                  Grau de parentesco: <strong>Mãe</strong>
-                </span>
-              </div>
-              <span className="avatar avatar-pequeno" aria-hidden="true">
-                <Icone nome="pessoa" tamanho={18} />
-              </span>
-            </div>
+            {encarregado ? (
+              <>
+                <div className="linha-entre">
+                  <div>
+                    <strong className="texto-forte">{encarregado.name}</strong>
+                    <span className="texto-secundario pequeno bloco">
+                      Grau de parentesco: <strong>{encarregado.relationship}</strong>
+                    </span>
+                  </div>
+                  <span className="avatar avatar-pequeno" aria-hidden="true">
+                    <Icone nome="pessoa" tamanho={18} />
+                  </span>
+                </div>
 
-            <div className="bloco-contacto">
-              <div className="linha-entre">
-                <span className="texto-secundario pequeno linha-com-icone">
-                  <Icone nome="telefone" tamanho={15} />
-                  Telefone
-                </span>
-                <span className="mono pequeno">{aluno.tel}</span>
-              </div>
-              <div className="linha-entre">
-                <span className="texto-secundario pequeno linha-com-icone">
-                  <Icone nome="email" tamanho={15} />
-                  E-mail
-                </span>
-                <span className="pequeno truncar">{aluno.email}</span>
-              </div>
-            </div>
-
-            <p className="texto-secundario pequeno linha-com-ponto">
-              <span className="ponto-estado ponto-amarelo" aria-hidden="true" />2 contactos registados
-              neste período letivo
-            </p>
+                <div className="bloco-contacto">
+                  <div className="linha-entre">
+                    <span className="texto-secundario pequeno linha-com-icone">
+                      <Icone nome="telefone" tamanho={15} />
+                      Telefone
+                    </span>
+                    <span className="mono pequeno">{encarregado.phone}</span>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <p className="texto-secundario pequeno">
+                Sem encarregado de educação registado para este aluno.
+              </p>
+            )}
 
             <button
               type="button"
               className="botao-acao botao-acao-secundario largura-total"
-              onClick={() => setMensagem('Contacto registado localmente (demonstração).')}
+              onClick={() =>
+                setMensagem('O registo de contactos será ligado quando o módulo existir na API.')
+              }
             >
               <Icone nome="telefone" tamanho={18} />
               Registar contacto

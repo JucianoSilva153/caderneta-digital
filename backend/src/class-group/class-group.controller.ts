@@ -7,6 +7,7 @@ import {
   Param,
   Delete,
   ParseUUIDPipe,
+  ParseIntPipe,
   Query,
   DefaultValuePipe,
 } from '@nestjs/common';
@@ -29,8 +30,8 @@ export class ClassController {
   @Get()
   @Profile(UserType.ADMIN, UserType.COORDINATOR)
   listAllClasses(
-    @Query('page', new DefaultValuePipe(1)) page: number,
-    @Query('limit', new DefaultValuePipe(10)) limit: number,
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
   ) {
     return this.classService.getAllClasses(page, limit);
   }

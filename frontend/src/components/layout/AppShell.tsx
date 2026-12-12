@@ -178,14 +178,16 @@ export default function AppShell({ pagina, utilizador, aoTerminarSessao, childre
             </div>
 
             <div className="barra-topo-acoes">
+              {pagina === 'ocorrencias' && (
               <a className="botao-acao botao-acao-primario" href="#/ocorrencias/nova">
                 <Icone nome="add" tamanho={18} />
                 <span>Nova ocorrência</span>
               </a>
-              <span className="avatar" aria-hidden="true">
-                {iniciais(utilizador.name)}
-              </span>
-            </div>
+        )}
+  <span className="avatar" aria-hidden="true">
+    {iniciais(utilizador.name)}
+  </span>
+</div>  
           </header>
 
           {children}

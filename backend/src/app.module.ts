@@ -9,6 +9,8 @@ import { ClassModule } from './class-group/class-group.module.js';
 import { GradeModule } from './grade/grade.module.js';
 import { CourseModule } from './course/course.module.js';
 import { ShiftModule } from './shift/shift.module.js';
+import { IncidentModule } from './incident/incident.module.js';
+import { MeasureModule } from './measure/measure.module.js';
 
 @Module({
   controllers: [AppController],
@@ -22,6 +24,8 @@ import { ShiftModule } from './shift/shift.module.js';
     GradeModule,
     CourseModule,
     ShiftModule,
+    IncidentModule,
+    MeasureModule,
   ],
 })
 export class AppModule {}
