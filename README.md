@@ -23,8 +23,8 @@ individual de cada aluno.
 
 ## Links
 
-- **Repositório:** (preencher após criar no GitHub)
-- **Quadro Kanban (GitHub Projects):** (preencher após criar)
+- **Repositório:** https://github.com/JucianoSilva153/caderneta-digital
+- **Quadro Kanban (GitHub Projects):** https://github.com/users/JucianoSilva153/projects/4
 - **Aplicação publicada:** ainda não publicada
 
 ## Stack
@@ -91,6 +91,24 @@ O ecrã **Entrar** envia `POST /api/auth/login` e guarda o token JWT; ao reabrir
 aplicação, valida a sessão com `GET /api/auth/profile`. O Vite reencaminha `/api` para
 `http://localhost:3000` (ver `frontend/vite.config.ts`). Para apontar para outra API,
 copiar `frontend/.env.example` para `.env` e definir `VITE_API_URL`.
+
+Depois de entrar, a aplicação mostra o ecrã **Ocorrências** em **dados fictícios**: a lista,
+os filtros, o registo e a anulação funcionam em memória (`frontend/src/components/features/
+incidents/dadosFicticios.ts`) e recarregar repõe o estado inicial. A API do Módulo 3 (issue
+#47) ainda não existe, por isso o ecrã não lê nem escreve no servidor.
+
+### API
+
+A API implementada é a de autenticação:
+
+| Rota | Métodos | Acesso |
+|---|---|---|
+| `GET /api/health` | GET | público |
+| `POST /api/auth/login` | POST | público |
+| `GET /api/auth/profile` | GET | `Authorization: Bearer <token>` |
+
+Perfis: `ADMIN`, `COORDINATOR` e `EMPLOYEE`. O controlo por perfil está nas rotas
+protegidas por `JwtAuthGuard` e `RolesGuard`.
 
 ## Documentação
 
