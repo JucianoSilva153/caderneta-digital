@@ -57,7 +57,7 @@ export class ShiftService {
 
     const skip = (page - 1) * limit;
     const [shifts, total] = await Promise.all([
-      await this.prisma.shift.findMany({
+      this.prisma.shift.findMany({
         skip,
         take: limit,
         orderBy: { name: 'asc' },
