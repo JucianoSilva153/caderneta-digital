@@ -20,12 +20,23 @@ type OpcoesPedido = {
 };
 
 function lerToken(): string | null {
+  let conteudoSessao: string | null;
+
   try {
-    const bruto = window.localStorage.getItem(CHAVE_SESSAO);
-    if (!bruto) return null;
-    const dados = JSON.parse(bruto) as { token?: unknown };
+    conteudoSessao = window.localStorage.getItem(CHAVE_SESSAO);
+  } catch {
+    // Armazenamento indisponível (ex.: navegação privada): não há token.
+    return null;
+  }
+
+  if (!conteudoSessao) return null;
+
+  try {
+    const dados = JSON.parse(conteudoSessao) as { token?: unknown };
     return typeof dados.token === 'string' ? dados.token : null;
   } catch {
+    // Sessão guardada com JSON inválido: descarta-a para o utilizador voltar a entrar.
+    limparSessao();
     return null;
   }
 }

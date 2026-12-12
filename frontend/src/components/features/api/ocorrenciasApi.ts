@@ -41,7 +41,7 @@ export function criarOcorrencia(dados: DadosNovaOcorrencia): Promise<Ocorrencia>
 export function associarAluno(
   ocorrenciaId: string,
   studentId: string,
-  role: PapelAluno = 'SUSPECT',
+  role: PapelAluno,
 ) {
   return pedidoApi(`/incident/${encodeURIComponent(ocorrenciaId)}/students`, {
     method: 'POST',

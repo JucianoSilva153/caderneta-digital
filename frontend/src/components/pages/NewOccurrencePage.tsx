@@ -104,17 +104,17 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
     setMensagem(null);
 
     try {
-      const criada = await criarOcorrencia({
+      const ocorrenciaCriada = await criarOcorrencia({
         description: descricao.trim(),
         local,
         severity: gravidade,
         date: new Date().toISOString(),
       });
 
-      await associarAluno(criada.id, alunoSelecionado.id, papel);
+      await associarAluno(ocorrenciaCriada.id, alunoSelecionado.id, papel);
 
       setMensagem('Ocorrência gravada na base de dados. A abrir o registo…');
-      window.location.hash = `/ocorrencias/${encodeURIComponent(criada.id)}`;
+      window.location.hash = `/ocorrencias/${encodeURIComponent(ocorrenciaCriada.id)}`;
     } catch (falha) {
       setErro(
         falha instanceof ErroApi ? falha.message : 'Não foi possível guardar a ocorrência.',
@@ -375,9 +375,6 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
                 </span>
                 <div>
                   <strong>Medidas disciplinares</strong>
-                  <p>
-                    A aplicação de medidas será ligada quando esse módulo existir na API.
-                  </p>
                 </div>
               </li>
             </ol>
