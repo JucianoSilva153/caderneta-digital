@@ -2,60 +2,154 @@ import { useEffect, useMemo, useState } from 'react';
 import PageContainer from '../layout/PageContainer.tsx';
 import Icone from '../ui/Icone.tsx';
 import { classeChip } from '../ui/estado.ts';
-import { ALUNOS, TURMAS } from '../features/dados/ficticios.ts';
+import { listarAlunos } from '../features/api/alunosApi.ts';
+import { listarTurmas } from '../features/api/turmasApi.ts';
+import { listarOcorrencias } from '../features/api/ocorrenciasApi.ts';
+import { iniciais, type Aluno, type Ocorrencia, type Turma } from '../features/api/tipos.ts';
+import { ErroApi } from '../features/auth/authApi.ts';
 
 type Props = {
   turmaInicial?: string;
 };
 
+function formatarData(dataIso: string): string {
+  const data = new Date(dataIso);
+  return Number.isNaN(data.getTime()) ? '—' : data.toLocaleDateString('pt-PT');
+}
+
 export default function StudentsPage({ turmaInicial }: Props) {
   const [pesquisa, setPesquisa] = useState('');
   const [turma, setTurma] = useState(turmaInicial ?? '');
   const [estado, setEstado] = useState('');
-  const [turno, setTurno] = useState('manhã');
   const [mensagem, setMensagem] = useState<string | null>(null);
+  const [alunos, setAlunos] = useState<Aluno[]>([]);
+  const [turmas, setTurmas] = useState<Turma[]>([]);
+  const [ocorrencias, setOcorrencias] = useState<Ocorrencia[]>([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
     setTurma(turmaInicial ?? '');
   }, [turmaInicial]);
 
+  useEffect(() => {
+    let ativo = true;
+
+    async function carregar() {
+      setCarregando(true);
+      setErro(null);
+
+      try {
+        const respostaAlunos = await listarAlunos({ limit: 100 });
+        if (!ativo) return;
+        setAlunos(respostaAlunos.data);
+      } catch (falha) {
+        if (!ativo) return;
+        setErro(
+          falha instanceof ErroApi
+            ? falha.message
+            : 'Não foi possível carregar a lista de alunos.',
+        );
+        setCarregando(false);
+        return;
+      }
+
+      const [turmasOuErro, ocorrenciasOuErro] = await Promise.allSettled([
+        listarTurmas(),
+        listarOcorrencias(),
+      ]);
+
+      if (!ativo) return;
+
+      if (turmasOuErro.status === 'fulfilled') setTurmas(turmasOuErro.value.data);
+      if (ocorrenciasOuErro.status === 'fulfilled') setOcorrencias(ocorrenciasOuErro.value);
+
+      setCarregando(false);
+    }
+
+    void carregar();
+
+    return () => {
+      ativo = false;
+    };
+  }, []);
+
+  const turmasPorId = useMemo(() => {
+    const mapa = new Map<string, Turma>();
+    turmas.forEach((item) => mapa.set(item.id, item));
+    return mapa;
+  }, [turmas]);
+
+  const resumoPorAluno = useMemo(() => {
+    const mapa = new Map<string, { total: number; ativas: number; ultima?: string }>();
+
+    for (const ocorrencia of ocorrencias) {
+      for (const vinculo of ocorrencia.incidentStudents) {
+        const atual = mapa.get(vinculo.studentId) ?? { total: 0, ativas: 0 };
+        atual.total += 1;
+        if (ocorrencia.status === 'PENDING') atual.ativas += 1;
+
+        if (!atual.ultima || new Date(ocorrencia.date) > new Date(atual.ultima)) {
+          atual.ultima = ocorrencia.date;
+        }
+
+        mapa.set(vinculo.studentId, atual);
+      }
+    }
+
+    return mapa;
+  }, [ocorrencias]);
+
   const lista = useMemo(() => {
     const termo = pesquisa.trim().toLowerCase();
 
-    return ALUNOS.filter((aluno) => {
+    return alunos.filter((aluno) => {
+      const turmaDoAluno = turmasPorId.get(aluno.classId);
+      const resumo = resumoPorAluno.get(aluno.id);
+      const estadoAluno = resumo && resumo.ativas > 0 ? 'Em acompanhamento' : 'Regular';
+
       const correspondeAoTermo =
         !termo ||
-        `${aluno.nome} ${aluno.proc} ${aluno.turma} ${aluno.curso}`.toLowerCase().includes(termo);
+        `${aluno.name} ${aluno.processNumber} ${turmaDoAluno?.name ?? ''} ${
+          turmaDoAluno?.grade.name ?? ''
+        }`
+          .toLowerCase()
+          .includes(termo);
 
       return (
         correspondeAoTermo &&
-        (!turma || aluno.turma === turma) &&
-        (!estado || aluno.estado === estado) &&
-        turno === 'manhã'
+        (!turma || aluno.classId === turma) &&
+        (!estado || estadoAluno === estado)
       );
     });
-  }, [pesquisa, turma, estado, turno]);
+  }, [alunos, pesquisa, turma, estado, turmasPorId, resumoPorAluno]);
 
   function limparFiltros() {
     setPesquisa('');
     setTurma('');
     setEstado('');
-    setTurno('manhã');
   }
+
+  const emAcompanhamento = useMemo(
+    () => alunos.filter((aluno) => (resumoPorAluno.get(aluno.id)?.ativas ?? 0) > 0).length,
+    [alunos, resumoPorAluno],
+  );
 
   return (
     <PageContainer
       etiqueta="M3 · ALUNOS"
       titulo="Alunos"
-      subtitulo="Registo de alunos matriculados no turno da manhã e acompanhamento disciplinar. Todos os dados apresentados são fictícios."
+      subtitulo="Registo de alunos matriculados e acompanhamento disciplinar, com dados da base de dados da escola."
       acoes={
         <div className="acoes-cabecalho">
-          <span className="chip chip-neutro">Total: 148 alunos</span>
-          <span className="chip chip-erro">3 com ocorrências ativas</span>
+          <span className="chip chip-neutro">Total: {alunos.length} alunos</span>
+          <span className="chip chip-erro">{emAcompanhamento} com ocorrências ativas</span>
           <button
             type="button"
             className="botao-acao botao-acao-secundario"
-            onClick={() => setMensagem('Exportação da listagem será ligada à API na próxima sprint.')}
+            onClick={() =>
+              setMensagem('A exportação da listagem será ligada numa próxima iteração.')
+            }
           >
             <Icone nome="descarregar" tamanho={18} />
             Exportar listagem
@@ -66,6 +160,12 @@ export default function StudentsPage({ turmaInicial }: Props) {
       {mensagem && (
         <p className="aviso-accoes" role="status">
           {mensagem}
+        </p>
+      )}
+
+      {erro && (
+        <p className="aviso-accoes" role="alert">
+          {erro}
         </p>
       )}
 
@@ -88,9 +188,9 @@ export default function StudentsPage({ turmaInicial }: Props) {
           <label htmlFor="alunos-turma">Turma</label>
           <select id="alunos-turma" value={turma} onChange={(evento) => setTurma(evento.target.value)}>
             <option value="">Todas as turmas</option>
-            {TURMAS.map((item) => (
-              <option key={item.id} value={item.nome}>
-                {item.nome}
+            {turmas.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
               </option>
             ))}
           </select>
@@ -102,16 +202,6 @@ export default function StudentsPage({ turmaInicial }: Props) {
             <option value="">Todos</option>
             <option value="Regular">Regular</option>
             <option value="Em acompanhamento">Em acompanhamento</option>
-            <option value="Advertência">Advertência</option>
-            <option value="Medida em atraso">Medida em atraso</option>
-          </select>
-        </div>
-
-        <div className="filtro-campo">
-          <label htmlFor="alunos-turno">Turno</label>
-          <select id="alunos-turno" value={turno} onChange={(evento) => setTurno(evento.target.value)}>
-            <option value="manhã">Turno da manhã</option>
-            <option value="tarde">Turno da tarde</option>
           </select>
         </div>
 
@@ -124,7 +214,9 @@ export default function StudentsPage({ turmaInicial }: Props) {
       <section className="cartao cartao-tabela" aria-labelledby="tabela-alunos">
         <div className="cartao-cabecalho cartao-cabecalho-padded">
           <h2 id="tabela-alunos" className="texto-secundario pequeno forte">
-            {lista.length} {lista.length === 1 ? 'aluno apresentado' : 'alunos apresentados'}
+            {carregando
+              ? 'A carregar alunos…'
+              : `${lista.length} ${lista.length === 1 ? 'aluno apresentado' : 'alunos apresentados'}`}
           </h2>
           <span className="texto-secundario pequeno">
             Ordenar por: <strong>Nome (A-Z)</strong>
@@ -133,7 +225,7 @@ export default function StudentsPage({ turmaInicial }: Props) {
 
         <div className="tabela-wrap">
           <table className="tabela tabela-alunos">
-            <caption className="sr-only">Lista de alunos do turno da manhã</caption>
+            <caption className="sr-only">Lista de alunos matriculados</caption>
             <thead>
               <tr>
                 <th scope="col">Aluno / processo</th>
@@ -147,52 +239,58 @@ export default function StudentsPage({ turmaInicial }: Props) {
               </tr>
             </thead>
             <tbody>
-              {lista.map((aluno) => (
-                <tr key={aluno.id}>
-                  <td>
-                    <div className="celula-identidade">
-                      <span className="avatar avatar-pequeno" aria-hidden="true">
-                        {aluno.nome
-                          .split(' ')
-                          .filter(Boolean)
-                          .slice(0, 2)
-                          .map((parte) => parte.charAt(0))
-                          .join('')}
-                      </span>
-                      <div>
-                        <strong>{aluno.nome}</strong>
-                        <span className="mono pequeno texto-secundario">Proc. {aluno.proc}</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    <strong>{aluno.turma}</strong>
-                    <span className="texto-secundario pequeno bloco">{aluno.curso}</span>
-                  </td>
-                  <td>
-                    <span>{aluno.enc}</span>
-                    <span className="mono pequeno texto-secundario bloco">{aluno.tel}</span>
-                  </td>
-                  <td>
-                    <span className={classeChip(aluno.estado)}>{aluno.estado}</span>
-                  </td>
-                  <td>
-                    {aluno.ultima ? (
-                      <span className="mono pequeno">{aluno.ultima}</span>
-                    ) : (
-                      <span className="texto-secundario pequeno">Nenhuma registada</span>
-                    )}
-                  </td>
-                  <td className="texto-direita">
-                    <a className="ligacao-acao" href={`#/alunos/${aluno.id}`}>
-                      Abrir ficha
-                      <Icone nome="avancar" tamanho={16} />
-                    </a>
-                  </td>
-                </tr>
-              ))}
+              {lista.map((aluno) => {
+                const turmaDoAluno = turmasPorId.get(aluno.classId);
+                const resumo = resumoPorAluno.get(aluno.id);
+                const estadoAluno = resumo && resumo.ativas > 0 ? 'Em acompanhamento' : 'Regular';
 
-              {lista.length === 0 && (
+                return (
+                  <tr key={aluno.id}>
+                    <td>
+                      <div className="celula-identidade">
+                        <span className="avatar avatar-pequeno" aria-hidden="true">
+                          {iniciais(aluno.name)}
+                        </span>
+                        <div>
+                          <strong>{aluno.name}</strong>
+                          <span className="mono pequeno texto-secundario">
+                            Proc. {aluno.processNumber}
+                          </span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <strong>{turmaDoAluno?.name ?? 'Sem turma'}</strong>
+                      <span className="texto-secundario pequeno bloco">
+                        {turmaDoAluno?.grade.name ?? 'Curso não disponível'}
+                      </span>
+                    </td>
+                    <td>
+                      <span className="texto-secundario pequeno">
+                        Disponível na ficha do aluno
+                      </span>
+                    </td>
+                    <td>
+                      <span className={classeChip(estadoAluno)}>{estadoAluno}</span>
+                    </td>
+                    <td>
+                      {resumo?.ultima ? (
+                        <span className="mono pequeno">{formatarData(resumo.ultima)}</span>
+                      ) : (
+                        <span className="texto-secundario pequeno">Nenhuma registada</span>
+                      )}
+                    </td>
+                    <td className="texto-direita">
+                      <a className="ligacao-acao" href={`#/alunos/${encodeURIComponent(aluno.id)}`}>
+                        Abrir ficha
+                        <Icone nome="avancar" tamanho={16} />
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })}
+
+              {!carregando && lista.length === 0 && (
                 <tr>
                   <td colSpan={6}>
                     <div className="estado-vazio compacto">
@@ -213,14 +311,14 @@ export default function StudentsPage({ turmaInicial }: Props) {
           <span className="texto-secundario pequeno">
             {lista.length > 0 ? (
               <>
-                A mostrar <span className="mono">1</span> a <span className="mono">{lista.length}</span> de{' '}
-                <span className="mono">148</span> alunos
+                A mostrar <span className="mono">1</span> a <span className="mono">{lista.length}</span>{' '}
+                de <span className="mono">{alunos.length}</span> alunos
               </>
             ) : (
               'Nenhum aluno apresentado'
             )}
           </span>
-          <span className="mono pequeno texto-secundario">ISPTEC · CT-MANHÃ</span>
+          <span className="mono pequeno texto-secundario">ISPTEC · DADOS DA API</span>
         </div>
       </section>
     </PageContainer>

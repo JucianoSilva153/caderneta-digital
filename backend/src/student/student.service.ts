@@ -155,7 +155,7 @@ export class StudentService {
   }: {
     page: number;
     limit: number;
-    classId: string;
+    classId?: string;
   }): Promise<PaginatedStudentsResponseDto> {
     if (!Number.isInteger(page) || page < 1) {
       throw new BadRequestException(
@@ -167,12 +167,12 @@ export class StudentService {
       throw new BadRequestException('O limite deve estar entre 1 e 100.');
     }
 
-    if (!isUUID(classId)) {
+    if (classId && !isUUID(classId)) {
       throw new BadRequestException('O ID da turma deve ser um UUID válido.');
     }
 
-    // Limita a listagem de alunos a uma turma específica, sem permitir pesquisa por nome ou número de processo.
-    const where: Prisma.StudentWhereInput = { classId };
+    // Sem classId devolve todos os alunos; com classId limita a uma turma.
+    const where: Prisma.StudentWhereInput = classId ? { classId } : {};
     const skip = (page - 1) * limit;
 
     const [students, total] = await Promise.all([
@@ -271,15 +271,9 @@ export class StudentService {
     };
   }
 
-  async findStudent(
-    name: string,
-    processNumber?: string,
-  ): Promise<StudentResponseDto> {
+  async findStudent(id: string): Promise<StudentResponseDto> {
     const student = await this.prisma.student.findUnique({
-      where: {
-        name,
-        processNumber,
-      },
+      where: { id },
       select: studentWithParentsSelect,
     });
 

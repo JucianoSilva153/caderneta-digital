@@ -1,50 +1,106 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import PageContainer from '../layout/PageContainer.tsx';
 import Icone from '../ui/Icone.tsx';
 import { classeChip } from '../ui/estado.ts';
-import { ALUNOS, OCORRENCIAS, type Gravidade } from '../features/dados/ficticios.ts';
+import { obterOcorrencia } from '../features/api/ocorrenciasApi.ts';
+import { listarTurmas } from '../features/api/turmasApi.ts';
+import {
+  NOMES_ESTADO,
+  NOMES_GRAVIDADE,
+  NOMES_LIGACAO,
+  NOMES_PAPEL,
+  iniciais,
+  type Ocorrencia,
+  type Turma,
+} from '../features/api/tipos.ts';
+import { ErroApi } from '../features/auth/authApi.ts';
 
 type Props = {
   ocorrenciaId?: string;
 };
 
-const MEDIDA_POR_GRAVIDADE: Record<Gravidade, string> = {
-  Leve: 'Advertência verbal registada em caderneta digital.',
-  Média: 'Advertência registada e trabalho comunitário na biblioteca (2 horas).',
-  Grave:
-    'Medida disciplinar formal, com audiência obrigatória ao encarregado de educação.',
-};
-
-const ETAPAS_PROCEDIMENTO = [
-  'Auto lavrado pelo docente',
-  'Registo inserido na caderneta digital',
-  'Notificação assinada pelo encarregado',
-  'Homologação pela direção pedagógica',
-];
-
-const CONCLUIDAS_POR_ESTADO = {
-  Registada: 1,
-  'Em acompanhamento': 2,
-  Concluída: 4,
-} as const;
-
-function somarDias(data: string, dias: number): string {
-  const [dia, mes, ano] = data.split('/').map(Number);
-  const resultado = new Date(ano, mes - 1, dia + dias);
-  return resultado.toLocaleDateString('pt-PT');
+function formatarDataHora(dataIso: string): string {
+  const data = new Date(dataIso);
+  if (Number.isNaN(data.getTime())) return '—';
+  return `${data.toLocaleDateString('pt-PT')} · ${data.toLocaleTimeString('pt-PT', {
+    hour: '2-digit',
+    minute: '2-digit',
+  })}`;
 }
 
 export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
+  const [ocorrencia, setOcorrencia] = useState<Ocorrencia | null>(null);
+  const [turmas, setTurmas] = useState<Turma[]>([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState<string | null>(null);
   const [mensagem, setMensagem] = useState<string | null>(null);
 
-  const ocorrencia = OCORRENCIAS.find((item) => String(item.id) === ocorrenciaId);
+  useEffect(() => {
+    let ativo = true;
+
+    async function carregar() {
+      if (!ocorrenciaId) {
+        setErro('Ocorrência não encontrada.');
+        setCarregando(false);
+        return;
+      }
+
+      setCarregando(true);
+      setErro(null);
+
+      try {
+        const [dados, listaTurmas] = await Promise.all([
+          obterOcorrencia(ocorrenciaId),
+          listarTurmas(),
+        ]);
+
+        if (!ativo) return;
+        setOcorrencia(dados);
+        setTurmas(listaTurmas.data);
+      } catch (falha) {
+        if (!ativo) return;
+        setOcorrencia(null);
+        setErro(
+          falha instanceof ErroApi && falha.estado === 404
+            ? 'Ocorrência não encontrada.'
+            : falha instanceof ErroApi
+              ? falha.message
+              : 'Não foi possível carregar a ocorrência.',
+        );
+      } finally {
+        if (ativo) setCarregando(false);
+      }
+    }
+
+    void carregar();
+
+    return () => {
+      ativo = false;
+    };
+  }, [ocorrenciaId]);
+
+  const nomesTurmas = useMemo(() => {
+    const mapa = new Map<string, string>();
+    turmas.forEach((item) => mapa.set(item.id, item.name));
+    return mapa;
+  }, [turmas]);
+
+  if (carregando) {
+    return (
+      <PageContainer etiqueta="M3 · OCORRÊNCIAS" titulo="A carregar ocorrência…">
+        <p role="status" className="texto-secundario">
+          A obter o registo da API…
+        </p>
+      </PageContainer>
+    );
+  }
 
   if (!ocorrencia) {
     return (
       <PageContainer
         etiqueta="M3 · OCORRÊNCIAS"
         titulo="Ocorrência não encontrada"
-        subtitulo="O registo indicado não existe na listagem de demonstração."
+        subtitulo={erro ?? 'O registo indicado não existe.'}
       >
         <p>
           <a className="ligacao-acao" href="#/ocorrencias">
@@ -56,41 +112,8 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
     );
   }
 
-  const aluno = ALUNOS.find((item) => item.id === ocorrencia.alunoId);
-
-  const concluidas = CONCLUIDAS_POR_ESTADO[ocorrencia.estado];
-  const iniciais = aluno
-    ? aluno.nome
-        .split(' ')
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((parte) => parte.charAt(0))
-        .join('')
-    : ocorrencia.avatares.join('');
-
-  const registos = [
-    {
-      data: `${ocorrencia.data} · ${ocorrencia.hora}`,
-      titulo: 'Entrada do registo pela coordenação de turno',
-      texto: `Ocorrência lavrada no sistema por ${ocorrencia.relatadoPor}, mediante receção do auto assinado.`,
-      tom: 'sucesso',
-    },
-    {
-      data: ocorrencia.data,
-      titulo: `Classificação atribuída: ${ocorrencia.gravidade}`,
-      texto: `Enquadramento disciplinar no ${ocorrencia.regulamento} do Regulamento Interno do ISPTEC.`,
-      tom: 'info',
-    },
-    {
-      data: ocorrencia.estado === 'Registada' ? 'Pendente' : ocorrencia.data,
-      titulo: 'Notificação ao encarregado de educação',
-      texto:
-        ocorrencia.estado === 'Registada'
-          ? 'A comunicação formal ao encarregado ainda não foi registada; prazo regulamentar de 48 horas.'
-          : `${aluno?.enc ?? 'Encarregado de educação'} foi informado(a) da ocorrência e do procedimento em curso.`,
-      tom: ocorrencia.estado === 'Registada' ? 'neutro' : 'sucesso',
-    },
-  ];
+  const estado = NOMES_ESTADO[ocorrencia.status];
+  const totalAlunos = ocorrencia.incidentStudents.length;
 
   return (
     <PageContainer
@@ -101,15 +124,15 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
             Voltar às ocorrências
           </a>
           <span aria-hidden="true">/</span>
-          <span className="mono pequeno">Ocorrência #{ocorrencia.id}</span>
+          <span className="mono pequeno">Ocorrência #{ocorrencia.id.slice(0, 8)}</span>
         </div>
       }
-      etiqueta={`OCORRÊNCIA #${ocorrencia.id}`}
-      titulo={ocorrencia.titulo}
-      subtitulo={`${ocorrencia.data} às ${ocorrencia.hora} · ${ocorrencia.local} · Relatado por ${ocorrencia.relatadoPor}`}
+      etiqueta={`OCORRÊNCIA #${ocorrencia.id.slice(0, 8)}`}
+      titulo={`Ocorrência em ${ocorrencia.local}`}
+      subtitulo={`${formatarDataHora(ocorrencia.date)} · Relatado por ${ocorrencia.registeredByUser.name}`}
       acoes={
         <div className="acoes-cabecalho">
-          <span className={classeChip(ocorrencia.estado)}>{ocorrencia.estado}</span>
+          <span className={classeChip(estado)}>{estado}</span>
           <button
             type="button"
             className="botao-acao botao-acao-secundario"
@@ -117,14 +140,6 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
           >
             <Icone nome="imprimir" tamanho={18} />
             Imprimir ficha
-          </button>
-          <button
-            type="button"
-            className="botao-acao botao-acao-primario"
-            onClick={() => setMensagem('Aplicação de medida registada localmente (demonstração).')}
-          >
-            <Icone nome="editar" tamanho={18} />
-            Aplicar medida disciplinar
           </button>
         </div>
       }
@@ -139,13 +154,13 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
         <div className="col-8 pilha">
           <section className="cartao" aria-labelledby="descricao-factos">
             <div className="cartao-cabecalho">
-              <h2 id="descricao-factos">Descrição dos factos e enquadramento</h2>
+              <h2 id="descricao-factos">Descrição dos factos</h2>
               <span className="chip chip-neutro">
-                Ocorrência disciplinar {ocorrencia.gravidade.toLowerCase()}
+                Gravidade {NOMES_GRAVIDADE[ocorrencia.severity].toLowerCase()}
               </span>
             </div>
 
-            <p className="texto-corpo">{ocorrencia.descricao}</p>
+            <p className="texto-corpo">{ocorrencia.description}</p>
 
             <div className="metadados">
               <div>
@@ -154,195 +169,202 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
               </div>
               <div>
                 <span>Data e hora</span>
-                <strong className="mono">
-                  {ocorrencia.data} · {ocorrencia.hora}
-                </strong>
+                <strong className="mono">{formatarDataHora(ocorrencia.date)}</strong>
               </div>
               <div>
                 <span>Gravidade</span>
                 <strong className="linha-com-ponto">
                   <span className="ponto-estado ponto-vermelho" aria-hidden="true" />
-                  {ocorrencia.gravidade}
+                  {NOMES_GRAVIDADE[ocorrencia.severity]}
                 </strong>
               </div>
               <div>
-                <span>Regulamento</span>
-                <strong className="mono">{ocorrencia.regulamento}</strong>
+                <span>Registado por</span>
+                <strong>{ocorrencia.registeredByUser.name}</strong>
               </div>
             </div>
+
+            {ocorrencia.canceled && (
+              <div className="nota-regulamentar">
+                <Icone nome="aviso" tamanho={18} />
+                <p>
+                  Ocorrência cancelada
+                  {ocorrencia.canceledReason ? `: ${ocorrencia.canceledReason}` : '.'}
+                </p>
+              </div>
+            )}
           </section>
 
           <section className="cartao" aria-labelledby="envolvidos">
             <div className="cartao-cabecalho">
               <h2 id="envolvidos">Alunos envolvidos e testemunhas</h2>
               <span className="texto-secundario pequeno">
-                1 aluno · {ocorrencia.testemunhas.length} testemunhas
+                {totalAlunos} {totalAlunos === 1 ? 'aluno' : 'alunos'} ·{' '}
+                {ocorrencia.witnesses.length}{' '}
+                {ocorrencia.witnesses.length === 1 ? 'testemunha' : 'testemunhas'}
               </span>
             </div>
 
-            {aluno && (
-              <div className="aluno-destaque">
-                <div className="aluno-destaque-identidade">
-                  <span className="avatar" aria-hidden="true">
-                    {iniciais}
-                  </span>
-                  <div>
-                    <p>
-                      <strong>{aluno.nome}</strong>
-                      <span className="mono pequeno">Proc. {aluno.proc}</span>
-                      {aluno.estado !== 'Regular' && (
-                        <span className="chip chip-erro">{aluno.estado}</span>
-                      )}
-                    </p>
-                    <span className="texto-secundario pequeno">
-                      Turma {aluno.turma} ({aluno.curso}) · Turno da manhã
-                    </span>
-                  </div>
-                </div>
-                <a className="ligacao-acao" href={`#/alunos/${aluno.id}`}>
-                  Abrir ficha do aluno
-                  <Icone nome="avancar" tamanho={16} />
-                </a>
+            {totalAlunos === 0 ? (
+              <div className="estado-vazio compacto">
+                <p>Esta ocorrência ainda não tem alunos associados.</p>
               </div>
+            ) : (
+              <ul className="lista-testemunhas">
+                {ocorrencia.incidentStudents.map((item) => (
+                  <li key={item.id}>
+                    <span className="avatar avatar-pequeno" aria-hidden="true">
+                      {iniciais(item.student.name)}
+                    </span>
+                    <div>
+                      <strong>{item.student.name}</strong>
+                      <span>
+                        {NOMES_PAPEL[item.role]} · Proc. {item.student.processNumber} ·{' '}
+                        {nomesTurmas.get(item.classId) ?? 'Turma não identificada'}
+                      </span>
+                    </div>
+                    <a
+                      className="ligacao-acao"
+                      href={`#/alunos/${encodeURIComponent(item.student.id)}`}
+                    >
+                      Abrir ficha
+                      <Icone nome="avancar" tamanho={16} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             )}
 
             <span className="etiqueta-seccao">Testemunhas e corpo técnico</span>
-            <ul className="lista-testemunhas">
-              {ocorrencia.testemunhas.map((testemunha) => (
-                <li key={testemunha.nome}>
-                  <Icone nome="pessoa" tamanho={20} />
-                  <div>
-                    <strong>{testemunha.nome}</strong>
-                    <span>{testemunha.papel}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            {ocorrencia.witnesses.length === 0 ? (
+              <p className="texto-secundario pequeno">Sem testemunhas registadas.</p>
+            ) : (
+              <ul className="lista-testemunhas">
+                {ocorrencia.witnesses.map((testemunha) => (
+                  <li key={testemunha.id}>
+                    <Icone nome="pessoa" tamanho={20} />
+                    <div>
+                      <strong>{testemunha.name}</strong>
+                      <span>{NOMES_LIGACAO[testemunha.bond]}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
 
           <section className="cartao" aria-labelledby="historico-intervencoes">
             <div className="cartao-cabecalho">
-              <h2 id="historico-intervencoes">Linha de acompanhamento / Histórico de intervenções</h2>
-              <span className="texto-secundario pequeno">{registos.length} registos cronológicos</span>
+              <h2 id="historico-intervencoes">Linha de acompanhamento</h2>
+              <span className="texto-secundario pequeno">Registos do sistema</span>
             </div>
 
             <ol className="linha-tempo">
-              {registos.map((registo, indice) => (
-                <li key={`${registo.titulo}-${indice}`} className="linha-tempo-item">
-                  <span className={`linha-tempo-ponto ponto-${registo.tom}`} aria-hidden="true" />
+              <li className="linha-tempo-item">
+                <span className="linha-tempo-ponto ponto-sucesso" aria-hidden="true" />
+                <div>
+                  <p className="linha-tempo-topo">
+                    <span className="mono">{formatarDataHora(ocorrencia.date)}</span>
+                    <strong>Registo criado na caderneta digital</strong>
+                  </p>
+                  <p className="texto-secundario pequeno">
+                    Ocorrência lavrada por {ocorrencia.registeredByUser.name}, no local{' '}
+                    {ocorrencia.local}.
+                  </p>
+                </div>
+              </li>
+
+              {totalAlunos > 0 && (
+                <li className="linha-tempo-item">
+                  <span className="linha-tempo-ponto ponto-info" aria-hidden="true" />
                   <div>
                     <p className="linha-tempo-topo">
-                      <span className="mono">{registo.data}</span>
-                      <strong>{registo.titulo}</strong>
+                      <span className="mono">{formatarDataHora(ocorrencia.date)}</span>
+                      <strong>Alunos associados ao processo</strong>
                     </p>
-                    <p className="texto-secundario pequeno">{registo.texto}</p>
+                    <p className="texto-secundario pequeno">
+                      {ocorrencia.incidentStudents
+                        .map((item) => item.student.name)
+                        .join(', ')}
+                      .
+                    </p>
                   </div>
                 </li>
-              ))}
+              )}
+
+              <li className="linha-tempo-item">
+                <span className="linha-tempo-ponto ponto-neutro" aria-hidden="true" />
+                <div>
+                  <p className="linha-tempo-topo">
+                    <span className="mono">Estado atual</span>
+                    <strong>{estado}</strong>
+                  </p>
+                  <p className="texto-secundario pequeno">
+                    Situação do registo na base de dados da escola.
+                  </p>
+                </div>
+              </li>
             </ol>
           </section>
         </div>
 
-        <aside className="col-4 pilha" aria-label="Medidas, encarregado e procedimento">
+        <aside className="col-4 pilha" aria-label="Medidas e resumo">
           <section className="cartao" aria-labelledby="medidas-prazos">
             <div className="cartao-cabecalho">
-              <h2 id="medidas-prazos">Medidas e prazos</h2>
-              <span className="etiqueta-mono">1 proposta</span>
+              <h2 id="medidas-prazos">Medidas disciplinares</h2>
+              <span className="etiqueta-mono">Em breve</span>
             </div>
 
-            <div className="bloco-neutro">
-              <div className="bloco-neutro-topo">
-                <span className="etiqueta-seccao">Aplicação regulamentar</span>
-                <span className={classeChip(ocorrencia.estado)}>{ocorrencia.estado}</span>
-              </div>
-              <p className="texto-forte">{MEDIDA_POR_GRAVIDADE[ocorrencia.gravidade]}</p>
-              <div className="bloco-neutro-rodape">
-                <span className="texto-secundario pequeno">Prazo limite:</span>
-                <span className="mono pequeno forte">{somarDias(ocorrencia.data, 7)}</span>
-              </div>
+            <div className="estado-vazio compacto">
+              <p>
+                A aplicação de medidas ainda não tem endpoint na API. Este registo fica
+                disponível para consulta.
+              </p>
             </div>
+          </section>
+
+          <section className="cartao" aria-labelledby="resumo-procedimento">
+            <div className="cartao-cabecalho">
+              <h2 id="resumo-procedimento">Resumo do registo</h2>
+            </div>
+
+            <dl className="lista-resumo lista-resumo-vertical">
+              <div>
+                <dt>Estado</dt>
+                <dd>
+                  <span className={classeChip(estado)}>{estado}</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Gravidade</dt>
+                <dd>{NOMES_GRAVIDADE[ocorrencia.severity]}</dd>
+              </div>
+              <div>
+                <dt>Alunos associados</dt>
+                <dd className="mono forte">{totalAlunos}</dd>
+              </div>
+              <div>
+                <dt>Testemunhas</dt>
+                <dd className="mono forte">{ocorrencia.witnesses.length}</dd>
+              </div>
+              <div>
+                <dt>Identificador</dt>
+                <dd className="mono pequeno">{ocorrencia.id}</dd>
+              </div>
+            </dl>
 
             <button
               type="button"
               className="botao-acao botao-acao-secundario largura-total"
-              onClick={() => setMensagem('Medida validada localmente (demonstração).')}
+              onClick={() =>
+                setMensagem(
+                  'A gestão de medidas será ligada quando o módulo existir na API.',
+                )
+              }
             >
-              <Icone nome="verificado" tamanho={16} />
-              Validar medida
+              <Icone nome="aviso" tamanho={16} />
+              Consultar medidas
             </button>
-          </section>
-
-          {aluno && (
-            <section className="cartao" aria-labelledby="encarregado-detalhe">
-              <div className="cartao-cabecalho">
-                <h2 id="encarregado-detalhe">Encarregado de educação</h2>
-                <span className="etiqueta-seccao">Familiar</span>
-              </div>
-
-              <div className="dados-encarregado">
-                <div className="linha-entre">
-                  <strong>{aluno.enc}</strong>
-                  <span className="texto-secundario pequeno">Encarregado(a)</span>
-                </div>
-                <p>
-                  <Icone nome="telefone" tamanho={16} />
-                  <span className="mono">{aluno.tel}</span>
-                </p>
-                <p className="texto-secundario">
-                  <Icone nome="email" tamanho={16} />
-                  <span className="truncar">{aluno.email}</span>
-                </p>
-              </div>
-
-              <div
-                className={`alerta-contacto${
-                  ocorrencia.estado !== 'Registada' ? ' alerta-contacto-info' : ''
-                }`}
-              >
-                <Icone nome="telefone" tamanho={18} />
-                <div>
-                  <strong>
-                    {ocorrencia.estado === 'Registada'
-                      ? 'Comunicação pendente'
-                      : 'Encarregado notificado'}
-                  </strong>
-                  <span className="mono pequeno">
-                    {ocorrencia.estado === 'Registada'
-                      ? 'Dentro do prazo de 48 horas'
-                      : `${ocorrencia.data} · contacto registado`}
-                  </span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                className="botao-acao botao-acao-secundario largura-total"
-                onClick={() => setMensagem('Novo contacto registado localmente (demonstração).')}
-              >
-                <Icone nome="telefone" tamanho={18} />
-                Registar novo contacto
-              </button>
-            </section>
-          )}
-
-          <section className="cartao" aria-labelledby="resumo-procedimento">
-            <div className="cartao-cabecalho">
-              <h2 id="resumo-procedimento">Resumo do procedimento</h2>
-              <span className="mono pequeno texto-secundario">
-                {concluidas} / {ETAPAS_PROCEDIMENTO.length} concluídos
-              </span>
-            </div>
-
-            <ul className="lista-verificacao">
-              {ETAPAS_PROCEDIMENTO.map((etapa, indice) => (
-                <li key={etapa} className={indice < concluidas ? 'concluido' : undefined}>
-                  <span className="caixa-verificacao" aria-hidden="true">
-                    {indice < concluidas && <Icone nome="verificado" tamanho={14} />}
-                  </span>
-                  <span>{etapa}</span>
-                </li>
-              ))}
-            </ul>
           </section>
         </aside>
       </div>

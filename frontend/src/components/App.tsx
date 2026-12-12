@@ -29,7 +29,7 @@ export default function App() {
   const conteudo = (() => {
     switch (pagina) {
       case 'nova-ocorrencia':
-        return <NewOccurrencePage />;
+        return <NewOccurrencePage alunoInicial={parametros.get('aluno') ?? undefined} />;
       case 'detalhe-ocorrencia':
         return <OccurrenceDetailPage ocorrenciaId={ocorrenciaId} />;
       case 'alunos':
