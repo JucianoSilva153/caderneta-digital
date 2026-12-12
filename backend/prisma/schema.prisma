@@ -38,7 +38,7 @@ model User {
 }
 
 // [CORRIGIDO] Estrutura de turma completa para RF-04 a RF-07.
-model Class {
+model ClassGroup {
   id           String @id @default(uuid()) @db.Uuid
   name         String
   academicYear String
@@ -58,8 +58,8 @@ model Grade {
   name     String
   courseId String @db.Uuid
 
-  course  Course  @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  classes Class[]
+  course  Course       @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  classes ClassGroup[]
 
   @@unique([name, courseId])
 }
@@ -73,9 +73,9 @@ model Course {
 }
 
 model Shift {
-  id      String  @id @default(uuid()) @db.Uuid
+  id      String       @id @default(uuid()) @db.Uuid
   name    String
-  classes Class[]
+  classes ClassGroup[]
 
   @@unique([name])
 }
@@ -85,11 +85,11 @@ model Student {
   processNumber String   @unique
   classId       String   @db.Uuid
   name          String
-  birthYear     String
+  birthDate     String
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  class            Class             @relation(fields: [classId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  class            ClassGroup        @relation(fields: [classId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   studentParents   StudentParent[]
   incidentStudents IncidentStudent[]
 }
@@ -97,8 +97,8 @@ model Student {
 model Parent {
   id             String          @id @default(uuid()) @db.Uuid
   name           String
-  phone          String
-  email          String
+  phone          String          @unique
+  email          String?          @unique
   studentParents StudentParent[]
   meetings       Meeting[]
 }
@@ -164,9 +164,9 @@ model IncidentStudent {
   role       IncidentRole
   measures   Measure[]
 
-  incident        Incident @relation(fields: [incidentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  student         Student  @relation(fields: [studentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  classAtIncident Class    @relation(fields: [classId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  incident        Incident   @relation(fields: [incidentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  student         Student    @relation(fields: [studentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  classAtIncident ClassGroup @relation(fields: [classId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
   @@unique([incidentId, studentId])
   @@index([studentId, incidentId])
