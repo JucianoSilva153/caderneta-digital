@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import PageContainer from '../layout/PageContainer.tsx';
 import Icone from '../ui/Icone.tsx';
 import { classeChip } from '../ui/estado.ts';
-import { obterOcorrencia } from '../features/api/ocorrenciasApi.ts';
+import { cancelarOcorrencia, obterOcorrencia } from '../features/api/ocorrenciasApi.ts';
 import { listarTurmas } from '../features/api/turmasApi.ts';
 import {
   NOMES_ESTADO,
@@ -13,10 +13,11 @@ import {
   type Ocorrencia,
   type Turma,
 } from '../features/api/tipos.ts';
-import { ErroApi } from '../features/auth/authApi.ts';
+import { ErroApi, type TipoUtilizador } from '../features/auth/authApi.ts';
 
 type Props = {
   ocorrenciaId?: string;
+  perfil?: TipoUtilizador;
 };
 
 function formatarDataHora(dataIso: string): string {
@@ -28,12 +29,16 @@ function formatarDataHora(dataIso: string): string {
   })}`;
 }
 
-export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
+export default function OccurrenceDetailPage({ ocorrenciaId, perfil }: Props) {
   const [ocorrencia, setOcorrencia] = useState<Ocorrencia | null>(null);
   const [turmas, setTurmas] = useState<Turma[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
   const [mensagem, setMensagem] = useState<string | null>(null);
+  const [motivo, setMotivo] = useState('');
+  const [mostrarAnulacao, setMostrarAnulacao] = useState(false);
+  const [aAnular, setAAnular] = useState(false);
+  const [erroAnulacao, setErroAnulacao] = useState<string | null>(null);
 
   useEffect(() => {
     let ativo = true;
@@ -85,6 +90,39 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
     return mapa;
   }, [turmas]);
 
+  const podeAnular =
+    !ocorrencia?.canceled && (perfil === 'ADMIN' || perfil === 'COORDINATOR');
+
+  async function anular(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+
+    if (!ocorrenciaId) return;
+
+    if (!motivo.trim()) {
+      setErroAnulacao('Indique o motivo da anulação.');
+      return;
+    }
+
+    setAAnular(true);
+    setErroAnulacao(null);
+
+    try {
+      const atualizada = await cancelarOcorrencia(ocorrenciaId, motivo.trim());
+      setOcorrencia(atualizada);
+      setMotivo('');
+      setMostrarAnulacao(false);
+      setMensagem('Ocorrência anulada com o motivo registado.');
+    } catch (falha) {
+      setErroAnulacao(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível anular a ocorrência.',
+      );
+    } finally {
+      setAAnular(false);
+    }
+  }
+
   if (carregando) {
     return (
       <PageContainer etiqueta="M3 · OCORRÊNCIAS" titulo="A carregar ocorrência…">
@@ -133,6 +171,16 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
       acoes={
         <div className="acoes-cabecalho">
           <span className={classeChip(estado)}>{estado}</span>
+          {podeAnular && (
+            <button
+              type="button"
+              className="botao-acao botao-acao-secundario"
+              onClick={() => setMostrarAnulacao((valor) => !valor)}
+            >
+              <Icone nome="aviso" tamanho={18} />
+              Anular ocorrência
+            </button>
+          )}
           <button
             type="button"
             className="botao-acao botao-acao-secundario"
@@ -309,6 +357,56 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
         </div>
 
         <aside className="col-4 pilha" aria-label="Medidas e resumo">
+          {podeAnular && mostrarAnulacao && (
+            <section className="cartao" aria-labelledby="anular-ocorrencia">
+              <div className="cartao-cabecalho">
+                <h2 id="anular-ocorrencia">Anular ocorrência</h2>
+                <span className="etiqueta-mono">ADMIN/COORD</span>
+              </div>
+
+              <form onSubmit={anular}>
+                <div className="campo-app">
+                  <label htmlFor="motivo-anulacao">Motivo da anulação</label>
+                  <textarea
+                    id="motivo-anulacao"
+                    rows={3}
+                    maxLength={500}
+                    value={motivo}
+                    onChange={(evento) => setMotivo(evento.target.value)}
+                    placeholder="Explique porque este registo está a ser anulado."
+                    required
+                  />
+                </div>
+
+                {erroAnulacao && (
+                  <p className="aviso-accoes" role="alert">
+                    {erroAnulacao}
+                  </p>
+                )}
+
+                <div className="formulario-acoes">
+                  <button
+                    type="submit"
+                    className="botao-acao botao-acao-primario"
+                    disabled={aAnular}
+                  >
+                    {aAnular ? 'A anular…' : 'Confirmar anulação'}
+                  </button>
+                  <button
+                    type="button"
+                    className="botao-texto"
+                    onClick={() => {
+                      setMostrarAnulacao(false);
+                      setErroAnulacao(null);
+                    }}
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </form>
+            </section>
+          )}
+
           <section className="cartao" aria-labelledby="medidas-prazos">
             <div className="cartao-cabecalho">
               <h2 id="medidas-prazos">Medidas disciplinares</h2>
@@ -317,8 +415,8 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
 
             <div className="estado-vazio compacto">
               <p>
-                A aplicação de medidas ainda não tem endpoint na API. Este registo fica
-                disponível para consulta.
+                A API de medidas já existe; a interface deste ecrã será ligada na
+                próxima ronda.
               </p>
             </div>
           </section>
@@ -358,7 +456,7 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
               className="botao-acao botao-acao-secundario largura-total"
               onClick={() =>
                 setMensagem(
-                  'A gestão de medidas será ligada quando o módulo existir na API.',
+                  'A interface de medidas será ligada na próxima ronda.',
                 )
               }
             >

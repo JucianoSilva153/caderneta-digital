@@ -1,5 +1,10 @@
 import { comConsulta, pedidoApi } from './clienteApi.ts';
-import type { Gravidade, Ocorrencia, PapelAluno } from './tipos.ts';
+import type {
+  Gravidade,
+  LigacaoTestemunha,
+  Ocorrencia,
+  PapelAluno,
+} from './tipos.ts';
 
 export type FiltrosOcorrencias = {
   classId?: string;
@@ -8,11 +13,24 @@ export type FiltrosOcorrencias = {
   toDate?: string;
 };
 
+export type AlunoEnvolvido = {
+  studentId: string;
+  role: PapelAluno;
+};
+
+export type TestemunhaNova = {
+  name: string;
+  bond: LigacaoTestemunha;
+};
+
 export type DadosNovaOcorrencia = {
   description: string;
   local: string;
   severity: Gravidade;
   date?: string;
+  /** RN-02: pelo menos um aluno, criado na mesma transacção. */
+  students: AlunoEnvolvido[];
+  witnesses?: TestemunhaNova[];
 };
 
 /** GET /api/incident */
@@ -35,6 +53,17 @@ export function obterOcorrencia(id: string): Promise<Ocorrencia> {
 /** POST /api/incident */
 export function criarOcorrencia(dados: DadosNovaOcorrencia): Promise<Ocorrencia> {
   return pedidoApi<Ocorrencia>('/incident', { method: 'POST', body: dados });
+}
+
+/** PATCH /api/incident/:id/cancel */
+export function cancelarOcorrencia(
+  id: string,
+  canceledReason: string,
+): Promise<Ocorrencia> {
+  return pedidoApi<Ocorrencia>(
+    `/incident/${encodeURIComponent(id)}/cancel`,
+    { method: 'PATCH', body: { canceledReason } },
+  );
 }
 
 /** POST /api/incident/:id/students */
