@@ -55,7 +55,10 @@ describe('StudentController', () => {
   it('delegates student detail lookup by id to the service', async () => {
     await controller.findStudent('student-id');
 
-    expect(studentServiceMock.findStudent).toHaveBeenCalledWith('student-id');
+      expect(studentServiceMock.findStudent).toHaveBeenCalledWith(
+      'student-id',
+      undefined,
+    );
   });
 
   it('passes search criteria to the separate search endpoint', () => {
