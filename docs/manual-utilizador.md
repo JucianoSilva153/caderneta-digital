@@ -1,0 +1,297 @@
+# Manual do utilizador — Caderneta Digital do Coordenador de Turno
+
+**Versão:** 1.0 · **Data:** 13/12/2026 · **Responsável:** Juciano Silva (PO)
+**Aplicação:** Caderneta Digital · **Repositório:** https://github.com/JucianoSilva153/caderneta-digital
+
+Este manual explica como instalar, entrar e usar a aplicação. Foi escrito para o
+**coordenador de turno** e para os restantes perfis que usam a caderneta no dia a dia.
+Todas as imagens e dados são fictícios.
+
+---
+
+## 1. O que é a aplicação
+
+A Caderneta Digital reúne, num só sítio:
+
+- as **turmas** e os **alunos** da escola;
+- as **ocorrências disciplinares**, com vários alunos e testemunhas;
+- as **medidas aplicadas** a cada aluno, com prazo e estado de cumprimento;
+- a **ficha do aluno**, com o histórico de ocorrências e medidas.
+
+O acesso é feito por perfil: **Administrador**, **Coordenador** e **Funcionário**. Cada um vê
+e faz apenas o que lhe compete.
+
+## 2. Antes de começar
+
+### 2.1 Requisitos
+
+- Node.js 20 ou superior;
+- Docker (recomendado) ou PostgreSQL 16 local;
+- um navegador actualizado (Chrome, Edge ou Firefox).
+
+### 2.2 Arrancar a aplicação
+
+Na pasta do projecto:
+
+```bash
+docker compose up -d
+cd backend
+npx prisma migrate deploy
+npm run seed          # conta de administrador
+npm run seed:demo     # dados de demonstração
+npm run start:dev
+
+# noutra janela
+cd frontend
+npm run dev
+```
+
+A aplicação fica em **http://localhost:5173** e a API em **http://localhost:3000/api/health**.
+
+> **Atenção:** `docker compose down -v` apaga a base de dados local. Só usar quando se quer
+> recomeçar de zero; todos os dados são fictícios.
+
+### 2.3 Contas de demonstração
+
+| Perfil | E-mail | Palavra-passe |
+|---|---|---|
+| Administrador | `admin.demo@caderneta.test` | `demo12345` |
+| Coordenador | `coordenador.demo@caderneta.test` | `demo12345` |
+| Funcionário | `funcionario.demo@caderneta.test` | `demo12345` |
+
+A conta criada por `npm run seed` usa o e-mail e a palavra-passe definidos em `backend/.env`
+(`SEED_MANAGER_EMAIL` e `SEED_MANAGER_PASSWORD`).
+
+## 3. Entrar e sair
+
+1. Abra a aplicação. Aparece o ecrã **Entrar**.
+2. Introduza o e-mail e a palavra-passe.
+3. Carregue em **Entrar**.
+
+Se os dados estiverem errados, a aplicação mostra uma mensagem clara e não revela se o erro
+está no e-mail ou na palavra-passe. A sessão é guardada no navegador; ao reabrir a aplicação, é
+validada automaticamente.
+
+Para terminar sessão, use **Sair** no menu lateral (ou no menu do perfil, em telemóvel).
+
+## 4. Perfis e permissões
+
+| Acção | Administrador | Coordenador | Funcionário |
+|---|---|---|---|
+| Entrar e consultar a sessão | ✅ | ✅ | ✅ |
+| Ver alunos e ficha do aluno | ✅ | ✅ | ✅ |
+| Ver turmas | ✅ | ✅ | ❌ (403) |
+| Registar ocorrências | ✅ | ✅ | ✅ |
+| Consultar ocorrências e medidas | ✅ | ✅ | ✅ |
+| Anular ocorrências | ✅ | ✅ | ❌ |
+| Registar e alterar medidas | ✅ | ✅ | ❌ |
+| Gerir turmas, classes, alunos e turnos (API) | ✅ | ✅ | ❌ |
+| Gerir cursos (API) | ✅ | ❌ | ❌ |
+| Criar e listar utilizadores (API) | ✅ | Listar | ❌ |
+
+> **Limitação actual:** o menu lateral ainda mostra as mesmas opções a todos os perfis. Um
+> funcionário que abra **Turmas** recebe um erro de permissão. A restrição existe no servidor;
+> a adaptação dos menus está prevista (RF-02).
+
+## 5. Navegação
+
+Depois de entrar, a aplicação abre em **Ocorrências**. O menu lateral tem:
+
+- **Ocorrências** — lista e registo de ocorrências;
+- **Alunos** — lista e pesquisa de alunos;
+- **Turmas** — lista de turmas;
+- **Relatórios** — indicadores (ecrã de demonstração).
+
+Em telemóvel, a navegação aparece na barra inferior. O botão **Voltar** das páginas de detalhe
+regressa à lista anterior.
+
+## 6. Turmas e alunos
+
+### 6.1 Lista de turmas
+
+Abra **Turmas**. A lista mostra, por turma:
+
+- nome da turma;
+- ano lectivo;
+- classe/grau e turno;
+- número de alunos.
+
+Pode filtrar e limpar os filtros. Nesta versão, a lista é apenas de consulta: criar ou editar
+turmas ainda é feito pela API.
+
+### 6.2 Lista de alunos
+
+Abra **Alunos**. Pode:
+
+- pesquisar por **nome** ou **número de processo**;
+- filtrar por **turma**;
+- abrir a **ficha** de um aluno.
+
+A lista mostra o nome, o processo, a turma e o estado do aluno.
+
+### 6.3 Ficha do aluno
+
+A ficha reúne:
+
+- identificação: nome, processo, data de nascimento, turma e turno;
+- **Histórico** de ocorrências, com data, descrição, gravidade e estado;
+- **Medidas** do aluno, com estado, prazo e aviso **«Em atraso»** quando o prazo já passou;
+- **Encarregado de educação**, com telefone e grau de parentesco.
+
+Acções disponíveis:
+
+- **Imprimir histórico** — abre a impressão do navegador;
+- **Registar ocorrência** — abre o formulário já com o aluno seleccionado;
+- **Abrir ocorrência** — salta para o detalhe da ocorrência;
+- **Registar contacto** — ainda é uma demonstração; o módulo de contactos não existe na API.
+
+## 7. Ocorrências
+
+### 7.1 Lista e filtros
+
+Em **Ocorrências** vê o total de registos e pode filtrar por:
+
+- **turma**;
+- **período** (hoje, últimos 7 dias, últimos 30 dias);
+- **estado** (registada, concluída, cancelada);
+- **gravidade** (leve, média, grave).
+
+O botão **Limpar filtros** repõe a lista. Cada cartão mostra data, local, gravidade, alunos
+envolvidos e testemunhas. Carregue no cartão para abrir o detalhe.
+
+### 7.2 Registar uma ocorrência
+
+1. Carregue em **Nova ocorrência**.
+2. Em **Alunos envolvidos**, escolha o primeiro aluno e o **papel** (suspeito, vítima ou
+   testemunha).
+3. Use **Adicionar outro aluno** para associar mais alunos, cada um com o seu papel.
+4. Escolha o **local**, a **data** e a **gravidade**.
+5. Opcionalmente, em **Testemunhas**, adicione nome e ligação à escola (professor, encarregado,
+   aluno ou outro).
+6. Escreva a **descrição detalhada** dos factos (até 1000 caracteres).
+7. Carregue em **Guardar ocorrência**.
+
+Regras:
+
+- é obrigatório **pelo menos um aluno**;
+- o mesmo aluno não pode ser associado duas vezes;
+- a data não pode estar no futuro;
+- a turma de cada aluno é guardada **no momento da ocorrência** e não muda depois.
+
+Se algo falhar, a mensagem aparece no topo do formulário e diz o que corrigir.
+
+### 7.3 Detalhe da ocorrência
+
+O detalhe mostra:
+
+- descrição, local, data, gravidade e quem registou;
+- alunos envolvidos, com papel, processo e turma;
+- testemunhas e ligação à escola;
+- linha de acompanhamento (criação, alunos associados e estado actual);
+- medidas disciplinares (ver secção 8).
+
+Use **Imprimir ficha** para levar o registo para uma reunião.
+
+### 7.4 Anular uma ocorrência
+
+Só **Administrador** e **Coordenador** podem anular.
+
+1. No detalhe, carregue em **Anular ocorrência**.
+2. Escreva o **motivo** (obrigatório).
+3. Confirme em **Confirmar anulação**.
+
+A ocorrência fica com o estado **Cancelada**, o motivo visível no detalhe e o autor da anulação
+registado no servidor. A ocorrência **não é apagada**; o histórico mantém-se. Uma segunda
+tentativa de anulação é recusada.
+
+## 8. Medidas aplicadas
+
+### 8.1 Registar uma medida
+
+No detalhe da ocorrência, na secção **Medidas disciplinares**:
+
+1. Escolha o **aluno** (só aparecem alunos associados à ocorrência).
+2. Escreva a **medida aplicada**.
+3. Opcionalmente, acrescente uma **observação** e um **prazo**.
+4. Carregue em **Registar medida**.
+
+A medida fica no estado **Por cumprir**.
+
+### 8.2 Acompanhar o cumprimento
+
+Cada medida tem um selector de estado:
+
+- **Por cumprir**;
+- **Cumprida**;
+- **Não cumprida**.
+
+Ao mudar o estado, a alteração é gravada no servidor e fica registada na auditoria da medida
+(quem alterou, quando e de que estado para que estado). Se o prazo passar sem a medida estar
+cumprida, o ecrã assinala **«Medida em atraso»**.
+
+### 8.3 Na ficha do aluno
+
+A ficha mostra todas as medidas do aluno, com descrição, estado, prazo e atraso. Nesta versão a
+ficha é de consulta; a alteração de estado faz-se no detalhe da ocorrência.
+
+## 9. Relatórios
+
+O ecrã **Relatórios** apresenta indicadores por turma, gravidade e cumprimento de medidas.
+**Nesta versão os dados são fictícios** e servem apenas para validar o desenho do ecrã. A
+ligação às APIs de ocorrências e medidas está prevista.
+
+## 10. O que ainda é demonstrativo
+
+| Funcionalidade | Estado |
+|---|---|
+| Login, turmas, alunos, ficha | Funcional |
+| Ocorrências (lista, registo, testemunhas, anulação) | Funcional |
+| Medidas (registo, estado, atraso) | Funcional |
+| Relatórios | Dados fictícios |
+| Histórico consolidado do aluno (M5) | Parcial: a ficha junta ocorrências e medidas, mas não há endpoint próprio |
+| Contactos com encarregados | Ainda não existe |
+| Criar/editar turmas e alunos no ecrã | Ainda não; existe na API |
+| Menus por perfil (RF-02) | Ainda não; a restrição é feita no servidor |
+| Editar/desactivar contas (RF-03) | Ainda não |
+
+## 11. Problemas frequentes
+
+| Sintoma | Causa provável | O que fazer |
+|---|---|---|
+| «É necessário fornecer um token Bearer» | Sessão expirada | Voltar a entrar |
+| «O perfil não tem permissão para esta acção» | Perfil sem acesso | Usar uma conta com o perfil certo |
+| «Ocorrência não encontrada» | Registo apagado ou identificador errado | Voltar à lista |
+| Lista vazia | Filtros activos | **Limpar filtros** |
+| Erro ao arrancar a API | Base de dados parada | `docker compose up -d` |
+| `migrate deploy` falha | Base antiga com migrações já alteradas | `docker compose down -v` e repetir o arranque |
+| `seed:demo` falha com `Course_name_key` | Base já tem cursos com o mesmo nome e outro `id` | Repor a base e correr outra vez |
+| Porta 3000 ocupada | Outra API a correr | Fechar o processo ou definir `PORT` no `.env` |
+
+## 12. Privacidade e dados fictícios
+
+Todos os nomes, processos, contactos e ocorrências são **fictícios**, em cumprimento da Lei
+n.º 22/11, de 17 de Junho (Lei da Protecção de Dados Pessoais). Não introduza dados reais de
+alunos ou encarregados na base de demonstração.
+
+## 13. Capturas a adicionar
+
+Guardar em `docs/manual/imagens/`, em 360 px e 1280 px quando fizer sentido:
+
+| Ficheiro | Ecrã |
+|---|---|
+| `entrar.png` | Ecrã de login |
+| `menu-perfis.png` | Menu lateral com o perfil visível |
+| `turmas.png` | Lista de turmas |
+| `alunos.png` | Lista e pesquisa de alunos |
+| `ficha-aluno.png` | Ficha com histórico e medidas |
+| `ficha-medida-atraso.png` | Medida em atraso na ficha |
+| `ocorrencias-lista.png` | Lista com filtros activos |
+| `nova-ocorrencia-alunos.png` | Formulário com dois alunos e papéis |
+| `nova-ocorrencia-testemunhas.png` | Secção de testemunhas |
+| `ocorrencia-detalhe.png` | Detalhe com alunos, testemunhas e medidas |
+| `anular-ocorrencia.png` | Formulário de anulação com motivo |
+| `medida-nova.png` | Registo de medida |
+| `relatorios.png` | Ecrã de relatórios (identificado como demonstração) |
+
+Para capturar: arrancar com `seed:demo`, entrar com `coordenador.demo@caderneta.test`
+(`demo12345`), usar o modo dispositivo do navegador para 360 px e a janela normal para 1280 px.

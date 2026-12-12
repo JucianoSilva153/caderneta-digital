@@ -142,7 +142,7 @@ Falta ligar a interface de **medidas** (a API já existe) e os **relatórios**.
   e as seis imagens em 360 px e 1280 px (galeria abaixo).
 - [Guia de implementação frontend](docs/frontend/componentes.md) — estrutura de pastas,
   responsabilidade dos componentes, contrato com a API e checklist de acessibilidade.
-- **Manual do utilizador:** a preencher (Sprint 5).
+- [Manual do utilizador](docs/manual-utilizador.md) — instalação, perfis e fluxos de utilização.
 - [Relatório de testes](docs/relatorio-testes.md) — 170 unitários e 12 e2e, com limitações e
   defeitos conhecidos.
 

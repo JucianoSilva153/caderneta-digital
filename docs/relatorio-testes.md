@@ -3,7 +3,7 @@
 **Versão:** 1.2 · **Data:** 13/12/2026 · **Responsável:** Juciano Silva (PO)
 **Base:** `main` de 13/12/2026, com a revisão final: `GET /api/student/:id`, RN-02, anulação,
 formulário multi-aluno, filtros de medidas e migrações de backfill.
-**Documento irmão:** manual do utilizador (a preencher)
+**Documento irmão:** [manual do utilizador](manual-utilizador.md)
 
 ## 1. Âmbito
 
