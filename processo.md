@@ -286,6 +286,15 @@ O pacote azul `stitch_caderneta_digital_login.zip` foi deliberadamente excluído
 real de alunos, encarregados ou utilizadores foi introduzido nas ferramentas; os nomes,
 processos e contactos dos ecrãs são fictícios.
 
+### Declaração específica — páginas React de Alunos, Ficha, Turmas e Relatórios (12/12/2026)
+
+| Ferramenta | Finalidade | Parte do trabalho | Estado |
+|---|---|---|---|
+| **OpenCode** (modelo DeepSeek V4.1 Flash Free) | Passar para React as telas de Alunos, Ficha do aluno, Turmas e Relatórios do ficheiro `CadernetaDigital.jsx`, criar o shell autenticado, a navegação por hash e centralizar os dados fictícios, sem Tailwind e com os tokens «Campus Caderneta». | [frontend/src/components/](frontend/src/components/) (`App`, `layout/AppShell`, `layout/PageContainer`, `pages/*`, `features/dados/ficticios.ts`, `features/navegacao/useRota.ts`, `ui/Icone.tsx`, `ui/estado.ts` e `styles/*`), [docs/frontend/componentes.md](docs/frontend/componentes.md) e [docs/prototipo/decisoes.md](docs/prototipo/decisoes.md) (decisões 35–37). Não gerou issues, ramos, PRs nem registos de sprint. | Usada pelo membro responsável pelo frontend; verificado com `npm run build`, no browser a 360 px e 1280 px, com teclado e Lighthouse (acessibilidade 1,0). |
+
+Nenhum dado real foi usado. Os nomes, processos, contactos e indicadores de
+`features/dados/ficticios.ts` são inventados e o ecrã avisa que os dados são fictícios.
+
 ---
 
 ## Desafio a vigiar
