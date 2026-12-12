@@ -8,6 +8,7 @@ import { IncidentStatus, Prisma } from '../../generated/prisma/client.js';
 import { CreateIncidentDto } from './dto/create-incident.dto.js';
 import { CreateIncidentStudentDto } from './dto/create-incident-student.dto.js';
 import { CreateWitnessDto } from './dto/create-witness.dto.js';
+import { CancelIncidentDto } from './dto/cancel-incident.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { isDateString, isUUID } from 'class-validator';
 import type { WitnessResponseDto } from './dto/incident-response.dto.js';
@@ -46,6 +47,30 @@ export class IncidentService {
     createIncidentDto: CreateIncidentDto,
     registeredBy: string,
   ) {
+    const studentIds = createIncidentDto.students.map(
+      (student) => student.studentId,
+    );
+
+    if (new Set(studentIds).size !== studentIds.length) {
+      throw new BadRequestException(
+        'O mesmo aluno não pode ser associado duas vezes à ocorrência.',
+      );
+    }
+
+    // RN-02 é imposta aqui: sem alunos válidos não há ocorrência.
+    const students = await this.prisma.student.findMany({
+      where: { id: { in: studentIds } },
+      select: { id: true, classId: true },
+    });
+
+    if (students.length !== studentIds.length) {
+      throw new NotFoundException('Um ou mais alunos não foram encontrados.');
+    }
+
+    const classByStudent = new Map(
+      students.map((student) => [student.id, student.classId]),
+    );
+
     try {
       return await this.prisma.incident.create({
         data: {
@@ -57,6 +82,23 @@ export class IncidentService {
           severity: createIncidentDto.severity,
           status: IncidentStatus.PENDING,
           registeredByUser: { connect: { id: registeredBy } },
+          incidentStudents: {
+            create: createIncidentDto.students.map(({ studentId, role }) => ({
+              role,
+              student: { connect: { id: studentId } },
+              classAtIncident: {
+                connect: { id: classByStudent.get(studentId) },
+              },
+            })),
+          },
+          witnesses: createIncidentDto.witnesses?.length
+            ? {
+                create: createIncidentDto.witnesses.map(({ name, bond }) => ({
+                  name,
+                  bond,
+                })),
+              }
+            : undefined,
         },
         include: createIncidentInclude,
       });
@@ -72,6 +114,47 @@ export class IncidentService {
           throw new BadRequestException(
             'Os dados da ocorrência referenciam um registo inexistente.',
           );
+        }
+      }
+
+      throw error;
+    }
+  }
+
+  async cancelIncident(
+    incidentId: string,
+    cancelIncidentDto: CancelIncidentDto,
+    canceledBy: string,
+  ) {
+    const incident = await this.prisma.incident.findUnique({
+      where: { id: incidentId },
+      select: { id: true, canceled: true },
+    });
+
+    if (!incident) {
+      throw new NotFoundException('Ocorrência não encontrada.');
+    }
+
+    if (incident.canceled) {
+      throw new ConflictException('A ocorrência já está anulada.');
+    }
+
+    try {
+      return await this.prisma.incident.update({
+        where: { id: incidentId },
+        data: {
+          canceled: true,
+          canceledReason: cancelIncidentDto.canceledReason,
+          canceledAt: new Date(),
+          status: IncidentStatus.REJECTED,
+          canceledByUser: { connect: { id: canceledBy } },
+        },
+        include: createIncidentInclude,
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError) {
+        if (error.code === 'P2025') {
+          throw new NotFoundException('Ocorrência não encontrada.');
         }
       }
 
@@ -247,7 +330,7 @@ export class IncidentService {
     }
 
     if (end) {
-      dateFilter.lte = end; // Inclui incidentes até a data final
+      dateFilter.lte = end; // Inclui incidentes até à data final
     }
 
     if (start || end) {

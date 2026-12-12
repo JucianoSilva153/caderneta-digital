@@ -348,7 +348,13 @@ async function main() {
         severity: IncidentSeverity.LOW,
         status: IncidentStatus.PENDING,
         registeredByEmail: 'funcionario.demo@caderneta.test',
-        participants: [],
+        participants: [
+          {
+            processNumber: '20260004',
+            classId: ids.classes.managementEvening,
+            role: IncidentRole.SUSPECT,
+          },
+        ],
         witness: undefined,
       },
     ];
@@ -522,7 +528,7 @@ async function main() {
       'Registos criados/atualizados: cursos, classes, turnos, turmas,',
     );
     console.log(
-      'alunos, encarregados e ocorrências, incluindo uma sem alunos associados.',
+      'alunos, encarregados, ocorrências, testemunhas e medidas.',
     );
     console.log(
       'As testemunhas são semeadas separadamente da associação de alunos.',
