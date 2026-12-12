@@ -11,8 +11,9 @@ async function bootstrap() {
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }),
   );
-  await app.listen(3000);
-  console.log('API da Caderneta Digital: http://localhost:3000/api');
+  const porta = Number(process.env.PORT ?? 3000);
+  await app.listen(porta);
+  console.log(`API da Caderneta Digital: http://localhost:${porta}/api`);
 }
 
 await bootstrap();
