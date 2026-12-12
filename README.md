@@ -43,14 +43,14 @@ individual de cada aluno.
 |---|---|---|---|
 | M1 — Autenticação e perfis | ✅ | ✅ | Login real; os menus ainda não variam por perfil e as contas só se criam e listam |
 | M2 — Turmas e alunos | ✅ | ✅ | Turnos, cursos, classes, turmas e alunos ligados à API |
-| M3 — Ocorrências | ✅ | ⚠️ | Registo, alunos, testemunhas e filtros ligados; **falta a anulação** |
+| M3 — Ocorrências | ✅ | ✅ | Registo multi-aluno, testemunhas, filtros e anulação ligados à API |
 | M4 — Medidas aplicadas | ✅ | ❌ | API com estado e auditoria; frontend ainda não ligado |
 | M5 — Histórico do aluno | ❌ | ⚠️ | A ficha mostra as ocorrências da API; histórico e medidas ainda não |
 
 O login, as turmas, os alunos, as ocorrências e as medidas persistem no PostgreSQL. Continuam
 em dados fictícios os **relatórios** (`frontend/src/components/features/dados/ficticios.ts`) e
-a **gestão de medidas** — `OccurrenceDetailPage` e `StudentRecordPage` ainda mostram um aviso
-de que o endpoint não existe. A API do Módulo 3 não tem anulação de ocorrências.
+a **gestão de medidas** — a API já existe, mas `OccurrenceDetailPage` e `StudentRecordPage`
+ainda não a usam.
 
 ## Como executar localmente
 
@@ -133,11 +133,10 @@ rotas marcadas `@Public()` (saúde e login) dispensam token.
 | `/api/class` | GET · POST · PATCH · DELETE | ADMIN, COORDINATOR |
 | `/api/grade` | GET · POST · PATCH · DELETE | ADMIN, COORDINATOR |
 | `/api/student` | CRUD + `GET search` | leitura todos os perfis · escrita ADMIN, COORDINATOR |
-| `/api/incident` | POST · GET · GET `:id` · POST `:id/students` · POST/DELETE `:id/witnesses` | criação todos os perfis · restantes ADMIN, COORDINATOR |
+| `/api/incident` | POST · GET · GET `:id` · PATCH `:id/cancel` · POST `:id/students` · POST/DELETE `:id/witnesses` | leitura e criação todos os perfis · gestão e anulação ADMIN, COORDINATOR |
 | `/api/measure` | POST · GET · GET `:id` · PATCH `:id` | escrita ADMIN, COORDINATOR · leitura todos os perfis |
 
-Falta o **cancelamento de ocorrências** (`PATCH /api/incident/:id/cancel`), exigido pelo
-critério do #48.
+Falta ligar a interface de **medidas** (a API já existe) e os **relatórios**.
 
 ## Documentação
 
@@ -150,7 +149,7 @@ critério do #48.
 - [Guia de implementação frontend](docs/frontend/componentes.md) — estrutura de pastas,
   responsabilidade dos componentes, contrato com a API e checklist de acessibilidade.
 - **Manual do utilizador:** a preencher (Sprint 5).
-- [Relatório de testes](docs/relatorio-testes.md) — 159 unitários e 12 e2e, com limitações e
+- [Relatório de testes](docs/relatorio-testes.md) — 168 unitários e 12 e2e, com limitações e
   defeitos conhecidos.
 
 ## Protótipo da interface
