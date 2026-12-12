@@ -336,57 +336,6 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
             </dl>
           </section>
 
-          <section className="cartao" aria-labelledby="passos-seguintes">
-            <div className="cartao-cabecalho-simples">
-              <div>
-                <h2 id="passos-seguintes">O que acontece a seguir</h2>
-                <span className="texto-secundario pequeno">Procedimento regulamentar institucional</span>
-              </div>
-            </div>
-
-            <ol className="passos">
-              <li>
-                <span className="passo-numero" aria-hidden="true">
-                  1
-                </span>
-                <div>
-                  <strong>Validação da coordenação</strong>
-                  <p>
-                    A ocorrência entra de imediato no estado <strong>“Registada”</strong> para
-                    acompanhamento e homologação de medidas.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="passo-numero" aria-hidden="true">
-                  2
-                </span>
-                <div>
-                  <strong>Comunicação à família</strong>
-                  <p>
-                    O contacto com o encarregado de educação é registado manualmente após a
-                    validação final da coordenação.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="passo-numero" aria-hidden="true">
-                  3
-                </span>
-                <div>
-                  <strong>Medidas disciplinares</strong>
-                </div>
-              </li>
-            </ol>
-
-            <div className="nota-regulamentar">
-              <Icone nome="aviso" tamanho={18} />
-              <p>
-                Em estrita conformidade com o <strong>Regulamento Interno do ISPTEC</strong> e o
-                regime disciplinar da <strong>Lei n.º 22/11</strong>.
-              </p>
-            </div>
-          </section>
         </aside>
       </div>
     </PageContainer>
