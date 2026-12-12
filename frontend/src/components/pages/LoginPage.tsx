@@ -5,39 +5,6 @@ type Props = {
   aoEntrar: (email: string, palavraPasse: string) => Promise<string | null>;
 };
 
-const DESTAQUES = [
-  {
-    titulo: 'Ocorrências do turno',
-    texto: 'Registo disciplinar imediato, encaminhamento e acompanhamento.',
-    icone: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path strokeLinecap="round" d="M12 8v4.5m0 3.5h.01" />
-      </svg>
-    ),
-  },
-  {
-    titulo: 'Medidas e prazos',
-    texto: 'Acompanhamento contínuo de tarefas pedagógicas e procedimentos em atraso.',
-    icone: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path strokeLinecap="round" d="M12 7v5l3 2" />
-      </svg>
-    ),
-  },
-  {
-    titulo: 'Histórico do aluno',
-    texto: 'Consulta consolidada de contactos familiares, reincidências e processos.',
-    icone: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <circle cx="12" cy="8" r="3.5" />
-        <path strokeLinecap="round" d="M4.5 20a7.5 7.5 0 0 1 15 0" />
-      </svg>
-    ),
-  },
-];
-
 export default function LoginPage({ aoEntrar }: Props) {
   const [email, setEmail] = useState('');
   const [palavraPasse, setPalavraPasse] = useState('');
@@ -105,20 +72,9 @@ export default function LoginPage({ aoEntrar }: Props) {
               <span className="login-ensino">Ensino Secundário</span>
             </p>
 
-            <h1 id="titulo-login">Caderneta Digital do Coordenador de Turno</h1>
-            <span className="login-filete" aria-hidden="true" />
+            <h1 id="titulo-login ">Caderneta Digital do Coordenador de Turno</h1>
+            
 
-            <ul className="login-destaques">
-              {DESTAQUES.map((destaque) => (
-                <li key={destaque.titulo}>
-                  <span className="destaque-icone">{destaque.icone}</span>
-                  <div>
-                    <h2>{destaque.titulo}</h2>
-                    <p>{destaque.texto}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <p className="login-rodape">Dados fictícios · Lei n.º 22/11</p>
