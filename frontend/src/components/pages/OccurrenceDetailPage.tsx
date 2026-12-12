@@ -3,13 +3,21 @@ import PageContainer from '../layout/PageContainer.tsx';
 import Icone from '../ui/Icone.tsx';
 import { classeChip } from '../ui/estado.ts';
 import { cancelarOcorrencia, obterOcorrencia } from '../features/api/ocorrenciasApi.ts';
+import {
+  atualizarEstadoMedida,
+  criarMedida,
+  listarMedidas,
+} from '../features/api/medidasApi.ts';
 import { listarTurmas } from '../features/api/turmasApi.ts';
 import {
   NOMES_ESTADO,
   NOMES_GRAVIDADE,
   NOMES_LIGACAO,
+  NOMES_MEDIDA,
   NOMES_PAPEL,
   iniciais,
+  type EstadoMedida,
+  type Medida,
   type Ocorrencia,
   type Turma,
 } from '../features/api/tipos.ts';
@@ -39,6 +47,15 @@ export default function OccurrenceDetailPage({ ocorrenciaId, perfil }: Props) {
   const [mostrarAnulacao, setMostrarAnulacao] = useState(false);
   const [aAnular, setAAnular] = useState(false);
   const [erroAnulacao, setErroAnulacao] = useState<string | null>(null);
+  const [medidas, setMedidas] = useState<Medida[]>([]);
+  const [carregandoMedidas, setCarregandoMedidas] = useState(true);
+  const [erroMedidas, setErroMedidas] = useState<string | null>(null);
+  const [aGuardarMedida, setAGuardarMedida] = useState(false);
+  const [medidaEmCurso, setMedidaEmCurso] = useState<string | null>(null);
+  const [medidaAlunoId, setMedidaAlunoId] = useState('');
+  const [medidaDescricao, setMedidaDescricao] = useState('');
+  const [medidaObservacao, setMedidaObservacao] = useState('');
+  const [medidaPrazo, setMedidaPrazo] = useState('');
 
   useEffect(() => {
     let ativo = true;
@@ -62,6 +79,20 @@ export default function OccurrenceDetailPage({ ocorrenciaId, perfil }: Props) {
         if (!ativo) return;
         setOcorrencia(dados);
         setTurmas(listaTurmas.data);
+        setMedidaAlunoId(dados.incidentStudents[0]?.studentId ?? '');
+
+        const respostaMedidas = await listarMedidas({
+          incidentId: ocorrenciaId,
+          limit: 100,
+        }).catch(() => null);
+
+        if (!ativo) return;
+        if (respostaMedidas) {
+          setMedidas(respostaMedidas.data);
+        } else {
+          setErroMedidas('Não foi possível carregar as medidas desta ocorrência.');
+        }
+        setCarregandoMedidas(false);
       } catch (falha) {
         if (!ativo) return;
         setOcorrencia(null);
@@ -73,7 +104,10 @@ export default function OccurrenceDetailPage({ ocorrenciaId, perfil }: Props) {
               : 'Não foi possível carregar a ocorrência.',
         );
       } finally {
-        if (ativo) setCarregando(false);
+        if (ativo) {
+          setCarregando(false);
+          setCarregandoMedidas(false);
+        }
       }
     }
 
@@ -120,6 +154,76 @@ export default function OccurrenceDetailPage({ ocorrenciaId, perfil }: Props) {
       );
     } finally {
       setAAnular(false);
+    }
+  }
+
+  const podeGerirMedidas = perfil === 'ADMIN' || perfil === 'COORDINATOR';
+
+  async function registarMedida(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+
+    if (!ocorrenciaId) return;
+
+    if (!medidaAlunoId) {
+      setErroMedidas('Selecione o aluno a que se aplica a medida.');
+      return;
+    }
+
+    if (!medidaDescricao.trim()) {
+      setErroMedidas('Descreva a medida aplicada.');
+      return;
+    }
+
+    setAGuardarMedida(true);
+    setErroMedidas(null);
+
+    try {
+      const nova = await criarMedida({
+        incidentId: ocorrenciaId,
+        studentId: medidaAlunoId,
+        description: medidaDescricao.trim(),
+        observation: medidaObservacao.trim() || undefined,
+        dueDate: medidaPrazo
+          ? new Date(`${medidaPrazo}T12:00:00`).toISOString()
+          : undefined,
+      });
+
+      setMedidas((atual) => [nova, ...atual]);
+      setMedidaDescricao('');
+      setMedidaObservacao('');
+      setMedidaPrazo('');
+      setMensagem('Medida registada com sucesso.');
+    } catch (falha) {
+      setErroMedidas(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível registar a medida.',
+      );
+    } finally {
+      setAGuardarMedida(false);
+    }
+  }
+
+  async function mudarEstadoMedida(medida: Medida, novo: EstadoMedida) {
+    if (novo === medida.state) return;
+
+    setMedidaEmCurso(medida.id);
+    setErroMedidas(null);
+
+    try {
+      const atualizada = await atualizarEstadoMedida(medida.id, novo);
+      setMedidas((atual) =>
+        atual.map((item) => (item.id === atualizada.id ? atualizada : item)),
+      );
+      setMensagem(`Medida atualizada para «${NOMES_MEDIDA[atualizada.state]}».`);
+    } catch (falha) {
+      setErroMedidas(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível actualizar a medida.',
+      );
+    } finally {
+      setMedidaEmCurso(null);
     }
   }
 
@@ -409,16 +513,136 @@ export default function OccurrenceDetailPage({ ocorrenciaId, perfil }: Props) {
 
           <section className="cartao" aria-labelledby="medidas-prazos">
             <div className="cartao-cabecalho">
-              <h2 id="medidas-prazos">Medidas disciplinares</h2>
-              <span className="etiqueta-mono">Em breve</span>
+              <div className="linha-com-icone">
+                <h2 id="medidas-prazos">Medidas disciplinares</h2>
+                <span className="contador">{medidas.length}</span>
+              </div>
+              <span className="etiqueta-mono">API</span>
             </div>
 
-            <div className="estado-vazio compacto">
-              <p>
-                A API de medidas já existe; a interface deste ecrã será ligada na
-                próxima ronda.
+            {carregandoMedidas ? (
+              <p className="texto-secundario pequeno" role="status">
+                A carregar medidas…
               </p>
-            </div>
+            ) : medidas.length === 0 ? (
+              <div className="estado-vazio compacto">
+                <p>Ainda não há medidas registadas para esta ocorrência.</p>
+              </div>
+            ) : (
+              <ul className="pilha">
+                {medidas.map((medida) => (
+                  <li key={medida.id} className="pilha">
+                    <div className="linha-entre">
+                      <strong>{medida.description}</strong>
+                      <span className={classeChip(NOMES_MEDIDA[medida.state])}>
+                        {NOMES_MEDIDA[medida.state]}
+                      </span>
+                    </div>
+                    <span className="texto-secundario pequeno">
+                      {medida.incidentStudent.student.name}
+                      {medida.dueDate
+                        ? ` · Prazo: ${formatarDataHora(medida.dueDate)}`
+                        : ' · Sem prazo'}
+                    </span>
+                    {medida.isOverdue && (
+                      <span className="texto-erro pequeno">Medida em atraso</span>
+                    )}
+                    {medida.observation && (
+                      <p className="texto-secundario pequeno">{medida.observation}</p>
+                    )}
+
+                    {podeGerirMedidas && (
+                      <div className="campo-app">
+                        <label htmlFor={`estado-${medida.id}`}>Estado da medida</label>
+                        <select
+                          id={`estado-${medida.id}`}
+                          value={medida.state}
+                          disabled={medidaEmCurso === medida.id}
+                          onChange={(evento) =>
+                            void mudarEstadoMedida(
+                              medida,
+                              evento.target.value as EstadoMedida,
+                            )
+                          }
+                        >
+                          <option value="PENDING">Por cumprir</option>
+                          <option value="FULFILLED">Cumprida</option>
+                          <option value="UNFULFILLED">Não cumprida</option>
+                        </select>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {erroMedidas && (
+              <p className="aviso-accoes" role="alert">
+                {erroMedidas}
+              </p>
+            )}
+
+            {podeGerirMedidas && ocorrencia.incidentStudents.length > 0 && (
+              <form onSubmit={registarMedida}>
+                <span className="etiqueta-seccao">Nova medida</span>
+
+                <div className="campo-app">
+                  <label htmlFor="medida-aluno">Aluno</label>
+                  <select
+                    id="medida-aluno"
+                    value={medidaAlunoId}
+                    onChange={(evento) => setMedidaAlunoId(evento.target.value)}
+                  >
+                    {ocorrencia.incidentStudents.map((item) => (
+                      <option key={item.studentId} value={item.studentId}>
+                        {item.student.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="campo-app">
+                  <label htmlFor="medida-descricao">Medida aplicada</label>
+                  <input
+                    id="medida-descricao"
+                    type="text"
+                    maxLength={200}
+                    value={medidaDescricao}
+                    onChange={(evento) => setMedidaDescricao(evento.target.value)}
+                    required
+                  />
+                </div>
+
+                <div className="campo-app">
+                  <label htmlFor="medida-observacao">Observação</label>
+                  <textarea
+                    id="medida-observacao"
+                    rows={2}
+                    maxLength={500}
+                    value={medidaObservacao}
+                    onChange={(evento) => setMedidaObservacao(evento.target.value)}
+                  />
+                </div>
+
+                <div className="campo-app">
+                  <label htmlFor="medida-prazo">Prazo</label>
+                  <input
+                    id="medida-prazo"
+                    type="date"
+                    value={medidaPrazo}
+                    onChange={(evento) => setMedidaPrazo(evento.target.value)}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="botao-acao botao-acao-primario largura-total"
+                  disabled={aGuardarMedida}
+                >
+                  {aGuardarMedida ? 'A guardar…' : 'Registar medida'}
+                </button>
+              </form>
+            )}
           </section>
 
           <section className="cartao" aria-labelledby="resumo-procedimento">
@@ -450,19 +674,6 @@ export default function OccurrenceDetailPage({ ocorrenciaId, perfil }: Props) {
                 <dd className="mono pequeno">{ocorrencia.id}</dd>
               </div>
             </dl>
-
-            <button
-              type="button"
-              className="botao-acao botao-acao-secundario largura-total"
-              onClick={() =>
-                setMensagem(
-                  'A interface de medidas será ligada na próxima ronda.',
-                )
-              }
-            >
-              <Icone nome="aviso" tamanho={16} />
-              Consultar medidas
-            </button>
           </section>
         </aside>
       </div>

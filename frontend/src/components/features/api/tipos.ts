@@ -114,6 +114,46 @@ export const NOMES_LIGACAO: Record<LigacaoTestemunha, string> = {
   OTHER: 'Outro',
 };
 
+export type EstadoMedida = 'PENDING' | 'FULFILLED' | 'UNFULFILLED';
+
+export type Medida = {
+  id: string;
+  description: string;
+  observation: string | null;
+  state: EstadoMedida;
+  date: string;
+  dueDate: string | null;
+  dateOfFulfillment: string | null;
+  isOverdue: boolean;
+  user: { id: string; name: string };
+  incidentStudent: {
+    student: { id: string; name: string; processNumber: string };
+    incident: { id: string; description: string; date: string; local: string };
+    classAtIncident: { id: string; name: string };
+  };
+  measureAudits: Array<{
+    id: string;
+    previousState: EstadoMedida | null;
+    newState: EstadoMedida;
+    reason: string | null;
+    changedAt: string;
+    actor: { id: string; name: string };
+  }>;
+};
+
+export type PaginaMedidas = {
+  data: Medida[];
+  total: number;
+  page: number;
+  limit: number;
+};
+
+export const NOMES_MEDIDA: Record<EstadoMedida, string> = {
+  PENDING: 'Por cumprir',
+  FULFILLED: 'Cumprida',
+  UNFULFILLED: 'Não cumprida',
+};
+
 /** Iniciais para avatares (ex.: "Ana Costa" → "AC"). */
 export function iniciais(nome: string): string {
   return nome
