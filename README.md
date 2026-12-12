@@ -44,13 +44,12 @@ individual de cada aluno.
 | M1 — Autenticação e perfis | ✅ | ✅ | Login real; os menus ainda não variam por perfil e as contas só se criam e listam |
 | M2 — Turmas e alunos | ✅ | ✅ | Turnos, cursos, classes, turmas e alunos ligados à API |
 | M3 — Ocorrências | ✅ | ✅ | Registo multi-aluno, testemunhas, filtros e anulação ligados à API |
-| M4 — Medidas aplicadas | ✅ | ❌ | API com estado e auditoria; frontend ainda não ligado |
-| M5 — Histórico do aluno | ❌ | ⚠️ | A ficha mostra as ocorrências da API; histórico e medidas ainda não |
+| M4 — Medidas aplicadas | ✅ | ✅ | API com estado e auditoria; registo, consulta e mudança de estado ligados na ocorrência e na ficha |
+| M5 — Histórico do aluno | ❌ | ⚠️ | A ficha mostra ocorrências e medidas; falta o endpoint de histórico consolidado |
 
 O login, as turmas, os alunos, as ocorrências e as medidas persistem no PostgreSQL. Continuam
-em dados fictícios os **relatórios** (`frontend/src/components/features/dados/ficticios.ts`) e
-a **gestão de medidas** — a API já existe, mas `OccurrenceDetailPage` e `StudentRecordPage`
-ainda não a usam.
+em dados fictícios os **relatórios** (`frontend/src/components/features/dados/ficticios.ts`); o
+**histórico consolidado (M5)** ainda não tem endpoint.
 
 ## Como executar localmente
 
@@ -91,11 +90,6 @@ Para recomeçar a base de dados do zero:
 docker compose down -v && docker compose up -d
 cd backend && npx prisma migrate deploy && npm run seed && npm run seed:demo
 ```
-
-> Nota: esta pasta ("Lab #2") contém o carácter `#`, que o Vite interpreta como fragmento de
-> URL. Por isso os imports do frontend incluem a extensão (`./App.tsx`), o `index.html` usa
-> caminho relativo e o **Vitest falha** no backend com `Cannot find module '/src/…'`. Se
-> puderem, renomeiem a pasta para `Lab02` — o projeto funciona igual, sem estes problemas.
 
 ### Frontend
 
@@ -149,7 +143,7 @@ Falta ligar a interface de **medidas** (a API já existe) e os **relatórios**.
 - [Guia de implementação frontend](docs/frontend/componentes.md) — estrutura de pastas,
   responsabilidade dos componentes, contrato com a API e checklist de acessibilidade.
 - **Manual do utilizador:** a preencher (Sprint 5).
-- [Relatório de testes](docs/relatorio-testes.md) — 168 unitários e 12 e2e, com limitações e
+- [Relatório de testes](docs/relatorio-testes.md) — 170 unitários e 12 e2e, com limitações e
   defeitos conhecidos.
 
 ## Protótipo da interface
