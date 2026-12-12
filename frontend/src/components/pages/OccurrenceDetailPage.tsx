@@ -37,8 +37,25 @@ function somarDias(data: string, dias: number): string {
 export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
   const [mensagem, setMensagem] = useState<string | null>(null);
 
-  const ocorrencia =
-    OCORRENCIAS.find((item) => String(item.id) === ocorrenciaId) ?? OCORRENCIAS[2];
+  const ocorrencia = OCORRENCIAS.find((item) => String(item.id) === ocorrenciaId);
+
+  if (!ocorrencia) {
+    return (
+      <PageContainer
+        etiqueta="M3 · OCORRÊNCIAS"
+        titulo="Ocorrência não encontrada"
+        subtitulo="O registo indicado não existe na listagem de demonstração."
+      >
+        <p>
+          <a className="ligacao-acao" href="#/ocorrencias">
+            <Icone nome="voltar" tamanho={16} />
+            Voltar à lista de ocorrências
+          </a>
+        </p>
+      </PageContainer>
+    );
+  }
+
   const aluno = ALUNOS.find((item) => item.id === ocorrencia.alunoId);
 
   const concluidas = CONCLUIDAS_POR_ESTADO[ocorrencia.estado];

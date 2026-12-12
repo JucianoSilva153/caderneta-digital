@@ -538,7 +538,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--cor-tinta);
-  color: #f6f2ea;
+  color: var(--cor-sobre-tinta);
   font-size: 12px;
   font-weight: 700;
 }
@@ -562,7 +562,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--cor-tinta);
-  color: #f6f2ea;
+  color: var(--cor-sobre-tinta);
   border: 2px solid var(--cor-superficie);
   font-family: var(--fonte-dados);
   font-size: 10px;
@@ -644,7 +644,7 @@
 
 .botao-acao-primario {
   background: var(--cor-primaria);
-  color: #ffffff;
+  color: var(--cor-superficie);
 }
 
 .botao-acao-primario:hover {
@@ -734,7 +734,7 @@
 
 .segmentado button[aria-pressed='true'] {
   background: var(--cor-tinta);
-  color: #ffffff;
+  color: var(--cor-superficie);
 }
 
 /* Filtros e pesquisa */
@@ -1063,7 +1063,7 @@
 }
 
 .ocorrencia-linha:hover {
-  background: #faf9f7;
+  background: var(--cor-superficie-hover);
 }
 
 .ocorrencia-identidade {
@@ -1230,7 +1230,7 @@
 .aviso-accoes {
   margin-bottom: 16px;
   padding: 12px 14px;
-  border: 1px solid #cfe3d6;
+  border: 1px solid var(--cor-sucesso-borda);
   border-radius: 10px;
   background: var(--cor-sucesso-fundo);
   color: var(--cor-sucesso);
@@ -1789,7 +1789,7 @@
 
 .alerta-contacto-info {
   background: var(--cor-info-fundo);
-  border-color: #cfdde8;
+  border-color: var(--cor-info-borda);
   color: var(--cor-info);
 }
 

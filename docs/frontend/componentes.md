@@ -1,6 +1,6 @@
 # Guia de implementação para a equipa frontend
 
-**Versão:** 1.1 · **Data:** 05/12/2026 · **Responsável:** Mayele Da Cruz · **Base:** protótipo «Campus Caderneta» e API NestJS já implementada
+**Versão:** 1.2 · **Data:** 12/12/2026 · **Responsável:** Mayele Da Cruz · **Base:** protótipo «Campus Caderneta» e API NestJS já implementada
 
 Este guia transforma o protótipo em código. Define a estrutura de pastas, a responsabilidade de cada componente, o contrato com a API e as verificações obrigatórias antes de fechar uma história.
 
@@ -209,7 +209,7 @@ Se a base de dados ainda não tiver utilizadores, correr o seed do backend (`bac
 | Declaração de uso de IA | `processo.md` → «Regras de uso da inteligência artificial» | ✅ |
 | Decisões de design justificadas | `docs/prototipo/decisoes.md` | ✅ |
 
-**Estado em 11/12/2026:** o ecrã Entrar continua ligado à API e as páginas autenticadas estão implementadas em React com dados fictícios: Ocorrências, Nova ocorrência, Detalhe, Alunos, Ficha do aluno, Turmas e Relatórios. A navegação por hash e o shell comum (sidebar, topbar e menu móvel) estão prontos; `npm run build` passa (`tsc --noEmit` + Vite). As vistas de 360 px e 1280 px e o menu móvel foram verificados no browser; a lista de ocorrências liga cada linha ao respetivo detalhe. Falta substituir `features/dados/ficticios.ts` pela API nas sprints seguintes.
+**Estado em 12/12/2026:** o ecrã Entrar continua ligado à API e as páginas autenticadas estão implementadas em React com dados fictícios: Ocorrências, Nova ocorrência, Detalhe, Alunos, Ficha do aluno, Turmas e Relatórios. A navegação por hash e o shell comum (sidebar, topbar e menu móvel) estão prontos; `npm run build` passa (`tsc --noEmit` + Vite). As vistas de 360 px e 1280 px e o menu móvel foram verificados no browser, sem deslocamento lateral; todos os ecrãs têm um único `h1`, etiquetas em todos os controlos e Lighthouse de acessibilidade 1,0. A lista de ocorrências liga cada linha ao respetivo detalhe. Falta substituir `features/dados/ficticios.ts` pela API nas sprints seguintes.
 
 ---
 

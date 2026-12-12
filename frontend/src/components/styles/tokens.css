@@ -10,10 +10,12 @@
   --cor-neutra: #f1efea;
   --cor-destaque: #fbe7de;
   --cor-superficie-suave: #faf8f5;
+  --cor-superficie-hover: #faf9f7;
 
   /* Texto */
   --cor-tinta: #232323;
   --cor-tinta-suave: #5c564d;
+  --cor-sobre-tinta: #f6f2ea; /* texto sobre superfícies escuras (avatar, botão ativo) */
 
   /* Ação e destaque */
   --cor-primaria: #b23a1e;
@@ -24,8 +26,10 @@
   /* Estados */
   --cor-sucesso: #1f6b45;
   --cor-sucesso-fundo: #e7f2ea;
+  --cor-sucesso-borda: #cfe3d6;
   --cor-info: #2f5d7c;
   --cor-info-fundo: #e6eef4;
+  --cor-info-borda: #cfdde8;
   --cor-erro: #a61b1b;
   --cor-erro-fundo: #fbe7e2;
   --cor-erro-texto: #7a1414;
