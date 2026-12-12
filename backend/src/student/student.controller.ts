@@ -35,7 +35,7 @@ export class StudentController {
   listAllStudents(
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
     @Query('limit', new DefaultValuePipe(15), ParseIntPipe) limit: number,
-    @Query('classId') classId: string,
+    @Query('classId') classId?: string,
   ) {
     return this.studentService.listStudents({
       page,
@@ -64,11 +64,8 @@ export class StudentController {
 
   @Get(':id')
   @Profile(UserType.ADMIN, UserType.COORDINATOR, UserType.EMPLOYEE)
-  async findStudent(
-    @Param('name') name: string,
-    @Param('processNumber') processNumber?: string,
-  ) {
-    return this.studentService.findStudent(name, processNumber);
+  async findStudent(@Param('id', ParseUUIDPipe) id: string) {
+    return this.studentService.findStudent(id);
   }
 
   @Patch(':id')
