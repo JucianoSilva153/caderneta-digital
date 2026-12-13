@@ -11,6 +11,7 @@ import { IncidentController } from './incident.controller.js';
 
 const incidentServiceMock = {
   createIncident: vi.fn(),
+  cancelIncident: vi.fn(),
   addStudentToIncident: vi.fn(),
   addWitnessToIncident: vi.fn(),
   removeWitnessFromIncident: vi.fn(),
@@ -39,6 +40,9 @@ describe('IncidentController', () => {
       description: 'Ocorrência',
       local: 'Pátio',
       severity: IncidentSeverity.LOW,
+      students: [
+        { studentId: 'c0a80101-0000-4000-8000-000000000001', role: IncidentRole.VICTIM },
+      ],
     };
     incidentServiceMock.createIncident.mockResolvedValue({ id: 'incident-id' });
 
@@ -119,6 +123,28 @@ describe('IncidentController', () => {
       query.studentId,
       query.fromDate,
       query.toDate,
+    );
+  });
+
+  it('passes the cancellation reason and the authenticated user to the service', async () => {
+    const dto = { canceledReason: 'Registo duplicado' };
+    incidentServiceMock.cancelIncident.mockResolvedValue({ canceled: true });
+
+    await expect(
+      controller.cancelIncident('incident-id', dto, {
+        user: {
+          sub: 'user-id',
+          id: 'user-id',
+          email: 'coordinator@example.test',
+          userType: UserType.COORDINATOR,
+          exp: Math.floor(Date.now() / 1000) + 60,
+        },
+      }),
+    ).resolves.toEqual({ canceled: true });
+    expect(incidentServiceMock.cancelIncident).toHaveBeenCalledWith(
+      'incident-id',
+      dto,
+      'user-id',
     );
   });
 });

@@ -37,6 +37,20 @@ individual de cada aluno.
 | Processo | Git, GitHub, GitHub Projects (Kanban), Scrum |
 | Autenticação | JWT com controlo de acesso por perfil |
 
+## Estado do produto
+
+| Módulo | API | Interface | Situação |
+|---|---|---|---|
+| M1 — Autenticação e perfis | ✅ | ✅ | Login real; os menus ainda não variam por perfil e as contas só se criam e listam |
+| M2 — Turmas e alunos | ✅ | ✅ | Turnos, cursos, classes, turmas e alunos ligados à API |
+| M3 — Ocorrências | ✅ | ✅ | Registo multi-aluno, testemunhas, filtros e anulação ligados à API |
+| M4 — Medidas aplicadas | ✅ | ✅ | API com estado e auditoria; registo, consulta e mudança de estado ligados na ocorrência e na ficha |
+| M5 — Histórico do aluno | ❌ | ⚠️ | A ficha mostra ocorrências e medidas; falta o endpoint de histórico consolidado |
+
+O login, as turmas, os alunos, as ocorrências e as medidas persistem no PostgreSQL. Continuam
+em dados fictícios os **relatórios** (`frontend/src/components/features/dados/ficticios.ts`); o
+**histórico consolidado (M5)** ainda não tem endpoint.
+
 ## Como executar localmente
 
 Requisitos: Node.js 20 ou superior e Docker (ou um PostgreSQL 16 local).
@@ -60,23 +74,22 @@ cp .env.example .env        # Windows PowerShell: Copy-Item .env.example .env
 npx prisma generate
 npx prisma migrate deploy   # aplica as migrações versionadas
 npm run seed                # cria a conta de administrador (dados fictícios)
+npm run seed:demo           # dados de demonstração: 3 perfis, turmas, alunos, ocorrências e medidas
 npm run start:dev
-# API em http://localhost:3000/api/health
+# API em http://localhost:3000/api/health (a porta segue PORT, por omissão 3000)
 ```
 
 O `npm run seed` lê `SEED_MANAGER_EMAIL` e `SEED_MANAGER_PASSWORD` do `.env` e pode
-ser executado mais de uma vez (não duplica a conta).
+ser executado mais de uma vez (não duplica a conta). O `npm run seed:demo` é idempotente e
+cria as contas `admin.demo@caderneta.test`, `coordenador.demo@caderneta.test` e
+`funcionario.demo@caderneta.test`, todas com a palavra-passe `demo12345`.
 
 Para recomeçar a base de dados do zero:
 
 ```bash
 docker compose down -v && docker compose up -d
-cd backend && npx prisma migrate deploy && npm run seed
+cd backend && npx prisma migrate deploy && npm run seed && npm run seed:demo
 ```
-
-> Nota: esta pasta ("Lab #2") contém o carácter `#`, que o Vite não suporta bem. Por isso os
-> imports do frontend incluem a extensão (`./App.tsx`) e o `index.html` usa caminho relativo.
-> Se puderem, renomeiem a pasta para `Lab02` — o projeto funciona igual, sem o aviso do Vite.
 
 ### Frontend
 
@@ -92,23 +105,32 @@ aplicação, valida a sessão com `GET /api/auth/profile`. O Vite reencaminha `/
 `http://localhost:3000` (ver `frontend/vite.config.ts`). Para apontar para outra API,
 copiar `frontend/.env.example` para `.env` e definir `VITE_API_URL`.
 
-Depois de entrar, a aplicação mostra o ecrã **Ocorrências** em **dados fictícios**: a lista,
-os filtros, o registo e a anulação funcionam em memória (`frontend/src/components/features/
-incidents/dadosFicticios.ts`) e recarregar repõe o estado inicial. A API do Módulo 3 (issue
-#47) ainda não existe, por isso o ecrã não lê nem escreve no servidor.
+Depois de entrar, a aplicação abre em **Ocorrências** e navega por `#/ocorrencias`,
+`#/alunos`, `#/turmas` e `#/relatorios`, com páginas de detalhe para ocorrência e ficha de
+aluno. Ocorrências, alunos e turmas lêem e escrevem na API (`features/api/`); os relatórios
+e a gestão de medidas continuam em dados fictícios. A anulação de ocorrências ainda não tem
+endpoint nem acção no ecrã.
 
 ### API
 
-A API implementada é a de autenticação:
+As rotas usam o prefixo `/api`. Os guards `JwtAuthGuard` e `RolesGuard` são globais; só as
+rotas marcadas `@Public()` (saúde e login) dispensam token.
 
 | Rota | Métodos | Acesso |
 |---|---|---|
-| `GET /api/health` | GET | público |
-| `POST /api/auth/login` | POST | público |
-| `GET /api/auth/profile` | GET | `Authorization: Bearer <token>` |
+| `/api/health` | GET | público |
+| `/api/auth/login` | POST | público |
+| `/api/auth/profile` | GET | autenticado |
+| `/api/users` | POST · GET | ADMIN (POST) · ADMIN, COORDINATOR (GET) |
+| `/api/course` | GET · POST · PATCH · DELETE | ADMIN |
+| `/api/shift` | GET · POST · PATCH · DELETE | leitura ADMIN, COORDINATOR · escrita ADMIN |
+| `/api/class` | GET · POST · PATCH · DELETE | ADMIN, COORDINATOR |
+| `/api/grade` | GET · POST · PATCH · DELETE | ADMIN, COORDINATOR |
+| `/api/student` | CRUD + `GET search` | leitura todos os perfis · escrita ADMIN, COORDINATOR |
+| `/api/incident` | POST · GET · GET `:id` · PATCH `:id/cancel` · POST `:id/students` · POST/DELETE `:id/witnesses` | leitura e criação todos os perfis · gestão e anulação ADMIN, COORDINATOR |
+| `/api/measure` | POST · GET · GET `:id` · PATCH `:id` | escrita ADMIN, COORDINATOR · leitura todos os perfis |
 
-Perfis: `ADMIN`, `COORDINATOR` e `EMPLOYEE`. O controlo por perfil está nas rotas
-protegidas por `JwtAuthGuard` e `RolesGuard`.
+Falta ligar a interface de **medidas** (a API já existe) e os **relatórios**.
 
 ## Documentação
 
@@ -120,8 +142,9 @@ protegidas por `JwtAuthGuard` e `RolesGuard`.
   e as seis imagens em 360 px e 1280 px (galeria abaixo).
 - [Guia de implementação frontend](docs/frontend/componentes.md) — estrutura de pastas,
   responsabilidade dos componentes, contrato com a API e checklist de acessibilidade.
-- **Manual do utilizador:** a preencher na Sprint 5.
-- **Relatório de testes:** a preencher na Sprint 5.
+- [Manual do utilizador](docs/manual-utilizador.md) — instalação, perfis e fluxos de utilização.
+- [Relatório de testes](docs/relatorio-testes.md) — 170 unitários e 12 e2e, com limitações e
+  defeitos conhecidos.
 
 ## Protótipo da interface
 

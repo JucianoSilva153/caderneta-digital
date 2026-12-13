@@ -31,7 +31,12 @@ export default function App() {
       case 'nova-ocorrencia':
         return <NewOccurrencePage alunoInicial={parametros.get('aluno') ?? undefined} />;
       case 'detalhe-ocorrencia':
-        return <OccurrenceDetailPage ocorrenciaId={ocorrenciaId} />;
+        return (
+          <OccurrenceDetailPage
+            ocorrenciaId={ocorrenciaId}
+            perfil={sessao.utilizador.userType}
+          />
+        );
       case 'alunos':
         return <StudentsPage turmaInicial={parametros.get('turma') ?? undefined} />;
       case 'ficha-aluno':

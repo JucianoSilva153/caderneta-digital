@@ -1,161 +1,174 @@
 # Sprint 5
 
 **Datas:** 10/12/2026 – 13/12/2026 · **Semanas simuladas:** 9 e 10 · **Duração real:** 4 dias
-**Estado:** encerrada a 13/12/2026 **sem itens do produto mínimo fechados** · **Etiqueta Git:** `sprint-5`
-**Registo:** Yuri (SM) · **Execução registada por** Juciano (PO)
+**Estado:** encerrada a 13/12/2026 · **Etiqueta Git:** `sprint-5` (a mover no fecho)
+**Registo:** Yuri (SM) · **Execução e actualização registada por** Juciano (PO)
 
 > **Contexto.** A Sprint 4 fechou só com o login ligado à API (#20). O Módulo 2 e o Módulo 3
 > transitaram para esta sprint com os donos do plano: Pimba no backend (#45, #47), Mayele no
 > frontend de turmas e alunos (#46) e Juciano no frontend de ocorrências (#48).
 >
-> **Resultado.** Só o #48 avançou, e ficou em dados fictícios. O #45, #46 e #47 continuam
-> abertos. Este documento regista o que aconteceu, incluindo a correção de âmbito de 10/12.
+> **Resultado.** O M2, o M3 e o M4 ficaram funcionais de ponta a ponta. O M5 não foi entregue.
+> O trabalho entrou quase todo entre 11 e 13/12, depois da correcção de âmbito de 10/12.
 
 ## Objectivo da Sprint 5
 
-Fechar o percurso vertical da aplicação — autenticação, turmas e alunos, ocorrências — com
-API e ecrã ligados, até **13/12/2026**.
+Fechar o percurso vertical da aplicação — autenticação, turmas e alunos, ocorrências — com API
+e ecrã ligados, até **13/12/2026**.
 
 ## Âmbito e resultado
 
 | Item | Issue | Dono no plano | Resultado |
 |---|---|---|---|
-| S5-01 Backend do M2 | #45 | Pimba | **Não entregue** — sem trabalho |
-| S5-02 Frontend do M2 | #46 | Mayele | **Não entregue** — sem trabalho |
-| S5-03 Backend do M3 | #47 | Pimba | **Não entregue** — sem trabalho |
-| S5-04 Frontend do M3 | #48 | Juciano | **Parcial** — ecrã completo em dados fictícios; falta a ligação à API |
+| S5-01 Backend do M2 | #45 | Pimba | **Concluído** — PR #62; 5 módulos, 3 migrações e 15 ficheiros de teste |
+| S5-02 Frontend do M2 | #46 | Mayele | **Concluído** — turmas, alunos e ficha ligados à API |
+| S5-03 Backend do M3 | #47 | Pimba | **Concluído** — PR #64; revisão de Juciano acrescentou RN-02, leitura para `EMPLOYEE` e anulação |
+| S5-04 Frontend do M3 | #48 | Juciano | **Concluído** — multi-aluno, testemunhas, data e anulação |
 | S5-05 Login ligado à API | #20 | Mayele | **Concluído na S4** (PR #41, `7744b65`) |
-| S5-06 Registo da sprint | #49 | Yuri | **Concluído** — S4 no PR #56, S5 neste documento |
+| S5-06 Registo da sprint | #49 | Yuri | **Concluído** — S4 no PR #56; S5 neste documento |
 | S5-07 Quadro | — | Yuri | **Pendente** — `Iteration` a atribuir à mão no Projects |
+| S5-08 Medidas aplicadas | #25 | ninguém → Pimba/Juciano | **Concluído** — backend do Pimba (PR #66), filtros e interface de Juciano |
+| S5-09 Histórico do aluno | #26 | ninguém → Pimba | **Não entregue** — começado, sem commits |
 
-O **#48 não fecha**: um dos critérios de aceitação é «sem dados simulados: lê e escreve na
-API». Enquanto o #47 não existir, o ecrã não cumpre esse critério. As quatro issues do M2/M3
-(#45–#48) ficam abertas.
+**Fora do âmbito entregue:** o histórico consolidado do aluno (M5) e os relatórios, que
+continuam em dados fictícios. O M4 entrou por decisão da equipa a 12/12, quando ficou claro que
+o Pimba já o tinha começado.
 
-**Fora do âmbito:** M4 — medidas aplicadas (#25) e M5 — histórico do aluno (#26). Sem entrega.
-
-## Correção de âmbito a 10/12
+## Correcção de âmbito a 10/12
 
 A 10/12 foram abertos e mergeados dois PRs que **não deviam ter existido**:
 
 - **#53** (`3076a19`) — backend dos M2 e M3, que era do Pimba;
 - **#54** (`d9e31a7`) — frontend de turmas e alunos (do Mayele) mais ocorrências.
 
-Justificação dada na altura: recuperar o atraso da S4. O efeito real foi outro: retirou ao
-Pimba e ao Mayele o trabalho que lhes estava atribuído e deixou a equipa sem contribuições
-próprias. O autor dos commits era o Juciano, não os donos das tarefas.
-
-**Correção no mesmo dia (PR de revert).** O backend voltou ao estado da `sprint-3` — saíram
-`backend/src/academic/`, `backend/src/incident/`, o `academic.e2e-spec.ts` e as linhas
-acrescentadas ao `seed.ts`. Saíram também as páginas **Turmas** e **Alunos** e o cliente HTTP
-do M2. O que ficou é apenas o #48, agora sobre dados fictícios.
-
-O registo anterior desta sprint dava o M2 e o M3 como concluídos. Este substitui-o.
+O autor dos commits era o Juciano, não os donos das tarefas. O revert (PR #59) devolveu o
+backend ao estado da `sprint-3` e deixou apenas o #48 em dados fictícios. A partir daí, cada
+dono refez o seu trabalho na própria branch — e foi isso que permitiu chegar a 13/12 com o
+M2, o M3 e o M4 a funcionar.
 
 ## O que ficou entregue
 
-### Ecrã de ocorrências (#48, parcial)
+### Backend do M2 (#45, Pimba) — PR #62
 
-- Lista de ocorrências com data, local, gravidade, descrição, alunos com papel e testemunhas.
-- Filtros por turma e por período (de/até), com botão de limpeza.
-- Registo com data, local, gravidade, descrição, **vários alunos** com papel por aluno
-  (suspeito/vítima/testemunha) e testemunhas com ligação à escola.
-- A turma de cada aluno é guardada **no momento da ocorrência** — não muda com transições.
-- Anulação com motivo obrigatório, num formulário próprio dentro do cartão (sem `window.prompt`),
-  visível apenas a `ADMIN` e `COORDINATOR`.
-- Estados de erro e de sucesso anunciados (`role="alert"` / `role="status"`), aviso de que os
-  dados são fictícios, estilos responsivos a 360 px e 1280 px.
-- Dados em memória em `frontend/src/components/features/incidents/dadosFicticios.ts`: 2 turmas,
-  5 alunos e 2 ocorrências. Recarregar repõe o estado inicial.
+Cinco módulos NestJS com CRUD, validação e controlo por perfil: cursos, turnos, classes,
+turmas e alunos, com pesquisa por nome/processo e encarregados. Três migrações:
+`birthYear` → `birthDate`, `Class` → `ClassGroup` e unicidade de telefone/e-mail do encarregado.
 
-**O que falta para fechar o #48:** trocar as funções de `dadosFicticios.ts` por pedidos a
-`/api/incidents`, que depende do #47. O ecrã já segue esse contrato.
+### Backend do M3 (#47, Pimba) e revisão
 
-### Verificação
+O Pimba entregou o registo de ocorrências, associação de alunos, testemunhas e filtros. A
+revisão de Juciano fechou três buracos:
+
+- **RN-02 imposta no servidor:** a ocorrência é criada atomicamente com pelo menos um aluno;
+  sem alunos devolve 400 e não ficam registos órfãos;
+- **leitura para `EMPLOYEE`:** quem regista uma ocorrência passa a poder vê-la;
+- **anulação:** `PATCH /api/incident/:id/cancel`, com motivo obrigatório, `canceledBy` e
+  `status: REJECTED`; segunda anulação dá 409.
+
+### Frontend do M2/M3 (#46/#48, Mayele e Juciano)
+
+Navegação própria (`#/ocorrencias`, `#/alunos`, `#/turmas`, `#/relatorios`) e cliente HTTP em
+`features/api/`. O formulário de ocorrência passou a aceitar **vários alunos com papel**,
+**testemunhas com ligação à escola** e **data escolhida**, e o detalhe tem anulação com motivo
+para `ADMIN`/`COORDINATOR`.
+
+### Medidas aplicadas (#25, Pimba e Juciano)
+
+Backend com estado (`PENDING`/`FULFILLED`/`UNFULFILLED`), prazo, destaque de atraso e auditoria
+(`MeasureAudit`), mais filtros por aluno, ocorrência e estado. No frontend, a medida é
+registada e consultada na ocorrência e na ficha do aluno.
+
+### Migrações seguras
+
+As migrações 4 e 5 eram destrutivas: `DROP COLUMN "birthYear"` + `ADD "birthDate" NOT NULL`
+falhava com alunos, e `Class` era apagada e recriada vazia. Foram reescritas para **backfill**
+e **renomeação**, e aplicadas numa base com dados sem perda.
+
+## Verificação
 
 | Verificação | Resultado |
 |---|---|
-| `npm test` (backend) | **31/31** em 5 ficheiros |
-| `npm run test:e2e` (backend) | **12/12** (segurança: JWT e perfis) |
-| `npx tsc --noEmit` (backend) | 0 erros |
-| `npm run build` (frontend) | `tsc --noEmit` + `vite build` sem erros |
-| `prisma migrate deploy` | sem migrações pendentes |
+| `npm test` (backend) | **170/170** em 26 ficheiros |
+| `npm run test:e2e` | **12/12** (segurança) |
+| `npx tsc --noEmit` + `nest build` | 0 erros |
+| `npm run build` (frontend) | 59 módulos, sem erros |
+| `prisma migrate deploy` | aplicado numa base com alunos e turmas, sem perda |
+| `seed` + `seed:demo` | base reposta de zero com 3 perfis e dados de demonstração |
 
-O frontend não tem testes automatizados: os 31 unitários e os 12 e2e são do backend, que
-nesta sprint **não foi alterado**. O ecrã do #48 foi verificado com `tsc` e `vite build`, não
-com testes de comportamento.
+Verificação HTTP manual: `EMPLOYEE` lê ocorrências e medidas; cria ocorrência com 2 alunos e 1
+testemunha; recebe 400 sem alunos e 403 ao anular ou criar medidas; `COORDINATOR` anula e
+muda o estado da medida. Detalhe em [relatório de testes](../docs/relatorio-testes.md).
 
 ## Reuniões diárias
 
 | Data | Registo |
 |---|---|
-| 10/12 | Abertura dos PRs #53 e #54 para o backend e frontend dos M2/M3. Ainda no mesmo dia, a correção de âmbito: os módulos eram do Pimba e do Mayele, os PRs foram revertidos e o #48 ficou em dados fictícios. |
-| 11/12 | Sem trabalho registado. |
-| 12/12 | Sem trabalho registado. |
-| 13/12 | Sprint encerrada: registo, verificação e fecho. Nenhum item do produto mínimo fecha. |
+| 10/12 | Abertura dos PRs #53/#54 e correcção de âmbito no mesmo dia. O #48 fica em dados fictícios. |
+| 11/12 | Pimba: backend do M2 (turnos, turmas, cursos, classes, alunos). Mayele: páginas de turmas, alunos e ocorrências. |
+| 12/12 | Pimba: API de ocorrências, seed de demonstração e backend de medidas. Mayele: ligação à API. Juciano: revisão do #47, RN-02, anulação e registo. |
+| 13/12 | Fecho: interface de medidas, migrações seguras, verificação final e tag. |
 
 ## Revisão da Sprint (13/12/2026)
 
-**Demonstração.** Com a conta do seed, entrar na aplicação e percorrer o ecrã de ocorrências:
-filtrar por turma, registar uma ocorrência com dois alunos e uma testemunha, ver a lista
-atualizada e anular como `ADMIN`. Os dados são fictícios e não saem do browser.
+**Demonstração.** Entrar com `coordenador.demo@caderneta.test` / `demo12345`, percorrer
+Turmas, Alunos, Ficha, Ocorrências e Relatórios. Registar uma ocorrência com dois alunos e uma
+testemunha, abrir o detalhe, registar uma medida e mudá-la para «Cumprida», anular a ocorrência
+com motivo. Repetir com `funcionario.demo@caderneta.test`: vê ocorrências e medidas, mas recebe
+403 ao anular ou criar medidas.
 
 **Retorno do coordenador de turno.** Não há retorno registado; o PO representa-o.
 
-**Backlog reordenado?** Sim: #45–#48 continuam abertos, com os donos do plano. O #25 e o #26
-seguem no backlog. O #20 e o #49 estão fechados.
+**Backlog reordenado?** Sim: o M5 (#26) e os relatórios ficam como próximos itens; o #45–#48 e
+o #25 podem fechar depois da revisão. O #20 e o #49 estão fechados.
 
 ## Retrospectiva (10–13/12/2026)
 
 | O que correu bem | O que correu mal | O que vamos mudar |
 |---|---|---|
-| O erro de âmbito foi detetado e corrigido no mesmo dia, antes de ficar como entrega. | Começou por se fazer o trabalho dos outros dois membros em vez de o cobrar. | Nenhum PR fora do dono da issue; se o dono não entrega, escala-se, não se substitui. |
-| O ecrã do #48 ficou completo e testável, com anulação sem `window.prompt`. | Ficou em dados fictícios: sem a API do #47 não fecha o critério de aceitação. | Fazer backend e frontend do mesmo módulo na mesma ronda, com um só dono por camada. |
-| A verificação do backend confirma que o revert não partiu nada (31 + 12 verdes). | Duas sprints seguidas sem entregar o M2/M3. | Reduzir o âmbito da sprint a um módulo por vez. |
-| O registo diz o que não foi feito e porque foi revertido. | Revisão continua concentrada no autor; o quadro segue sem `Iteration`. | Fechar o quadro no dia 1 e pedir revisão a quem não escreveu o código. |
+| A correcção de âmbito funcionou: os donos refizeram o trabalho e o produto fechou. | Duas tentativas para o mesmo trabalho e dois PRs revertidos. | Nenhum PR fora do dono da issue; se o dono não entrega, escala-se, não se substitui. |
+| O backend passou de 31 para 170 testes e o M3/M4 ficaram cobertos. | O M5 não arrancou e os relatórios continuam fictícios. | Fechar um módulo por vez, com backend, interface e testes na mesma ronda. |
+| As migrações destrutivas foram detectadas e corrigidas antes da entrega. | A revisão continuou concentrada no autor e houve auto-merges. | Proibir auto-merge; cada PR tem revisor nomeado antes de abrir. |
+| A equipa entregou o produto mínimo com uma demo guiada. | O quadro continua sem `Iteration` e o frontend não tem testes. | Fechar o quadro no dia 1 e acrescentar testes de interface. |
 
 ## Contribuições e revisões
 
 | Membro | Contribuição na S5 | Revisão na S5 |
 |---|---|---|
-| Juciano | Ecrã de ocorrências (#48, em dados fictícios), correção de âmbito, registos da S4 e S5 | — (auto-revisão; o GitHub não permite autoaprovação) |
-| Yuri | Registo da S5 (este documento) e o da S4 | — |
-| Mayele | — | — |
-| Pimba | — | — |
+| Pimba | Backend do M2 (#45), backend do M3 (#47), backend de medidas (#25), seed de demonstração | — |
+| Mayele | Frontend do M2/M3 ligado à API (#46/#48) | — |
+| Juciano | Revisão do #47 (RN-02, `EMPLOYEE`, anulação), formulário multi-aluno, interface de medidas, migrações, README e relatório | Revisão do #47 e do #66 |
+| Yuri | Registo da S5 e da S4; diagrama de casos de uso | Merge do #61 |
 
-**Nota honesta.** Os PRs #53 e #54 foram escritos pelo Juciano sobre tarefas do Pimba e do
-Mayele e foram revertidos. Com isso, **nenhum dos dois tem contribuição nesta sprint** e o
-critério «cada membro com contribuição e revisão» volta a não ser cumprido. É a terceira
-sprint seguida com esta falha; fica registado, não corrigido.
+**Nota honesta.** O critério «cada membro com contribuição e revisão» fica cumprido de forma
+parcial: há contribuição dos quatro, mas a revisão cruzada formal continua fraca e os PRs #62,
+#64 e #66 foram auto-mergeados.
 
 ## Medidas de fluxo (S5)
 
 | Medida | Valor | Nota |
 |---|---|---|
-| **WIP máximo** | 2 PRs abertos em simultâneo | #53 e #54, ambos revertidos no mesmo dia. |
-| **Débito** | 0 itens fechados do produto mínimo | #48 parcial; #45, #46 e #47 sem entrega. |
-| **Idade do item mais antigo em curso** | 6 dias (#45–#48) | Criados a 07/12, ainda abertos a 13/12. |
-| **Tempo de ciclo** | < 1 dia | O PR de correção de âmbito foi aberto e mergeado a 10/12. |
-| **Retrabalho** | 2 PRs revertidos | Trabalho feito fora do dono da tarefa. |
+| **WIP máximo** | 2 PRs abertos em simultâneo | #61 e #62 a 12/12; depois #64 e #66. |
+| **Débito** | 2 itens em falta | M5 e relatórios; todo o resto do produto mínimo foi entregue. |
+| **Idade do item mais antigo em curso** | 6 dias (#26) | Criado a 07/12, ainda aberto. |
+| **Tempo de ciclo** | #62 ~3 dias; #64 e #66 < 1 dia | Trabalho concentrado entre 11 e 12/12. |
+| **Retrabalho** | 2 PRs revertidos (#53, #54) | Recuperado depois pelos donos. |
 
 ## Riscos e dívida assumida
 
-1. **Produto mínimo incompleto.** Turmas, alunos e ocorrências não estão funcionais: o ecrã de
-   ocorrências não tem API. As histórias H-01 a H-09 continuam por cumprir.
-2. **Dados fictícios no ecrã.** O #48 demonstra o fluxo, mas não persiste nada. Fechá-lo exige
-   o #47.
-3. **Revisão concentrada no autor.** Não houve segunda pessoa a rever; o critério de revisão
-   cruzada não foi cumprido.
-4. **Quadro desatualizado.** A `Iteration` das issues tem de ser atribuída à mão no Projects.
-5. **M4 e M5 não iniciados.** Medidas aplicadas (#25) e histórico do aluno (#26) seguem no
-   backlog.
+1. **M5 sem backend.** A ficha mostra ocorrências e medidas, mas não há histórico consolidado.
+2. **Relatórios fictícios.** `ReportsPage` continua a ler de `features/dados/ficticios.ts`.
+3. **Zero testes de frontend.** A verificação é `tsc` + `vite build` e inspecção manual.
+4. **Revisão fraca.** Auto-merges e ausência de comentários de revisão nos PRs principais.
+5. **Quadro desatualizado.** A `Iteration` das issues tem de ser atribuída no Projects.
+6. **RF-02 e RF-03 incompletos.** Os menus não variam por perfil e as contas só se criam e
+   listam; não há edição nem desactivação.
 
 ## Fecho
 
-A etiqueta `sprint-5` aponta para o merge `devJuciano → main` que contém a correção de âmbito
-e este registo. Não fecha issues de produto: o único item fechado é o registo (#49).
+A etiqueta `sprint-5` ainda aponta para `65c8066` (merge do #60). Depois de este registo ser
+mergeado na `main`, deve ser movida para esse merge:
 
 ```bash
-git tag -f -a sprint-5 -m "Sprint 5 - ecra de ocorrencias em dados ficticios; M2/M3 por entregar"
+git tag -f -a sprint-5 -m "Sprint 5 - M2, M3 e M4 funcionais; M5 e relatorios por entregar"
 git push -f origin sprint-5
 ```

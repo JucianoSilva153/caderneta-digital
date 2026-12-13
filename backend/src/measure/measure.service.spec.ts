@@ -152,10 +152,10 @@ describe('MeasureService', () => {
     ]);
     prismaMock.measure.count.mockResolvedValue(1);
 
-    const result = await service.getAllMeasures(2, 10);
+    const result = await service.getMeasures({ page: 2, limit: 10 });
 
     expect(prismaMock.measure.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ skip: 10, take: 10 }),
+      expect.objectContaining({ skip: 10, take: 10, where: {} }),
     );
     expect(result).toMatchObject({
       total: 1,
@@ -216,12 +216,40 @@ describe('MeasureService', () => {
     );
   });
 
+  it('filters measures by student, incident and state', async () => {
+    prismaMock.measure.findMany.mockResolvedValue([]);
+    prismaMock.measure.count.mockResolvedValue(0);
+
+    await service.getMeasures({
+      page: 1,
+      limit: 10,
+      studentId: 'c0a80101-0000-4000-8000-000000000001',
+      incidentId: 'c0a80101-0000-4000-8000-000000000002',
+      state: MeasureState.PENDING,
+    });
+
+    const expectedWhere = {
+      incidentStudent: {
+        studentId: 'c0a80101-0000-4000-8000-000000000001',
+        incidentId: 'c0a80101-0000-4000-8000-000000000002',
+      },
+      state: MeasureState.PENDING,
+    };
+
+    expect(prismaMock.measure.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: expectedWhere }),
+    );
+    expect(prismaMock.measure.count).toHaveBeenCalledWith({
+      where: expectedWhere,
+    });
+  });
+
   it('rejects invalid pagination values', async () => {
-    await expect(service.getAllMeasures(0, 10)).rejects.toThrow(
-      'A página deve ser um inteiro maior que zero.',
-    );
-    await expect(service.getAllMeasures(1, 11)).rejects.toThrow(
-      'O limite deve estar entre 1 e 10.',
-    );
+    await expect(
+      service.getMeasures({ page: 0, limit: 10 }),
+    ).rejects.toThrow('A página deve ser um inteiro maior que zero.');
+    await expect(
+      service.getMeasures({ page: 1, limit: 101 }),
+    ).rejects.toThrow('O limite deve estar entre 1 e 100.');
   });
 });

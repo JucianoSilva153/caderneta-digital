@@ -4,12 +4,15 @@ import Icone from '../ui/Icone.tsx';
 import { classeChip } from '../ui/estado.ts';
 import { obterAluno } from '../features/api/alunosApi.ts';
 import { listarOcorrencias } from '../features/api/ocorrenciasApi.ts';
+import { listarMedidas } from '../features/api/medidasApi.ts';
 import { listarTurmas } from '../features/api/turmasApi.ts';
 import {
   NOMES_ESTADO,
   NOMES_GRAVIDADE,
+  NOMES_MEDIDA,
   iniciais,
   type Aluno,
+  type Medida,
   type Ocorrencia,
   type Turma,
 } from '../features/api/tipos.ts';
@@ -45,6 +48,7 @@ export default function StudentRecordPage({ alunoId }: Props) {
   const [aluno, setAluno] = useState<Aluno | null>(null);
   const [turmas, setTurmas] = useState<Turma[]>([]);
   const [ocorrencias, setOcorrencias] = useState<Ocorrencia[]>([]);
+  const [medidas, setMedidas] = useState<Medida[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
   const tituloRef = useRef<HTMLHeadingElement>(null);
@@ -84,15 +88,18 @@ export default function StudentRecordPage({ alunoId }: Props) {
         return;
       }
 
-      const [turmasOuErro, ocorrenciasOuErro] = await Promise.allSettled([
-        listarTurmas(),
-        listarOcorrencias({ studentId: alunoId }),
-      ]);
+      const [turmasOuErro, ocorrenciasOuErro, medidasOuErro] =
+        await Promise.allSettled([
+          listarTurmas(),
+          listarOcorrencias({ studentId: alunoId }),
+          listarMedidas({ studentId: alunoId, limit: 100 }),
+        ]);
 
       if (!ativo) return;
 
       if (turmasOuErro.status === 'fulfilled') setTurmas(turmasOuErro.value.data);
       if (ocorrenciasOuErro.status === 'fulfilled') setOcorrencias(ocorrenciasOuErro.value);
+      if (medidasOuErro.status === 'fulfilled') setMedidas(medidasOuErro.value.data);
 
       setCarregando(false);
     }
@@ -303,14 +310,50 @@ export default function StudentRecordPage({ alunoId }: Props) {
             <div className="cartao-cabecalho">
               <div className="linha-com-icone">
                 <h2 id="medidas-aluno">Medidas</h2>
-                <span className="contador">0</span>
+                <span className="contador">{medidas.length}</span>
               </div>
               <span className="etiqueta-seccao">Pedagógicas</span>
             </div>
 
-            <div className="estado-vazio compacto">
-              <p>A gestão de medidas ainda não tem endpoint na API.</p>
-            </div>
+            {medidas.length === 0 ? (
+              <div className="estado-vazio compacto">
+                <p>Este aluno ainda não tem medidas registadas.</p>
+              </div>
+            ) : (
+              <ul className="pilha">
+                {medidas.map((medida) => (
+                  <li key={medida.id} className="pilha">
+                    <div className="linha-entre">
+                      <strong>{medida.description}</strong>
+                      <span className={classeChip(NOMES_MEDIDA[medida.state])}>
+                        {NOMES_MEDIDA[medida.state]}
+                      </span>
+                    </div>
+                    <span className="texto-secundario pequeno">
+                      {resumir(medida.incidentStudent.incident.description, 60)}
+                    </span>
+                    <span className="texto-secundario pequeno">
+                      {medida.dueDate
+                        ? `Prazo: ${formatarData(medida.dueDate)}`
+                        : 'Sem prazo definido'}
+                    </span>
+                    {medida.isOverdue && (
+                      <span className="texto-erro pequeno">Medida em atraso</span>
+                    )}
+                    {medida.observation && (
+                      <p className="texto-secundario pequeno">{medida.observation}</p>
+                    )}
+                    <a
+                      className="ligacao-acao"
+                      href={`#/ocorrencias/${encodeURIComponent(medida.incidentStudent.incident.id)}`}
+                    >
+                      Abrir ocorrência
+                      <Icone nome="abrir" tamanho={14} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
 
           <section className="cartao" aria-labelledby="encarregado-aluno">

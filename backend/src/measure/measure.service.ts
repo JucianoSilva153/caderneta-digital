@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { CreateMeasureDto } from './dto/create-measure.dto.js';
+import { FindMeasuresQueryDto } from './dto/find-measures-query.dto.js';
 import { UpdateMeasureDto } from './dto/update-measure.dto.js';
 import { MeasureState, Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -126,27 +127,44 @@ export class MeasureService {
     }
   }
 
-  async getAllMeasures(page: number, limit: number) {
+  async getMeasures(query: FindMeasuresQueryDto) {
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 10;
+
     if (!Number.isInteger(page) || page < 1) {
       throw new BadRequestException(
         'A página deve ser um inteiro maior que zero.',
       );
     }
 
-    if (!Number.isInteger(limit) || limit < 1 || limit > 10) {
-      throw new BadRequestException('O limite deve estar entre 1 e 10.');
+    if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+      throw new BadRequestException('O limite deve estar entre 1 e 100.');
+    }
+
+    const where: Prisma.MeasureWhereInput = {};
+
+    if (query.studentId || query.incidentId) {
+      where.incidentStudent = {
+        ...(query.studentId ? { studentId: query.studentId } : {}),
+        ...(query.incidentId ? { incidentId: query.incidentId } : {}),
+      };
+    }
+
+    if (query.state) {
+      where.state = query.state;
     }
 
     const now = new Date();
     const skip = (page - 1) * limit;
     const [measures, total] = await Promise.all([
       this.prisma.measure.findMany({
+        where,
         skip,
         take: limit,
         orderBy: { date: 'desc' },
         include: measureInclude,
       }),
-      this.prisma.measure.count(),
+      this.prisma.measure.count({ where }),
     ]);
 
     return {

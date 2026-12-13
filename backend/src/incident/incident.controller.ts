@@ -2,6 +2,7 @@ import {
   Controller,
   Get,
   Post,
+  Patch,
   Body,
   Param,
   Delete,
@@ -15,6 +16,7 @@ import { IncidentService } from './incident.service.js';
 import { CreateIncidentDto } from './dto/create-incident.dto.js';
 import { CreateIncidentStudentDto } from './dto/create-incident-student.dto.js';
 import { CreateWitnessDto } from './dto/create-witness.dto.js';
+import { CancelIncidentDto } from './dto/cancel-incident.dto.js';
 import { UserType } from '../../generated/prisma/enums.js';
 import { Profile } from '../security/jwt/decorators/profiles.decorator.js';
 import type { AuthTokenPayload } from '../security/jwt/guards/auth-token-payload.js';
@@ -34,6 +36,20 @@ export class IncidentController {
   ) {
     return this.incidentService.createIncident(
       createIncidentDto,
+      request.user.sub,
+    );
+  }
+
+  @Patch(':id/cancel')
+  @Profile(UserType.ADMIN, UserType.COORDINATOR)
+  cancelIncident(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() cancelIncidentDto: CancelIncidentDto,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    return this.incidentService.cancelIncident(
+      id,
+      cancelIncidentDto,
       request.user.sub,
     );
   }
@@ -67,13 +83,13 @@ export class IncidentController {
   }
 
   @Get(':id')
-  @Profile(UserType.ADMIN, UserType.COORDINATOR)
+  @Profile(UserType.ADMIN, UserType.COORDINATOR, UserType.EMPLOYEE)
   findIncidentById(@Param('id', ParseUUIDPipe) id: string) {
     return this.incidentService.findIncidentById(id);
   }
 
   @Get()
-  @Profile(UserType.ADMIN, UserType.COORDINATOR)
+  @Profile(UserType.ADMIN, UserType.COORDINATOR, UserType.EMPLOYEE)
   filterIncidents(@Query() query: FindIncidentsQueryDto) {
     return this.incidentService.filterIncidents(
       query.classId,

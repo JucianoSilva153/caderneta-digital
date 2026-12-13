@@ -19,8 +19,11 @@ const prismaMock = {
   incident: {
     create: vi.fn(),
     findMany: vi.fn(),
+    findUnique: vi.fn(),
+    update: vi.fn(),
   },
   student: {
+    findMany: vi.fn(),
     findUnique: vi.fn(),
   },
   incidentStudent: {
@@ -38,6 +41,17 @@ const prismaError = (code: string) =>
     clientVersion: 'test',
   });
 
+const baseDto = {
+  description: 'Discussão no intervalo',
+  local: 'Pátio',
+  date: '2026-12-10T09:30:00.000Z',
+  severity: IncidentSeverity.MEDIUM,
+  students: [
+    { studentId: 'student-1', role: IncidentRole.SUSPECT },
+    { studentId: 'student-2', role: IncidentRole.VICTIM },
+  ],
+};
+
 describe('IncidentService', () => {
   let service: IncidentService;
 
@@ -53,39 +67,159 @@ describe('IncidentService', () => {
     service = module.get<IncidentService>(IncidentService);
   });
 
-  it('creates an incident without requiring student associations', async () => {
-    const dto = {
-      description: 'Discussão no intervalo',
-      local: 'Pátio',
-      date: '2026-12-10T09:30:00.000Z',
-      severity: IncidentSeverity.MEDIUM,
-    };
+  it('creates the incident, the students and the witnesses in one write', async () => {
+    prismaMock.student.findMany.mockResolvedValue([
+      { id: 'student-1', classId: 'class-1' },
+      { id: 'student-2', classId: 'class-2' },
+    ]);
     const createdIncident = {
       id: 'incident-id',
-      ...dto,
+      description: baseDto.description,
       status: IncidentStatus.PENDING,
-      incidentStudents: [],
-      witnesses: [],
+      incidentStudents: [{ id: 'link-1' }, { id: 'link-2' }],
+      witnesses: [{ id: 'witness-1' }],
     };
     prismaMock.incident.create.mockResolvedValue(createdIncident);
 
-    await expect(service.createIncident(dto, 'user-id')).resolves.toEqual(
-      createdIncident,
-    );
+    await expect(
+      service.createIncident(
+        {
+          ...baseDto,
+          witnesses: [
+            { name: 'Professor Paulo', bond: WitnessBond.TEACHER },
+          ],
+        },
+        'user-id',
+      ),
+    ).resolves.toEqual(createdIncident);
 
+    expect(prismaMock.student.findMany).toHaveBeenCalledWith({
+      where: { id: { in: ['student-1', 'student-2'] } },
+      select: { id: true, classId: true },
+    });
     expect(prismaMock.incident.create).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({
-          description: dto.description,
-          date: new Date(dto.date),
-          local: dto.local,
+          description: baseDto.description,
+          date: new Date(baseDto.date),
+          local: baseDto.local,
           severity: IncidentSeverity.MEDIUM,
           status: IncidentStatus.PENDING,
           registeredByUser: { connect: { id: 'user-id' } },
+          incidentStudents: {
+            create: [
+              {
+                role: IncidentRole.SUSPECT,
+                student: { connect: { id: 'student-1' } },
+                classAtIncident: { connect: { id: 'class-1' } },
+              },
+              {
+                role: IncidentRole.VICTIM,
+                student: { connect: { id: 'student-2' } },
+                classAtIncident: { connect: { id: 'class-2' } },
+              },
+            ],
+          },
+          witnesses: {
+            create: [
+              { name: 'Professor Paulo', bond: WitnessBond.TEACHER },
+            ],
+          },
         }),
       }),
     );
-    expect(prismaMock.student.findUnique).not.toHaveBeenCalled();
+  });
+
+  it('rejects the same student associated twice', async () => {
+    await expect(
+      service.createIncident(
+        {
+          ...baseDto,
+          students: [
+            { studentId: 'student-1', role: IncidentRole.SUSPECT },
+            { studentId: 'student-1', role: IncidentRole.VICTIM },
+          ],
+        },
+        'user-id',
+      ),
+    ).rejects.toBeInstanceOf(BadRequestException);
+
+    expect(prismaMock.student.findMany).not.toHaveBeenCalled();
+    expect(prismaMock.incident.create).not.toHaveBeenCalled();
+  });
+
+  it('rejects the incident when one of the students does not exist', async () => {
+    prismaMock.student.findMany.mockResolvedValue([
+      { id: 'student-1', classId: 'class-1' },
+    ]);
+
+    await expect(
+      service.createIncident(baseDto, 'user-id'),
+    ).rejects.toBeInstanceOf(NotFoundException);
+    expect(prismaMock.incident.create).not.toHaveBeenCalled();
+  });
+
+  it('cancels an incident with a reason and the authenticated user', async () => {
+    prismaMock.incident.findUnique.mockResolvedValue({
+      id: 'incident-id',
+      canceled: false,
+    });
+    const canceled = {
+      id: 'incident-id',
+      canceled: true,
+      canceledReason: 'Registo duplicado',
+      status: IncidentStatus.REJECTED,
+    };
+    prismaMock.incident.update.mockResolvedValue(canceled);
+
+    await expect(
+      service.cancelIncident(
+        'incident-id',
+        { canceledReason: 'Registo duplicado' },
+        'user-id',
+      ),
+    ).resolves.toEqual(canceled);
+
+    expect(prismaMock.incident.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 'incident-id' },
+        data: expect.objectContaining({
+          canceled: true,
+          canceledReason: 'Registo duplicado',
+          canceledByUser: { connect: { id: 'user-id' } },
+          status: IncidentStatus.REJECTED,
+        }),
+      }),
+    );
+  });
+
+  it('rejects cancelling a missing incident', async () => {
+    prismaMock.incident.findUnique.mockResolvedValue(null);
+
+    await expect(
+      service.cancelIncident(
+        'missing-id',
+        { canceledReason: 'Registo duplicado' },
+        'user-id',
+      ),
+    ).rejects.toBeInstanceOf(NotFoundException);
+    expect(prismaMock.incident.update).not.toHaveBeenCalled();
+  });
+
+  it('rejects cancelling an incident that is already cancelled', async () => {
+    prismaMock.incident.findUnique.mockResolvedValue({
+      id: 'incident-id',
+      canceled: true,
+    });
+
+    await expect(
+      service.cancelIncident(
+        'incident-id',
+        { canceledReason: 'Registo duplicado' },
+        'user-id',
+      ),
+    ).rejects.toBeInstanceOf(ConflictException);
+    expect(prismaMock.incident.update).not.toHaveBeenCalled();
   });
 
   it('adds a student and snapshots their current class', async () => {

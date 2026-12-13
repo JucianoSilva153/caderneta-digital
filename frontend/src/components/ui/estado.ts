@@ -8,6 +8,9 @@ const CLASSES: Record<string, string> = {
   Advertência: 'chip chip-aviso',
   'Medida em atraso': 'chip chip-erro',
   Registada: 'chip chip-erro',
+  'Por cumprir': 'chip chip-aviso',
+  Cumprida: 'chip chip-sucesso',
+  'Não cumprida': 'chip chip-erro',
 };
 
 export function classeChip(estado: string): string {

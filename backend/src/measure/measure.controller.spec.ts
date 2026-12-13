@@ -6,7 +6,7 @@ import { MeasureService } from './measure.service.js';
 
 const measureServiceMock = {
   createMeasure: vi.fn(),
-  getAllMeasures: vi.fn(),
+  getMeasures: vi.fn(),
   findMeasure: vi.fn(),
   updateMeasureState: vi.fn(),
 };
@@ -49,8 +49,8 @@ describe('MeasureController', () => {
     );
   });
 
-  it('delegates paginated listing and detail lookup', async () => {
-    measureServiceMock.getAllMeasures.mockResolvedValue({
+  it('delegates the query and detail lookup to the service', async () => {
+    measureServiceMock.getMeasures.mockResolvedValue({
       data: [],
       total: 0,
       page: 2,
@@ -58,7 +58,7 @@ describe('MeasureController', () => {
     });
     measureServiceMock.findMeasure.mockResolvedValue({ id: 'measure-id' });
 
-    await expect(controller.listAllMeasures(2, 10)).resolves.toEqual({
+    await expect(controller.listMeasures({ page: 2, limit: 10 })).resolves.toEqual({
       data: [],
       total: 0,
       page: 2,
@@ -67,7 +67,10 @@ describe('MeasureController', () => {
     await expect(controller.findMeasure('measure-id')).resolves.toEqual({
       id: 'measure-id',
     });
-    expect(measureServiceMock.getAllMeasures).toHaveBeenCalledWith(2, 10);
+    expect(measureServiceMock.getMeasures).toHaveBeenCalledWith({
+      page: 2,
+      limit: 10,
+    });
     expect(measureServiceMock.findMeasure).toHaveBeenCalledWith('measure-id');
   });
 

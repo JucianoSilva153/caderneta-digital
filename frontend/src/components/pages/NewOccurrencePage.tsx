@@ -3,12 +3,29 @@ import PageContainer from '../layout/PageContainer.tsx';
 import Icone from '../ui/Icone.tsx';
 import { listarAlunos } from '../features/api/alunosApi.ts';
 import { listarTurmas } from '../features/api/turmasApi.ts';
-import { associarAluno, criarOcorrencia } from '../features/api/ocorrenciasApi.ts';
-import type { Aluno, PapelAluno, Turma } from '../features/api/tipos.ts';
+import { criarOcorrencia } from '../features/api/ocorrenciasApi.ts';
+import type {
+  Aluno,
+  LigacaoTestemunha,
+  PapelAluno,
+  Turma,
+} from '../features/api/tipos.ts';
 import { ErroApi } from '../features/auth/authApi.ts';
 
 type Props = {
   alunoInicial?: string;
+};
+
+type Envolvido = {
+  chave: string;
+  alunoId: string;
+  papel: PapelAluno;
+};
+
+type Testemunha = {
+  chave: string;
+  nome: string;
+  ligacao: LigacaoTestemunha;
 };
 
 const LOCAIS = [
@@ -28,12 +45,34 @@ const PAPEIS: { valor: PapelAluno; rotulo: string }[] = [
   { valor: 'WITNESS', rotulo: 'Testemunha' },
 ];
 
+const LIGACOES: { valor: LigacaoTestemunha; rotulo: string }[] = [
+  { valor: 'TEACHER', rotulo: 'Professor' },
+  { valor: 'PARENT', rotulo: 'Encarregado de educação' },
+  { valor: 'STUDENT', rotulo: 'Aluno' },
+  { valor: 'OTHER', rotulo: 'Outro' },
+];
+
+let contador = 0;
+function novaChave(): string {
+  contador += 1;
+  return `linha-${Date.now()}-${contador}`;
+}
+
+function hojeIso(): string {
+  const agora = new Date();
+  const local = new Date(agora.getTime() - agora.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
+}
+
 export default function NewOccurrencePage({ alunoInicial }: Props) {
   const [descricao, setDescricao] = useState('');
   const [local, setLocal] = useState(LOCAIS[0]);
+  const [data, setData] = useState(hojeIso());
   const [gravidade, setGravidade] = useState<'LOW' | 'MEDIUM' | 'HIGH'>('MEDIUM');
-  const [papel, setPapel] = useState<PapelAluno>('SUSPECT');
-  const [alunoId, setAlunoId] = useState(alunoInicial ?? '');
+  const [envolvidos, setEnvolvidos] = useState<Envolvido[]>([
+    { chave: novaChave(), alunoId: alunoInicial ?? '', papel: 'SUSPECT' },
+  ]);
+  const [testemunhas, setTestemunhas] = useState<Testemunha[]>([]);
   const [alunos, setAlunos] = useState<Aluno[]>([]);
   const [turmas, setTurmas] = useState<Turma[]>([]);
   const [carregando, setCarregando] = useState(true);
@@ -76,21 +115,74 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
     };
   }, []);
 
-  const alunoSelecionado = useMemo(
-    () => alunos.find((item) => item.id === alunoId),
-    [alunos, alunoId],
-  );
+  const nomeTurma = useMemo(() => {
+    const mapa = new Map<string, string>();
+    turmas.forEach((turma) => mapa.set(turma.id, turma.name));
+    return mapa;
+  }, [turmas]);
 
-  const turmaDoAluno = useMemo(
-    () => turmas.find((item) => item.id === alunoSelecionado?.classId),
-    [turmas, alunoSelecionado],
-  );
+  const alunosSelecionados = envolvidos.filter((item) => item.alunoId);
+
+  function actualizarEnvolvido(
+    chave: string,
+    campos: Partial<Omit<Envolvido, 'chave'>>,
+  ) {
+    setEnvolvidos((actual) =>
+      actual.map((item) =>
+        item.chave === chave ? { ...item, ...campos } : item,
+      ),
+    );
+  }
+
+  function adicionarEnvolvido() {
+    setEnvolvidos((actual) => [
+      ...actual,
+      { chave: novaChave(), alunoId: '', papel: 'SUSPECT' },
+    ]);
+  }
+
+  function removerEnvolvido(chave: string) {
+    setEnvolvidos((actual) =>
+      actual.length === 1 ? actual : actual.filter((item) => item.chave !== chave),
+    );
+  }
+
+  function actualizarTestemunha(
+    chave: string,
+    campos: Partial<Omit<Testemunha, 'chave'>>,
+  ) {
+    setTestemunhas((actual) =>
+      actual.map((item) =>
+        item.chave === chave ? { ...item, ...campos } : item,
+      ),
+    );
+  }
+
+  function adicionarTestemunha() {
+    setTestemunhas((actual) => [
+      ...actual,
+      { chave: novaChave(), nome: '', ligacao: 'TEACHER' },
+    ]);
+  }
+
+  function removerTestemunha(chave: string) {
+    setTestemunhas((actual) => actual.filter((item) => item.chave !== chave));
+  }
 
   async function submeter(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
+    setErro(null);
+    setMensagem(null);
 
-    if (!alunoSelecionado) {
-      setErro('Selecione o aluno envolvido na ocorrência.');
+    const comAluno = envolvidos.filter((item) => item.alunoId);
+
+    if (comAluno.length === 0) {
+      setErro('Selecione pelo menos um aluno envolvido na ocorrência.');
+      return;
+    }
+
+    if (new Set(comAluno.map((item) => item.alunoId)).size !== comAluno.length) {
+      setErro('O mesmo aluno não pode ser associado duas vezes.');
       return;
     }
 
@@ -99,25 +191,37 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
       return;
     }
 
+    if (!data) {
+      setErro('Indique a data da ocorrência.');
+      return;
+    }
+
+    const testemunhasValidas = testemunhas
+      .filter((item) => item.nome.trim())
+      .map((item) => ({ name: item.nome.trim(), bond: item.ligacao }));
+
     setAGuardar(true);
-    setErro(null);
-    setMensagem(null);
 
     try {
       const ocorrenciaCriada = await criarOcorrencia({
         description: descricao.trim(),
         local,
         severity: gravidade,
-        date: new Date().toISOString(),
+        date: new Date(`${data}T12:00:00`).toISOString(),
+        students: comAluno.map((item) => ({
+          studentId: item.alunoId,
+          role: item.papel,
+        })),
+        witnesses: testemunhasValidas.length ? testemunhasValidas : undefined,
       });
-
-      await associarAluno(ocorrenciaCriada.id, alunoSelecionado.id, papel);
 
       setMensagem('Ocorrência gravada na base de dados. A abrir o registo…');
       window.location.hash = `/ocorrencias/${encodeURIComponent(ocorrenciaCriada.id)}`;
     } catch (falha) {
       setErro(
-        falha instanceof ErroApi ? falha.message : 'Não foi possível guardar a ocorrência.',
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível guardar a ocorrência.',
       );
     } finally {
       setAGuardar(false);
@@ -129,8 +233,7 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
       antes={
         <div className="migalhas">
           <a href="#/ocorrencias">
-            <Icone nome="voltar" tamanho={16} />
-            Voltar às ocorrências
+            <Icone nome="voltar" tamanho={16} /> Voltar às ocorrências
           </a>
           <span aria-hidden="true">/</span>
           <span>Nova ocorrência</span>
@@ -161,64 +264,91 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
           <form className="formulario-ocorrencia" onSubmit={submeter} noValidate>
             <fieldset className="seccao-formulario" disabled={carregando || aGuardar}>
               <legend>
-                <span>1. Identificação do aluno e enquadramento</span>
+                <span>1. Alunos envolvidos</span>
                 <span className="texto-primario pequeno">Obrigatório</span>
               </legend>
 
-              <div className="campo-app">
-                <label htmlFor="aluno-select">Aluno envolvido</label>
-                <select
-                  id="aluno-select"
-                  name="aluno"
-                  value={alunoId}
-                  onChange={(evento) => setAlunoId(evento.target.value)}
-                  required
-                >
-                  <option value="">
-                    {carregando ? 'A carregar alunos…' : 'Selecione um aluno'}
-                  </option>
-                  {alunos.map((aluno) => (
-                    <option key={aluno.id} value={aluno.id}>
-                      {aluno.name} · {aluno.processNumber}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {envolvidos.map((item, indice) => (
+                <div key={item.chave} className="pilha">
+                  <div className="grelha-2">
+                    <div className="campo-app">
+                      <label htmlFor={`aluno-${item.chave}`}>
+                        Aluno {envolvidos.length > 1 ? indice + 1 : 'envolvido'}
+                      </label>
+                      <select
+                        id={`aluno-${item.chave}`}
+                        value={item.alunoId}
+                        onChange={(evento) =>
+                          actualizarEnvolvido(item.chave, {
+                            alunoId: evento.target.value,
+                          })
+                        }
+                        required
+                      >
+                        <option value="">
+                          {carregando ? 'A carregar alunos…' : 'Selecione um aluno'}
+                        </option>
+                        {alunos.map((aluno) => (
+                          <option key={aluno.id} value={aluno.id}>
+                            {aluno.name} — {aluno.processNumber}
+                            {nomeTurma.get(aluno.classId)
+                              ? ` (${nomeTurma.get(aluno.classId)})`
+                              : ''}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
-              {alunoSelecionado && (
-                <div className="pre-visualizacao-aluno">
-                  <div className="pre-visualizacao-identidade">
-                    <span className="avatar avatar-pequeno" aria-hidden="true">
-                      {alunoSelecionado.name
-                        .split(' ')
-                        .filter(Boolean)
-                        .slice(0, 2)
-                        .map((parte) => parte.charAt(0))
-                        .join('')}
-                    </span>
-                    <div>
-                      <p>
-                        <strong>{alunoSelecionado.name}</strong>
-                        <span className="etiqueta-mono">
-                          {turmaDoAluno?.name ?? 'SEM TURMA'}
-                        </span>
-                      </p>
-                      <span className="texto-secundario pequeno">
-                        Processo: <span className="mono">{alunoSelecionado.processNumber}</span>
-                        {turmaDoAluno ? ` · ${turmaDoAluno.grade.name}` : ''}
-                      </span>
+                    <div className="campo-app">
+                      <label htmlFor={`papel-${item.chave}`}>Papel</label>
+                      <select
+                        id={`papel-${item.chave}`}
+                        value={item.papel}
+                        onChange={(evento) =>
+                          actualizarEnvolvido(item.chave, {
+                            papel: evento.target.value as PapelAluno,
+                          })
+                        }
+                      >
+                        {PAPEIS.map((papel) => (
+                          <option key={papel.valor} value={papel.valor}>
+                            {papel.rotulo}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
-                  <Icone nome="verificado" tamanho={18} className="icone-sucesso" />
+
+                  {envolvidos.length > 1 && (
+                    <button
+                      type="button"
+                      className="botao-texto"
+                      onClick={() => removerEnvolvido(item.chave)}
+                      aria-label={`Remover aluno ${indice + 1}`}
+                    >
+                      Remover aluno
+                    </button>
+                  )}
                 </div>
-              )}
+              ))}
+
+              <button type="button" className="botao-texto" onClick={adicionarEnvolvido}>
+                <Icone nome="add" tamanho={16} /> Adicionar outro aluno
+              </button>
+            </fieldset>
+
+            <hr className="divisor" />
+
+            <fieldset className="seccao-formulario" disabled={carregando || aGuardar}>
+              <legend>
+                <span>2. Enquadramento</span>
+              </legend>
 
               <div className="grelha-2">
                 <div className="campo-app">
                   <label htmlFor="select-local">Local do incidente</label>
                   <select
                     id="select-local"
-                    name="local"
                     value={local}
                     onChange={(evento) => setLocal(evento.target.value)}
                   >
@@ -231,35 +361,22 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
                 </div>
 
                 <div className="campo-app">
-                  <label htmlFor="select-papel">Papel do aluno</label>
-                  <select
-                    id="select-papel"
-                    name="papel"
-                    value={papel}
-                    onChange={(evento) => setPapel(evento.target.value as PapelAluno)}
-                  >
-                    {PAPEIS.map((item) => (
-                      <option key={item.valor} value={item.valor}>
-                        {item.rotulo}
-                      </option>
-                    ))}
-                  </select>
+                  <label htmlFor="data-ocorrencia">Data da ocorrência</label>
+                  <input
+                    id="data-ocorrencia"
+                    type="date"
+                    max={hojeIso()}
+                    value={data}
+                    onChange={(evento) => setData(evento.target.value)}
+                    required
+                  />
                 </div>
               </div>
-            </fieldset>
-
-            <hr className="divisor" />
-
-            <fieldset className="seccao-formulario" disabled={carregando || aGuardar}>
-              <legend>
-                <span>2. Classificação da ocorrência</span>
-              </legend>
 
               <div className="campo-app">
                 <label htmlFor="nivel-gravidade">Gravidade</label>
                 <select
                   id="nivel-gravidade"
-                  name="gravidade"
                   value={gravidade}
                   onChange={(evento) =>
                     setGravidade(evento.target.value as 'LOW' | 'MEDIUM' | 'HIGH')
@@ -274,16 +391,87 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
 
             <hr className="divisor" />
 
+            <fieldset className="seccao-formulario" disabled={carregando || aGuardar}>
+              <legend>
+                <span>3. Testemunhas</span>
+                <span className="texto-secundario pequeno">Opcional</span>
+              </legend>
+
+              {testemunhas.length === 0 ? (
+                <p className="texto-secundario pequeno">
+                  Sem testemunhas registadas.
+                </p>
+              ) : (
+                testemunhas.map((item, indice) => (
+                  <div key={item.chave} className="pilha">
+                    <div className="grelha-2">
+                      <div className="campo-app">
+                        <label htmlFor={`testemunha-${item.chave}`}>
+                          Nome da testemunha {indice + 1}
+                        </label>
+                        <input
+                          id={`testemunha-${item.chave}`}
+                          type="text"
+                          maxLength={120}
+                          value={item.nome}
+                          onChange={(evento) =>
+                            actualizarTestemunha(item.chave, {
+                              nome: evento.target.value,
+                            })
+                          }
+                        />
+                      </div>
+
+                      <div className="campo-app">
+                        <label htmlFor={`ligacao-${item.chave}`}>Ligação à escola</label>
+                        <select
+                          id={`ligacao-${item.chave}`}
+                          value={item.ligacao}
+                          onChange={(evento) =>
+                            actualizarTestemunha(item.chave, {
+                              ligacao: evento.target.value as LigacaoTestemunha,
+                            })
+                          }
+                        >
+                          {LIGACOES.map((ligacao) => (
+                            <option key={ligacao.valor} value={ligacao.valor}>
+                              {ligacao.rotulo}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="botao-texto"
+                      onClick={() => removerTestemunha(item.chave)}
+                      aria-label={`Remover testemunha ${indice + 1}`}
+                    >
+                      Remover testemunha
+                    </button>
+                  </div>
+                ))
+              )}
+
+              <button type="button" className="botao-texto" onClick={adicionarTestemunha}>
+                <Icone nome="add" tamanho={16} /> Adicionar testemunha
+              </button>
+            </fieldset>
+
+            <hr className="divisor" />
+
             <div className="campo-app">
               <div className="campo-cabecalho">
-                <label htmlFor="descricao-factos">Descrição detalhada dos factos ocorridos</label>
+                <label htmlFor="descricao-factos">
+                  Descrição detalhada dos factos ocorridos
+                </label>
                 <span className="mono pequeno texto-secundario">
                   Caracteres: {descricao.length} / 1000
                 </span>
               </div>
               <textarea
                 id="descricao-factos"
-                name="descricao"
                 rows={5}
                 maxLength={1000}
                 value={descricao}
@@ -318,12 +506,26 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
 
             <dl className="lista-resumo lista-resumo-vertical">
               <div>
-                <dt>Aluno selecionado</dt>
-                <dd>{alunoSelecionado?.name ?? 'Ainda não selecionado'}</dd>
+                <dt>Alunos envolvidos</dt>
+                <dd>
+                  {alunosSelecionados.length === 0
+                    ? 'Ainda nenhum selecionado'
+                    : alunosSelecionados
+                        .map(
+                          (item) =>
+                            alunos.find((aluno) => aluno.id === item.alunoId)?.name,
+                        )
+                        .filter(Boolean)
+                        .join(', ')}
+                </dd>
               </div>
               <div>
-                <dt>Turma</dt>
-                <dd>{turmaDoAluno?.name ?? '—'}</dd>
+                <dt>Testemunhas</dt>
+                <dd>{testemunhas.filter((item) => item.nome.trim()).length}</dd>
+              </div>
+              <div>
+                <dt>Data</dt>
+                <dd className="mono">{data || '—'}</dd>
               </div>
               <div>
                 <dt>Local</dt>
@@ -331,7 +533,13 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
               </div>
               <div>
                 <dt>Gravidade</dt>
-                <dd>{gravidade === 'LOW' ? 'Leve' : gravidade === 'MEDIUM' ? 'Média' : 'Grave'}</dd>
+                <dd>
+                  {gravidade === 'LOW'
+                    ? 'Leve'
+                    : gravidade === 'MEDIUM'
+                      ? 'Média'
+                      : 'Grave'}
+                </dd>
               </div>
             </dl>
           </section>
@@ -340,7 +548,9 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
             <div className="cartao-cabecalho-simples">
               <div>
                 <h2 id="passos-seguintes">O que acontece a seguir</h2>
-                <span className="texto-secundario pequeno">Procedimento regulamentar institucional</span>
+                <span className="texto-secundario pequeno">
+                  Procedimento regulamentar institucional
+                </span>
               </div>
             </div>
 
@@ -352,8 +562,9 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
                 <div>
                   <strong>Validação da coordenação</strong>
                   <p>
-                    A ocorrência entra de imediato no estado <strong>“Registada”</strong> para
-                    acompanhamento e homologação de medidas.
+                    A ocorrência entra de imediato no estado{' '}
+                    <strong>«Registada»</strong> para acompanhamento e homologação
+                    de medidas.
                   </p>
                 </div>
               </li>
@@ -364,8 +575,8 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
                 <div>
                   <strong>Comunicação à família</strong>
                   <p>
-                    O contacto com o encarregado de educação é registado manualmente após a
-                    validação final da coordenação.
+                    O contacto com o encarregado de educação é registado manualmente
+                    após a validação final da coordenação.
                   </p>
                 </div>
               </li>
@@ -382,8 +593,9 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
             <div className="nota-regulamentar">
               <Icone nome="aviso" tamanho={18} />
               <p>
-                Em estrita conformidade com o <strong>Regulamento Interno do ISPTEC</strong> e o
-                regime disciplinar da <strong>Lei n.º 22/11</strong>.
+                Em estrita conformidade com o{' '}
+                <strong>Regulamento Interno do ISPTEC</strong> e o regime
+                disciplinar da <strong>Lei n.º 22/11</strong>.
               </p>
             </div>
           </section>

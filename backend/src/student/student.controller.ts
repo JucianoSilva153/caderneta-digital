@@ -64,11 +64,8 @@ export class StudentController {
 
   @Get(':id')
   @Profile(UserType.ADMIN, UserType.COORDINATOR, UserType.EMPLOYEE)
-  async findStudent(
-    @Param('name') name: string,
-    @Param('processNumber') processNumber?: string,
-  ) {
-    return this.studentService.findStudent(name, processNumber);
+  async findStudent(@Param('id', ParseUUIDPipe) id: string) {
+    return this.studentService.findStudent(id);
   }
 
   @Patch(':id')
