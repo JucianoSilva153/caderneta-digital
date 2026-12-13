@@ -14,9 +14,9 @@ secção 13. Ainda não foram capturadas.
 
 ## Ficheiros previstos
 
-`entrar.png`, `menu-perfis.png`, `turmas.png`, `alunos.png`, `ficha-aluno.png`,
-`ficha-medida-atraso.png`, `ocorrencias-lista.png`, `nova-ocorrencia-alunos.png`,
-`nova-ocorrencia-testemunhas.png`, `ocorrencia-detalhe.png`, `anular-ocorrencia.png`,
-`medida-nova.png`, `relatorios.png`.
+`entrar.png`, `menu-perfis.png`, `turmas.png`, `alunos.png`, `novo-aluno.png`,
+`gestao-escolar.png`, `ficha-aluno.png`, `ficha-medida-atraso.png`,
+`ocorrencias-lista.png`, `nova-ocorrencia-alunos.png`, `nova-ocorrencia-testemunhas.png`,
+`ocorrencia-detalhe.png`, `anular-ocorrencia.png`, `medida-nova.png`, `relatorios.png`.
 
 Não usar dados reais: toda a base é fictícia (Lei n.º 22/11).

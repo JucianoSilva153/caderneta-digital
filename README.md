@@ -41,15 +41,17 @@ individual de cada aluno.
 
 | Módulo | API | Interface | Situação |
 |---|---|---|---|
-| M1 — Autenticação e perfis | ✅ | ✅ | Login real; os menus ainda não variam por perfil e as contas só se criam e listam |
-| M2 — Turmas e alunos | ✅ | ✅ | Turnos, cursos, classes, turmas e alunos ligados à API |
+| M1 — Autenticação e perfis | ✅ | ✅ | Login real e menus por perfil; as contas continuam só a criar/listar na API |
+| M2 — Turmas e alunos | ✅ | ✅ | Consulta, pesquisa, criação/edição de alunos e gestão escolar (cursos, graus, turnos) |
 | M3 — Ocorrências | ✅ | ✅ | Registo multi-aluno, testemunhas, filtros e anulação ligados à API |
-| M4 — Medidas aplicadas | ✅ | ✅ | API com estado e auditoria; registo, consulta e mudança de estado ligados na ocorrência e na ficha |
-| M5 — Histórico do aluno | ❌ | ⚠️ | A ficha mostra ocorrências e medidas; falta o endpoint de histórico consolidado |
+| M4 — Medidas aplicadas | ✅ | ✅ | API com estado e auditoria; registo, consulta e mudança de estado na ocorrência e na ficha |
+| M5 — Histórico do aluno | ✅ | ⚠️ | `GET /students/:id/history`; a ficha ainda compõe ocorrências e medidas |
+| Relatórios | ✅ | ✅ | `GET /report/summary` com KPIs e `GET /reports/classes` por período |
+| Contactos e reuniões | ✅ | ❌ | Endpoints de contactos e reuniões; falta a interface |
 
-O login, as turmas, os alunos, as ocorrências e as medidas persistem no PostgreSQL. Continuam
-em dados fictícios os **relatórios** (`frontend/src/components/features/dados/ficticios.ts`); o
-**histórico consolidado (M5)** ainda não tem endpoint.
+Tudo persiste no PostgreSQL. Continuam sem interface própria o **histórico consolidado (M5)**,
+os **contactos/reuniões** e a **gestão de utilizadores**. O antigo ficheiro de dados fictícios
+foi removido.
 
 ## Como executar localmente
 
@@ -106,10 +108,9 @@ aplicação, valida a sessão com `GET /api/auth/profile`. O Vite reencaminha `/
 copiar `frontend/.env.example` para `.env` e definir `VITE_API_URL`.
 
 Depois de entrar, a aplicação abre em **Ocorrências** e navega por `#/ocorrencias`,
-`#/alunos`, `#/turmas` e `#/relatorios`, com páginas de detalhe para ocorrência e ficha de
-aluno. Ocorrências, alunos e turmas lêem e escrevem na API (`features/api/`); os relatórios
-e a gestão de medidas continuam em dados fictícios. A anulação de ocorrências ainda não tem
-endpoint nem acção no ecrã.
+`#/alunos`, `#/turmas`, `#/relatorios` e `#/gestao-escolar` (apenas ADMIN), com detalhe de
+ocorrência, ficha do aluno e criação/edição de alunos. Os menus variam por perfil e todas as
+páginas lêem e escrevem na API (`features/api/`); já não há dados fictícios.
 
 ### API
 
@@ -129,8 +130,15 @@ rotas marcadas `@Public()` (saúde e login) dispensam token.
 | `/api/student` | CRUD + `GET search` | leitura todos os perfis · escrita ADMIN, COORDINATOR |
 | `/api/incident` | POST · GET · GET `:id` · PATCH `:id/cancel` · POST `:id/students` · POST/DELETE `:id/witnesses` | leitura e criação todos os perfis · gestão e anulação ADMIN, COORDINATOR |
 | `/api/measure` | POST · GET · GET `:id` · PATCH `:id` | escrita ADMIN, COORDINATOR · leitura todos os perfis |
+| `/api/student/:id/parent` | POST · DELETE | ADMIN, COORDINATOR |
+| `/api/students/:id/history` | GET | todos os perfis |
+| `/api/student/:id/contacts` | POST | ADMIN, COORDINATOR |
+| `/api/student/:id/meetings` | POST | ADMIN, COORDINATOR |
+| `/api/report/summary` | GET | todos os perfis |
+| `/api/reports/classes` | GET (`fromDate`, `toDate`) | ADMIN, COORDINATOR |
 
-Falta ligar a interface de **medidas** (a API já existe) e os **relatórios**.
+Falta ligar ao ecrã os **contactos/reuniões**, o **histórico do M5** e a **gestão de
+utilizadores**.
 
 ## Documentação
 
@@ -143,7 +151,7 @@ Falta ligar a interface de **medidas** (a API já existe) e os **relatórios**.
 - [Guia de implementação frontend](docs/frontend/componentes.md) — estrutura de pastas,
   responsabilidade dos componentes, contrato com a API e checklist de acessibilidade.
 - [Manual do utilizador](docs/manual-utilizador.md) — instalação, perfis e fluxos de utilização.
-- [Relatório de testes](docs/relatorio-testes.md) — 170 unitários e 12 e2e, com limitações e
+- [Relatório de testes](docs/relatorio-testes.md) — 213 unitários e 12 e2e, com limitações e
   defeitos conhecidos.
 
 ## Protótipo da interface

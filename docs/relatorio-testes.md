@@ -1,15 +1,15 @@
 # Relatório de testes
 
-**Versão:** 1.2 · **Data:** 13/12/2026 · **Responsável:** Juciano Silva (PO)
-**Base:** `main` de 13/12/2026, com a revisão final: `GET /api/student/:id`, RN-02, anulação,
-formulário multi-aluno, filtros de medidas e migrações de backfill.
+**Versão:** 1.3 · **Data:** 13/12/2026 · **Responsável:** Juciano Silva (PO)
+**Base:** `integration/s5-frontend` (main + frontend do Mayele): M1–M5, contactos, reuniões,
+relatórios e migrações de backfill.
 **Documento irmão:** [manual do utilizador](manual-utilizador.md)
 
 ## 1. Âmbito
 
-Este relatório cobre o **backend** (testes unitários e testes ponta a ponta de segurança), as
-**migrações** e a **compilação** do frontend. Não cobre comportamento do frontend: não existem
-testes de interface nem de componentes.
+Este relatório cobre o **backend** (unitários e e2e de segurança), as **migrações** e a
+**compilação** do frontend. Não cobre comportamento do frontend: não existem testes de
+interface nem de componentes.
 
 ## 2. Ambiente
 
@@ -18,45 +18,38 @@ testes de interface nem de componentes.
 | Sistema | Windows 11 |
 | Node.js | 24.22.3 |
 | Gestor de pacotes | npm |
-| Base de dados | PostgreSQL 16 em Docker, `localhost:5434` (`docker-compose.yml`) |
+| Base de dados | PostgreSQL 16 em Docker, `localhost:5434` |
 | Test runner | Vitest 4.1.12 |
 | Bundler | Vite 8.4.0 (backend) · Vite 5.4.21 (frontend) |
-| Data da execução | 13/12/2026, 00:06 |
-
-A pasta do projecto foi renomeada para `Lab2`, pelo que o Vitest já corre no caminho real.
+| Data da execução | 13/12/2026, 22:07 |
 
 ## 3. Como executar
 
 ```bash
-# Backend
 cd backend
-npx prisma migrate deploy     # aplica as migrações (inclui backfill de birthDate e ClassGroup)
-npm run seed                  # conta de administrador
-npm run seed:demo             # 3 perfis + turmas, alunos, ocorrências e medidas
-npm test                      # unitários
-npm run test:e2e              # ponta a ponta (precisa da base de dados)
+npx prisma migrate deploy
+npm run seed && npm run seed:demo
+npm test
+npm run test:e2e
 npx tsc --noEmit
 npx nest build
 
-# Frontend
 cd ../frontend
-npm run build                 # tsc --noEmit && vite build
+npm run build
 ```
-
-Pré-requisitos: `docker compose up -d`, `backend/.env` copiado de `.env.example` e `npm ci`.
 
 ## 4. Resultados globais
 
 | Verificação | Ficheiros | Testes | Resultado |
 |---|---|---|---|
-| `npm test` (unitários) | 26 | **170** | ✅ 170/170 |
-| `npm run test:e2e` (segurança) | 1 | **12** | ✅ 12/12 |
+| `npm test` (unitários) | 39 | **213** | ✅ 213/213 |
+| `npm run test:e2e` | 1 | **12** | ✅ 12/12 |
 | `npx tsc --noEmit` | — | — | ✅ 0 erros |
 | `npx nest build` | — | — | ✅ sem erros |
-| `npm run build` (frontend) | — | — | ✅ 59 módulos, sem erros |
-| `prisma migrate deploy` | 6 | — | ✅ aplicado numa base com dados, sem perda |
+| `npm run build` (frontend) | — | — | ✅ 63 módulos, sem erros |
+| `prisma migrate deploy` | 6 | — | ✅ base com dados, sem perda |
 
-O `npm test` demora cerca de 10 s e o `test:e2e` cerca de 5 s.
+O `npm test` demora cerca de 16 s e o `test:e2e` cerca de 4 s.
 
 ## 5. Resultados por área
 
@@ -65,85 +58,71 @@ O `npm test` demora cerca de 10 s e o `test:e2e` cerca de 5 s.
 | Autenticação | 2 | 7 |
 | Utilizadores | 2 | 12 |
 | Segurança (JWT + perfis) | 1 | 12 |
-| Alunos | 3 | 24 |
+| Alunos (inclui encarregados) | 3 | 34 |
 | Classes (class-group) | 3 | 18 |
 | Turmas (grade) | 3 | 19 |
 | Cursos | 3 | 18 |
 | Turnos | 3 | 16 |
 | Ocorrências | 3 | 31 |
-| Medidas | 3 | 13 |
-| **Total** | **26** | **170** |
+| Medidas | 3 | 15 |
+| Contactos | 3 | 6 |
+| Reuniões | 3 | 7 |
+| Relatórios por turma (`/reports`) | 3 | 6 |
+| Resumo de relatórios (`/report`) | 2 | 4 |
+| Histórico do aluno | 2 | 8 |
+| **Total** | **39** | **213** |
 
-Cada área tem, no mínimo, um teste de controller (delegação e perfis), um de service (regras e
-erros) e um de DTO (validação).
+## 6. O que está coberto
 
-## 6. O que está efectivamente coberto
+- **Autenticação:** login, palavra-passe, JWT e perfil autenticado.
+- **Segurança (e2e):** 401 sem/inválido/expirado; 403 por perfil; login público.
+- **CRUD escolar:** cursos, turnos, classes, turmas e alunos; conflitos e referências.
+- **Alunos:** pesquisa, paginação, encarregados e associação/remoção de encarregados.
+- **Ocorrências:** criação atómica com alunos (RN-02), testemunhas, filtros, anulação.
+- **Medidas:** criação, transições com auditoria, filtros e atraso.
+- **Contactos e reuniões:** criação e validação de DTOs.
+- **Relatórios:** resumo (`/report/summary`) e relatório por turma (`/reports/classes`).
+- **Histórico:** `GET /students/:id/history`.
+- **Migrações:** backfill de `birthDate` e renomeação de `ClassGroup`.
 
-- **Autenticação:** login válido e inválido, verificação da palavra-passe, emissão e leitura do
-  JWT, perfil do utilizador autenticado.
-- **Segurança (e2e):** 401 sem token, token inválido e token expirado; 403 por perfil em rotas
-  `ADMIN` e `ADMIN`/`COORDINATOR`; acesso permitido ao login sem token.
-- **CRUD escolar:** turnos, cursos, classes, turmas e alunos — criação, listagem, actualização,
-  remoção, conflitos de unicidade e referências inexistentes.
-- **Alunos:** pesquisa por nome, número de processo e turma; paginação; encarregados.
-- **Ocorrências:** criação atómica com pelo menos um aluno (RN-02), associação de alunos,
-  testemunhas, filtros por turma, aluno e datas; anulação com motivo obrigatório, com recusa de
-  segunda anulação e de anulação por `EMPLOYEE`; validação de DTOs.
-- **Medidas:** criação, transições de estado com auditoria (`MeasureAudit`), filtros por aluno,
-  ocorrência e estado, leitura e validação de DTOs.
-- **Migrações:** `birthYear` → `birthDate` com backfill e `Class` → `ClassGroup` por renomeação,
-  verificadas numa base com alunos e turmas.
+## 7. Requisitos não funcionais
 
-## 7. Cobertura dos requisitos não funcionais
-
-| RNF | Como é verificado | Estado |
+| RNF | Verificação | Estado |
 |---|---|---|
-| RNF-04 Segurança | 12 testes e2e de 401/403 + unitários de hash e JWT | ✅ automático |
-| RNF-08 Manutenibilidade | `tsc`, `nest build`, `vite build`, migrações versionadas | ✅ automático |
+| RNF-04 Segurança | 12 e2e + unitários de hash/JWT | ✅ |
+| RNF-08 Manutenibilidade | `tsc`, builds, migrações versionadas | ✅ |
 | RNF-06 Desempenho | — | ❌ não medido |
-| RNF-01/02 Usabilidade e acessibilidade | — | ❌ sem verificação automática |
-| RNF-03 Responsividade | — | ❌ verificação manual |
-| RNF-05 Privacidade | — | ❌ revisão manual do seed |
-| RNF-07 Portabilidade | — | ❌ instalação manual |
+| RNF-01/02 Usabilidade/acessibilidade | — | ❌ manual |
+| RNF-03 Responsividade | — | ❌ manual |
+| RNF-05 Privacidade | — | ❌ manual |
+| RNF-07 Portabilidade | — | ❌ manual |
 
-## 8. Limitações conhecidas
+## 8. Limitações
 
-1. **Zero testes de frontend.** Nenhuma página é testada; a verificação é só de compilação.
-2. **O e2e cobre apenas segurança.** Não há testes ponta a ponta de alunos, ocorrências ou
-   medidas contra a base de dados; os fluxos foram verificados manualmente por HTTP.
-3. **Sem relatório de cobertura** (`npm run test:cov` existe, mas não foi executado).
-4. **Sem CI.** Nada corre automaticamente no GitHub; `.github` só tem o template de PR.
-5. **Sem medição de desempenho** (RNF-06).
+1. **Zero testes de frontend.**
+2. **e2e cobre apenas segurança**; os fluxos escolares foram verificados por HTTP.
+3. **Sem cobertura** (`npm run test:cov` não executado).
+4. **Sem CI.**
+5. **Sem medição de desempenho.**
 
-## 9. Defeitos conhecidos a 13/12/2026
+## 9. Defeitos e dívida conhecida
 
-1. **`GET /api/student/:id`** — estava partido (lia `@Param('name')` e chamava o service com
-   dois argumentos). **Corrigido:** `@Param('id', ParseUUIDPipe)` e teste alinhado.
-2. **Anulação de ocorrências** — **corrigida:** `PATCH /api/incident/:id/cancel`, motivo
-   obrigatório, `canceledBy`, `status: REJECTED` e acção no detalhe.
-3. **Interface de medidas** — **corrigida:** registo, consulta, estado e destaque de atraso na
-   ocorrência e na ficha do aluno.
-4. **Migrações destrutivas** — **corrigidas:** `birthDate` com backfill e `ClassGroup` por
-   renomeação; aplicadas numa base com dados.
-5. **Relatórios em dados fictícios** (`ReportsPage` + `features/dados/ficticios.ts`).
-6. **Menus não variam por perfil** (RF-02): `NAVEGACAO` em `AppShell.tsx` é estática.
-7. **RF-03 incompleto:** só é possível criar e listar contas; falta editar e desactivar.
-8. **M5 sem API.** A ficha mostra ocorrências e medidas, mas não há endpoint de histórico
-   consolidado.
-9. **Ficheiro morto:** `frontend/src/components/features/incidents/dadosFicticios.ts` não é
-   importado por ninguém.
-10. **Filtros de estado e gravidade das ocorrências ignorados pelo backend.** O DTO aceita
-    `status` e `severity`, mas o controller não os passa ao service; o filtro é feito no browser.
-11. **Processo:** os PRs #62, #64 e #66 foram auto-mergeados; o #65 foi mergeado por quem não o
-    escreveu, mas sem comentários de revisão registados.
+1. **Contactos e reuniões sem interface.** Endpoints prontos; a ficha ainda mostra um aviso.
+2. **M5 sem interface própria.** O endpoint existe; a ficha compõe ocorrências e medidas.
+3. **Gestão de utilizadores (RF-03):** criar/listar na API; falta editar e desactivar.
+4. **Dois endpoints de relatórios:** `/report/summary` (resumo) e `/reports/classes` (por
+   turma). Funcionam, mas devem ser unificados numa próxima ronda.
+5. **Lint:** 2 warnings em `student-history` (variáveis não usadas).
+6. **`seed:demo` não é idempotente** se a base já tiver cursos com o mesmo nome e outro `id`.
+7. **Filtros de estado/gravidade das ocorrências** continuam a ser aplicados no browser.
+8. **Revisão:** os PRs #62/#64/#66 foram auto-mergeados; o #65 foi revisto por outra pessoa.
 
 ## 10. Conclusão
 
-O backend tem uma base de testes sólida e acima do que o enunciado exige: **170 unitários e 12
-e2e**, todos verdes, com validação de DTOs, conflitos de base de dados e migrações seguras. A
-compilação do backend e do frontend passa.
+O backend está **completo e testado**: 213 unitários e 12 e2e, migrações seguras e todos os
+módulos do produto mínimo, incluindo contactos, reuniões, relatórios e histórico. O frontend
+compila e cobre M1–M4, gestão escolar, alunos e relatórios.
 
-O **M3 e o M4 ficaram funcionais de ponta a ponta**: ocorrências com vários alunos, testemunhas
-e anulação; medidas com estado, auditoria e integração no ecrã. Continuam em falta a interface
-de **relatórios**, o **M5** e os testes de frontend; a avaliação de «software a funcionar»
-depende ainda de verificação manual.
+Ficam em falta **três interfaces** — contactos/reuniões, histórico consolidado e gestão de
+utilizadores — e testes de frontend. A avaliação de «software a funcionar» continua a depender
+de verificação manual.
