@@ -20,6 +20,7 @@ import { StudentHistoryModule } from './student-history/student-history.module.j
     PrismaModule,
     UserModule,
     AuthModule,
+    // Corrigido: as rotas de encarregados estão no módulo Student.
     StudentModule,
     ClassModule,
     GradeModule,

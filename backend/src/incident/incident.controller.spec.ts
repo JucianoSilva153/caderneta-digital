@@ -41,7 +41,10 @@ describe('IncidentController', () => {
       local: 'Pátio',
       severity: IncidentSeverity.LOW,
       students: [
-        { studentId: 'c0a80101-0000-4000-8000-000000000001', role: IncidentRole.VICTIM },
+        {
+          studentId: 'c0a80101-0000-4000-8000-000000000001',
+          role: IncidentRole.VICTIM,
+        },
       ],
     };
     incidentServiceMock.createIncident.mockResolvedValue({ id: 'incident-id' });

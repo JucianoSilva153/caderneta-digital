@@ -18,6 +18,7 @@ import { CreateStudentDto } from './dto/create-student.dto.js';
 import { UpdateStudentDto } from './dto/update-student.dto.js';
 import { UserType } from '../../generated/prisma/enums.js';
 import { Profile } from '../security/jwt/decorators/profiles.decorator.js';
+import { CreateStudentParentDto } from './dto/create-student-parent.dto.js';
 
 @Controller('student')
 export class StudentController {
@@ -82,5 +83,27 @@ export class StudentController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async removeStudent(@Param('id', ParseUUIDPipe) id: string) {
     return this.studentService.removeStudent(id);
+  }
+
+  @Post(':studentId/parent')
+  @Profile(UserType.ADMIN, UserType.COORDINATOR)
+  async associateParent(
+    @Param('studentId', ParseUUIDPipe) studentId: string,
+    @Body() updateStudentParentDto: CreateStudentParentDto,
+  ) {
+    return this.studentService.associateParent(
+      studentId,
+      updateStudentParentDto,
+    );
+  }
+
+  @Delete(':studentId/parent/:parentId')
+  @Profile(UserType.ADMIN, UserType.COORDINATOR)
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async removeParent(
+    @Param('studentId', ParseUUIDPipe) studentId: string,
+    @Param('parentId', ParseUUIDPipe) parentId: string,
+  ) {
+    return this.studentService.removeParent(studentId, parentId);
   }
 }

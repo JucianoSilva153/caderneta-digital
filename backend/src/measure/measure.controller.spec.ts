@@ -58,7 +58,9 @@ describe('MeasureController', () => {
     });
     measureServiceMock.findMeasure.mockResolvedValue({ id: 'measure-id' });
 
-    await expect(controller.listMeasures({ page: 2, limit: 10 })).resolves.toEqual({
+    await expect(
+      controller.listMeasures({ page: 2, limit: 10 }),
+    ).resolves.toEqual({
       data: [],
       total: 0,
       page: 2,

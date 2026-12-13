@@ -12,7 +12,9 @@ import {
   PaginatedStudentsResponseDto,
   StudentResponseDto,
 } from './dto/student-response.dto.js';
+import type { StudentParentResponseDto } from './dto/student-parent-response.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateStudentParentDto } from './dto/create-student-parent.dto.js';
 
 const studentSelect = {
   id: true,
@@ -38,9 +40,18 @@ const studentWithParentsSelect = {
   },
 } satisfies Prisma.StudentSelect;
 
+const parentSelect = {
+  id: true,
+  name: true,
+  phone: true,
+  email: true,
+} satisfies Prisma.ParentSelect;
+
 type StudentWithParents = Prisma.StudentGetPayload<{
   select: typeof studentWithParentsSelect;
 }>;
+
+type ParentRecord = Prisma.ParentGetPayload<{ select: typeof parentSelect }>;
 
 const toStudentResponse = (student: StudentWithParents): StudentResponseDto => {
   const { studentParents, ...studentFields } = student;
@@ -332,5 +343,164 @@ export class StudentService {
 
       throw error;
     }
+  }
+
+  async associateParent(
+    studentId: string,
+    createStudentParent: CreateStudentParentDto,
+  ): Promise<StudentParentResponseDto> {
+    if (!isUUID(studentId)) {
+      throw new BadRequestException('O ID do aluno deve ser um UUID válido.');
+    }
+
+    try {
+      return await this.prisma.$transaction(async (transaction) => {
+        const student = await transaction.student.findUnique({
+          where: { id: studentId },
+          select: { id: true },
+        });
+
+        if (!student) {
+          throw new NotFoundException('Aluno não encontrado.');
+        }
+
+        let parent = await transaction.parent.findUnique({
+          where: { phone: createStudentParent.phone },
+          select: parentSelect,
+        });
+
+        // Um encarregado novo é criado e associado dentro da mesma transação.
+        if (!parent) {
+          parent = await transaction.parent.create({
+            data: {
+              name: createStudentParent.name,
+              phone: createStudentParent.phone,
+              email: createStudentParent.email,
+            },
+            select: parentSelect,
+          });
+        } else if (
+          createStudentParent.email &&
+          parent.email &&
+          parent.email !== createStudentParent.email
+        ) {
+          throw new ConflictException(
+            'Este encarregado já tem outro e-mail registado. Para o alterar, atualize os dados do encarregado e tente novamente',
+          );
+        } else if (createStudentParent.email && !parent.email) {
+          parent = await transaction.parent.update({
+            where: { id: parent.id },
+            data: { email: createStudentParent.email },
+            select: parentSelect,
+          });
+        }
+
+        const existingLink = await transaction.studentParent.findUnique({
+          where: {
+            studentId_parentId: {
+              studentId,
+              parentId: parent.id,
+            },
+          },
+          select: { studentId: true, parentId: true },
+        });
+
+        // Um vínculo existente é um conflito; um novo vínculo deve ser criado.
+        if (existingLink) {
+          throw new ConflictException(
+            'O encarregado de educação já está associado a este aluno.',
+          );
+        }
+
+        await transaction.studentParent.create({
+          data: {
+            studentId,
+            parentId: parent.id,
+            relationship: createStudentParent.relationship,
+          },
+        });
+
+        return this.parentWithRelationship(
+          parent,
+          createStudentParent.relationship,
+        );
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        const target = JSON.stringify(error.meta?.target ?? '').toLowerCase();
+
+        if (target.includes('phone')) {
+          throw new ConflictException(
+            'Já existe um encarregado com esse número de telefone. Tente adicionar outro número de telefone.',
+          );
+        }
+
+        if (target.includes('email')) {
+          throw new ConflictException(
+            'Já existe um encarregado com esse email. Tente adicionar outro email.',
+          );
+        }
+
+        if (
+          target.includes('studentparent') ||
+          (target.includes('studentid') && target.includes('parentid'))
+        ) {
+          throw new ConflictException(
+            'O encarregado já está associado a este aluno.',
+          );
+        }
+      }
+
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2003'
+      ) {
+        throw new NotFoundException(
+          'O aluno ou o encarregado de educação não foi encontrado.',
+        );
+      }
+
+      throw error;
+    }
+  }
+
+  async removeParent(studentId: string, parentId: string): Promise<void> {
+    if (!isUUID(studentId)) {
+      throw new BadRequestException('O ID do aluno deve ser um UUID válido.');
+    }
+
+    if (!isUUID(parentId)) {
+      throw new BadRequestException(
+        'O ID do encarregado deve ser um UUID válido.',
+      );
+    }
+
+    const result = await this.prisma.studentParent.deleteMany({
+      where: {
+        studentId,
+        parentId,
+      },
+    });
+
+    if (result.count === 0) {
+      throw new NotFoundException(
+        'Associação entre aluno e encarregado de educação não encontrada.',
+      );
+    }
+  }
+
+  private parentWithRelationship(
+    parent: ParentRecord,
+    relationship: string,
+  ): StudentParentResponseDto {
+    return {
+      id: parent.id,
+      name: parent.name,
+      phone: parent.phone,
+      relationship,
+    };
   }
 }

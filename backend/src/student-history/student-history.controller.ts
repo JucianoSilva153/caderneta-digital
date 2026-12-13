@@ -1,9 +1,4 @@
-import {
-  Controller,
-  Get,
-  Param,
-  ParseUUIDPipe,
-} from '@nestjs/common';
+import { Controller, Get, Param, ParseUUIDPipe } from '@nestjs/common';
 import { StudentHistoryService } from './student-history.service.js';
 import { UserType } from '../../generated/prisma/enums.js';
 import { Profile } from '../security/jwt/decorators/profiles.decorator.js';

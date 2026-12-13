@@ -245,11 +245,11 @@ describe('MeasureService', () => {
   });
 
   it('rejects invalid pagination values', async () => {
-    await expect(
-      service.getMeasures({ page: 0, limit: 10 }),
-    ).rejects.toThrow('A página deve ser um inteiro maior que zero.');
-    await expect(
-      service.getMeasures({ page: 1, limit: 101 }),
-    ).rejects.toThrow('O limite deve estar entre 1 e 100.');
+    await expect(service.getMeasures({ page: 0, limit: 10 })).rejects.toThrow(
+      'A página deve ser um inteiro maior que zero.',
+    );
+    await expect(service.getMeasures({ page: 1, limit: 101 })).rejects.toThrow(
+      'O limite deve estar entre 1 e 100.',
+    );
   });
 });
