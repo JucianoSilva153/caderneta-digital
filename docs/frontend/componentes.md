@@ -115,6 +115,7 @@ Regras aplicadas em `authApi.ts`:
 | Ocorrências | `GET /incident`, `GET /incident/:id`, `POST /incident`, `POST /incident/:id/students`, `POST /incident/:id/witnesses`, `DELETE /incident/:id/witnesses/:witnessId` | leitura: ADMIN, COORDINATOR; criação: os três; intervenientes: ADMIN, COORDINATOR |
 | Alunos | `GET /student`, `GET /student/search`, `GET /student/:id`, `POST /student`, `PATCH /student/:id`, `DELETE /student/:id` | leitura: todos; escrita: ADMIN, COORDINATOR |
 | Turmas | `GET/POST/PATCH/DELETE /class` | ADMIN, COORDINATOR |
+| Utilizadores | `GET/POST /users`, `PATCH /users/:id` | ADMIN |
 | Medidas | `GET /measure`, `GET /measure/:id`, `POST /measure`, `PATCH /measure/:id` | leitura: todos; escrita: ADMIN, COORDINATOR |
 | Gestão escolar | `GET/POST/PATCH/DELETE /course` (ADMIN), `/grade` (ADMIN, COORDINATOR), `/shift` (leitura ADMIN/COORDINATOR, escrita ADMIN) | ver coluna |
 | Relatórios | `GET /report/summary` | todos |

@@ -41,16 +41,16 @@ individual de cada aluno.
 
 | Módulo | API | Interface | Situação |
 |---|---|---|---|
-| M1 — Autenticação e perfis | ✅ | ✅ | Login real e menus por perfil; as contas continuam só a criar/listar na API |
-| M2 — Turmas e alunos | ✅ | ✅ | Consulta, pesquisa, criação/edição de alunos e gestão escolar (cursos, graus, turnos) |
+| M1 — Autenticação e perfis | ✅ | ✅ | Login real, menus por perfil e gestão de contas (criar, editar, desativar) |
+| M2 — Turmas e alunos | ✅ | ✅ | Consulta, pesquisa, criação/edição de alunos e turmas, e gestão escolar (cursos, graus, turnos) |
 | M3 — Ocorrências | ✅ | ✅ | Registo multi-aluno, testemunhas, filtros, anulação e adição de intervenientes |
 | M4 — Medidas aplicadas | ✅ | ✅ | API com estado e auditoria; registo, consulta e mudança de estado na ocorrência e na ficha |
 | M5 — Histórico do aluno | ✅ | ✅ | `GET /students/:id/history`; a ficha agrega ocorrências, medidas, contactos e reuniões |
 | Relatórios | ✅ | ✅ | `GET /report/summary` com KPIs e `GET /reports/classes` por período |
 | Contactos e reuniões | ✅ | ✅ | Registados e consultados na ficha do aluno |
 
-Ficam sem interface própria a **gestão de utilizadores (RF-03)** e a **criação de turmas**
-(existe na API). O antigo ficheiro de dados fictícios foi removido.
+Os requisitos obrigatórios (RF-01 a RF-16) têm API e interface. O antigo ficheiro de dados
+fictícios foi removido.
 
 ## Como executar localmente
 
@@ -107,7 +107,7 @@ aplicação, valida a sessão com `GET /api/auth/profile`. O Vite reencaminha `/
 copiar `frontend/.env.example` para `.env` e definir `VITE_API_URL`.
 
 Depois de entrar, a aplicação abre em **Ocorrências** e navega por `#/ocorrencias`,
-`#/alunos`, `#/turmas`, `#/relatorios` e `#/gestao-escolar` (apenas ADMIN), com detalhe de
+`#/alunos`, `#/turmas`, `#/relatorios`, `#/gestao-escolar` e `#/utilizadores` (as duas últimas apenas ADMIN), com detalhe de
 ocorrência, ficha do aluno e criação/edição de alunos. Os menus variam por perfil e todas as
 páginas lêem e escrevem na API (`features/api/`); já não há dados fictícios.
 
@@ -121,7 +121,7 @@ rotas marcadas `@Public()` (saúde e login) dispensam token.
 | `/api/health` | GET | público |
 | `/api/auth/login` | POST | público |
 | `/api/auth/profile` | GET | autenticado |
-| `/api/users` | POST · GET | ADMIN (POST) · ADMIN, COORDINATOR (GET) |
+| `/api/users` | POST · GET · PATCH `:id` | ADMIN (POST, PATCH) · ADMIN, COORDINATOR (GET) |
 | `/api/course` | GET · POST · PATCH · DELETE | ADMIN |
 | `/api/shift` | GET · POST · PATCH · DELETE | leitura ADMIN, COORDINATOR · escrita ADMIN |
 | `/api/class` | GET · POST · PATCH · DELETE | ADMIN, COORDINATOR |
@@ -136,8 +136,8 @@ rotas marcadas `@Public()` (saúde e login) dispensam token.
 | `/api/report/summary` | GET | todos os perfis |
 | `/api/reports/classes` | GET (`fromDate`, `toDate`) | ADMIN, COORDINATOR |
 
-Falta ligar ao ecrã os **contactos/reuniões**, o **histórico do M5** e a **gestão de
-utilizadores**.
+Em cada pedido, a API relê o estado da conta: desativar um utilizador termina a sessão de
+imediato (RN-07) e uma mudança de perfil tem efeito sem novo login.
 
 ## Documentação
 
@@ -150,7 +150,7 @@ utilizadores**.
 - [Guia de implementação frontend](docs/frontend/componentes.md) — estrutura de pastas,
   responsabilidade dos componentes, contrato com a API e checklist de acessibilidade.
 - [Manual do utilizador](docs/manual-utilizador.md) — instalação, perfis e fluxos de utilização.
-- [Relatório de testes](docs/relatorio-testes.md) — 213 unitários e 12 e2e, com limitações e
+- [Relatório de testes](docs/relatorio-testes.md) — 227 unitários e 17 e2e, com limitações e
   defeitos conhecidos.
 
 ## Protótipo da interface

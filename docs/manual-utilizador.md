@@ -1,6 +1,6 @@
 # Manual do utilizador — Caderneta Digital do Coordenador de Turno
 
-**Versão:** 1.0 · **Data:** 13/12/2026 · **Responsável:** Juciano Silva (PO)
+**Versão:** 1.1 · **Data:** 14/12/2026 · **Responsável:** Juciano Silva (PO)
 **Aplicação:** Caderneta Digital · **Repositório:** https://github.com/JucianoSilva153/caderneta-digital
 
 Este manual explica como instalar, entrar e usar a aplicação. Foi escrito para o
@@ -68,11 +68,13 @@ A conta criada por `npm run seed` usa o e-mail e a palavra-passe definidos em `b
 2. Introduza o e-mail e a palavra-passe.
 3. Carregue em **Entrar**.
 
+![Ecrã Entrar, com os campos de e-mail e palavra-passe](manual/imagens/entrar.png)
+
 Se os dados estiverem errados, a aplicação mostra uma mensagem clara e não revela se o erro
 está no e-mail ou na palavra-passe. A sessão é guardada no navegador; ao reabrir a aplicação, é
 validada automaticamente.
 
-Para terminar sessão, use **Sair** no menu lateral (ou no menu do perfil, em telemóvel).
+Para terminar sessão, use **Terminar sessão** no fundo do menu lateral (em telemóvel, abra primeiro **Menu**).
 
 ## 4. Perfis e permissões
 
@@ -81,14 +83,14 @@ Para terminar sessão, use **Sair** no menu lateral (ou no menu do perfil, em te
 | Entrar e consultar a sessão | ✅ | ✅ | ✅ |
 | Ver alunos e ficha do aluno | ✅ | ✅ | ✅ |
 | Criar e editar alunos | ✅ | ✅ | ❌ |
-| Ver turmas | ✅ | ✅ | ❌ |
+| Ver, criar e editar turmas | ✅ | ✅ | ❌ |
 | Gestão escolar (cursos, graus, turnos) | ✅ | ❌ | ❌ |
 | Registar ocorrências | ✅ | ✅ | ✅ |
 | Consultar ocorrências e medidas | ✅ | ✅ | ✅ |
 | Anular ocorrências | ✅ | ✅ | ❌ |
 | Registar e alterar medidas | ✅ | ✅ | ❌ |
 | Ver relatórios | ✅ | ✅ | ✅ |
-| Criar e listar utilizadores (API) | ✅ | Listar | ❌ |
+| Gerir utilizadores (criar, editar, desativar) | ✅ | ❌ | ❌ |
 
 > Os menus são filtrados por perfil. Se abrir directamente uma rota sem acesso, a aplicação
 > mostra «Secção não disponível para o seu perfil».
@@ -99,9 +101,12 @@ Depois de entrar, a aplicação abre em **Ocorrências**. O menu lateral tem:
 
 - **Ocorrências** — lista e registo de ocorrências;
 - **Alunos** — lista, pesquisa e criação/edição de alunos;
-- **Turmas** — lista de turmas;
+- **Turmas** — lista, criação e edição de turmas;
 - **Relatórios** — indicadores reais;
-- **Gestão escolar** — cursos, graus e turnos (apenas ADMIN).
+- **Gestão escolar** — cursos, graus e turnos (apenas ADMIN);
+- **Utilizadores** — contas e perfis (apenas ADMIN).
+
+![Menu lateral visto pelo perfil de coordenador](manual/imagens/menu-perfis.png)
 
 Em telemóvel, a navegação aparece na barra inferior. O botão **Voltar** das páginas de detalhe
 regressa à lista anterior.
@@ -117,8 +122,10 @@ Abra **Turmas**. A lista mostra, por turma:
 - classe/grau e turno;
 - número de alunos.
 
-Pode filtrar e limpar os filtros. A criação de turmas ainda é feita pela API; a **Gestão
-escolar** cobre os cursos, as classes/graus e os turnos.
+Pode filtrar e limpar os filtros. O Administrador e o Coordenador usam **Nova turma** para criar
+e **Editar** ou **Eliminar** em cada cartão. Uma turma com alunos não pode ser eliminada.
+
+![Lista de turmas com filtros e botão Nova turma](manual/imagens/turmas.png)
 
 ### 6.2 Lista de alunos
 
@@ -129,6 +136,8 @@ Abra **Alunos**. Pode:
 - abrir a **ficha** de um aluno.
 
 A lista mostra o nome, o processo, a turma e o estado do aluno.
+
+![Lista de alunos com pesquisa e filtros](manual/imagens/alunos.png)
 
 ### 6.3 Ficha do aluno
 
@@ -145,7 +154,9 @@ Acções disponíveis:
 - **Imprimir histórico** — abre a impressão do navegador;
 - **Registar ocorrência** — abre o formulário já com o aluno seleccionado;
 - **Abrir ocorrência** — salta para o detalhe da ocorrência;
-- **Registar contacto** — ainda é uma demonstração; o módulo de contactos não existe na API.
+- **Registar contacto** e **Registar reunião** — ver secção 8.4.
+
+![Ficha do aluno com histórico, medidas e encarregado](manual/imagens/ficha-aluno.png)
 
 ### 6.4 Criar ou editar um aluno
 
@@ -157,6 +168,8 @@ Em **Alunos** → **Novo aluno** (ou **Editar** numa ficha), preencha:
 Ao guardar, o aluno fica disponível na lista e no formulário de ocorrências. O número de
 processo tem de ser único.
 
+![Formulário de novo aluno com encarregado de educação](manual/imagens/novo-aluno.png)
+
 ### 6.5 Gestão escolar (apenas ADMIN)
 
 Em **Gestão escolar** há três separadores:
@@ -166,6 +179,24 @@ Em **Gestão escolar** há três separadores:
 - **Turnos** — criar, renomear e remover turnos (Manhã, Tarde, Noite).
 
 A ordem recomendada é: curso → grau → turno → turma.
+
+![Gestão escolar no separador Classes e graus](manual/imagens/gestao-escolar.png)
+
+### 6.6 Utilizadores (apenas ADMIN)
+
+Em **Utilizadores** pode:
+
+- **Criar uma conta** — nome, e-mail, perfil e palavra-passe (pelo menos 8 caracteres);
+- **Editar** — mudar o nome, o e-mail ou o perfil, ou definir uma nova palavra-passe. Deixe a
+  palavra-passe em branco para manter a atual;
+- **Desativar** — a sessão da pessoa termina de imediato e ela deixa de poder entrar. Os
+  registos que fez mantêm-se;
+- **Reativar** — repõe o acesso com a mesma palavra-passe.
+
+Não pode desativar a sua própria conta nem mudar o seu perfil: assim existe sempre, pelo menos,
+um administrador.
+
+![Gestão de utilizadores com formulário e lista de contas](manual/imagens/utilizadores.png)
 
 ## 7. Ocorrências
 
@@ -180,6 +211,8 @@ Em **Ocorrências** vê o total de registos e pode filtrar por:
 
 O botão **Limpar filtros** repõe a lista. Cada cartão mostra data, local, gravidade, alunos
 envolvidos e testemunhas. Carregue no cartão para abrir o detalhe.
+
+![Lista de ocorrências com filtros](manual/imagens/ocorrencias-lista.png)
 
 ### 7.2 Registar uma ocorrência
 
@@ -202,6 +235,10 @@ Regras:
 
 Se algo falhar, a mensagem aparece no topo do formulário e diz o que corrigir.
 
+![Nova ocorrência com dois alunos e respetivos papéis](manual/imagens/nova-ocorrencia-alunos.png)
+
+![Secção de testemunhas da nova ocorrência](manual/imagens/nova-ocorrencia-testemunhas.png)
+
 ### 7.3 Detalhe da ocorrência
 
 O detalhe mostra:
@@ -215,6 +252,8 @@ O detalhe mostra:
 
 Use **Imprimir ficha** para levar o registo para uma reunião.
 
+![Detalhe da ocorrência com alunos, testemunhas e medidas](manual/imagens/ocorrencia-detalhe.png)
+
 ### 7.4 Anular uma ocorrência
 
 Só **Administrador** e **Coordenador** podem anular.
@@ -226,6 +265,8 @@ Só **Administrador** e **Coordenador** podem anular.
 A ocorrência fica com o estado **Cancelada**, o motivo visível no detalhe e o autor da anulação
 registado no servidor. A ocorrência **não é apagada**; o histórico mantém-se. Uma segunda
 tentativa de anulação é recusada.
+
+![Formulário de anulação com motivo](manual/imagens/anular-ocorrencia.png)
 
 ## 8. Medidas aplicadas
 
@@ -239,6 +280,8 @@ No detalhe da ocorrência, na secção **Medidas disciplinares**:
 4. Carregue em **Registar medida**.
 
 A medida fica no estado **Por cumprir**.
+
+![Registo de uma medida no detalhe da ocorrência](manual/imagens/medida-nova.png)
 
 ### 8.2 Acompanhar o cumprimento
 
@@ -258,6 +301,8 @@ A ficha mostra todas as medidas do aluno, com descrição, estado, prazo e atras
 **Administrador** e o **Coordenador** podem alterar o estado directamente na ficha, com motivo
 opcional; o **Funcionário** só consulta.
 
+![Medida com prazo ultrapassado na ficha do aluno](manual/imagens/ficha-medida-atraso.png)
+
 ### 8.4 Contactos e reuniões
 
 Na ficha do aluno, o cartão **Contactos e reuniões** mostra o que já foi registado e permite:
@@ -268,6 +313,8 @@ Na ficha do aluno, o cartão **Contactos e reuniões** mostra o que já foi regi
 
 Só o Administrador e o Coordenador registam; o Funcionário consulta. Estas entradas aparecem
 no histórico do aluno.
+
+![Cartão de contactos e reuniões na ficha do aluno](manual/imagens/contactos-reunioes.png)
 
 ## 9. Relatórios
 
@@ -282,7 +329,9 @@ O ecrã **Relatórios** apresenta dados reais a partir de `GET /api/report/summa
 O Administrador e o Coordenador podem ainda consultar o relatório por turma e período em
 `GET /api/reports/classes`.
 
-## 10. O que ainda é demonstrativo
+![Relatórios com indicadores e distribuição por gravidade](manual/imagens/relatorios.png)
+
+## 10. Estado das funcionalidades
 
 | Funcionalidade | Estado |
 |---|---|
@@ -295,15 +344,15 @@ O Administrador e o Coordenador podem ainda consultar o relatório por turma e p
 | Histórico consolidado do aluno (M5) | Funcional na ficha (ocorrências, medidas, contactos e reuniões) |
 | Contactos e reuniões | Funcional (registo e consulta na ficha) |
 | Adicionar aluno/testemunha a uma ocorrência | Funcional (ADMIN/COORDINATOR) |
-| Criar/editar turmas no ecrã | Ainda não; existe na API |
+| Criar/editar turmas no ecrã | Funcional (ADMIN/COORDINATOR) |
 | Menus por perfil (RF-02) | Funcional |
-| Editar/desactivar contas (RF-03) | Ainda não |
+| Gestão de utilizadores (RF-03) | Funcional (ADMIN) |
 
 ## 11. Problemas frequentes
 
 | Sintoma | Causa provável | O que fazer |
 |---|---|---|
-| «É necessário fornecer um token Bearer» | Sessão expirada | Voltar a entrar |
+| «A sessão expirou. Volte a entrar.» | Sessão expirada ou conta desativada | Voltar a entrar; se falhar, falar com o administrador |
 | «O perfil não tem permissão para esta acção» | Perfil sem acesso | Usar uma conta com o perfil certo |
 | «Ocorrência não encontrada» | Registo apagado ou identificador errado | Voltar à lista |
 | Lista vazia | Filtros activos | **Limpar filtros** |
@@ -318,28 +367,7 @@ Todos os nomes, processos, contactos e ocorrências são **fictícios**, em cump
 n.º 22/11, de 17 de Junho (Lei da Protecção de Dados Pessoais). Não introduza dados reais de
 alunos ou encarregados na base de demonstração.
 
-## 13. Capturas a adicionar
+## 13. Capturas
 
-Guardar em `docs/manual/imagens/`, em 360 px e 1280 px quando fizer sentido:
-
-| Ficheiro | Ecrã |
-|---|---|
-| `entrar.png` | Ecrã de login |
-| `menu-perfis.png` | Menu lateral com o perfil visível |
-| `turmas.png` | Lista de turmas |
-| `alunos.png` | Lista e pesquisa de alunos |
-| `novo-aluno.png` | Formulário de aluno com encarregado |
-| `gestao-escolar.png` | Separadores de cursos, graus e turnos |
-| `ficha-aluno.png` | Ficha com histórico e medidas |
-| `contactos-reunioes.png` | Cartão de contactos e reuniões na ficha |
-| `ficha-medida-atraso.png` | Medida em atraso na ficha |
-| `ocorrencias-lista.png` | Lista com filtros activos |
-| `nova-ocorrencia-alunos.png` | Formulário com dois alunos e papéis |
-| `nova-ocorrencia-testemunhas.png` | Secção de testemunhas |
-| `ocorrencia-detalhe.png` | Detalhe com alunos, testemunhas e medidas |
-| `anular-ocorrencia.png` | Formulário de anulação com motivo |
-| `medida-nova.png` | Registo de medida |
-| `relatorios.png` | Relatórios com KPIs, turmas e exportação |
-
-Para capturar: arrancar com `seed:demo`, entrar com `coordenador.demo@caderneta.test`
-(`demo12345`), usar o modo dispositivo do navegador para 360 px e a janela normal para 1280 px.
+As imagens deste manual estão em [`manual/imagens/`](manual/imagens/) e foram tiradas a
+14/12/2026 com os dados fictícios de `npm run seed:demo`.
