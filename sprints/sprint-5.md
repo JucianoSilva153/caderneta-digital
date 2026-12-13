@@ -4,12 +4,13 @@
 **Estado:** encerrada a 13/12/2026 · **Etiqueta Git:** `sprint-5` (a mover no fecho)
 **Registo:** Yuri (SM) · **Execução e actualização registada por** Juciano (PO)
 
-> **Contexto.** A Sprint 4 fechou só com o login ligado à API (#20). O Módulo 2 e o Módulo 3
-> transitaram para esta sprint com os donos do plano: Pimba no backend (#45, #47), Mayele no
-> frontend de turmas e alunos (#46) e Juciano no frontend de ocorrências (#48).
+> **Contexto.** A Sprint 4 fechou só com o login ligado à API (#20). O M2 e o M3 transitaram
+> para esta sprint com Pimba no backend (#45/#47), Mayele no frontend de turmas e alunos (#46)
+> e Juciano no frontend de ocorrências (#48).
 >
-> **Resultado.** O M2, o M3 e o M4 ficaram funcionais de ponta a ponta. O M5 não foi entregue.
-> O trabalho entrou quase todo entre 11 e 13/12, depois da correcção de âmbito de 10/12.
+> **Resultado.** O M1–M4 ficaram funcionais de ponta a ponta, o backend do M5 ficou pronto e o
+> frontend ganhou gestão escolar, criação de alunos, menus por perfil e relatórios reais. Ficam
+> por ligar ao ecrã os contactos/reuniões, o histórico consolidado e a gestão de utilizadores.
 
 ## Objectivo da Sprint 5
 
@@ -20,155 +21,137 @@ e ecrã ligados, até **13/12/2026**.
 
 | Item | Issue | Dono no plano | Resultado |
 |---|---|---|---|
-| S5-01 Backend do M2 | #45 | Pimba | **Concluído** — PR #62; 5 módulos, 3 migrações e 15 ficheiros de teste |
-| S5-02 Frontend do M2 | #46 | Mayele | **Concluído** — turmas, alunos e ficha ligados à API |
-| S5-03 Backend do M3 | #47 | Pimba | **Concluído** — PR #64; revisão de Juciano acrescentou RN-02, leitura para `EMPLOYEE` e anulação |
-| S5-04 Frontend do M3 | #48 | Juciano | **Concluído** — multi-aluno, testemunhas, data e anulação |
-| S5-05 Login ligado à API | #20 | Mayele | **Concluído na S4** (PR #41, `7744b65`) |
-| S5-06 Registo da sprint | #49 | Yuri | **Concluído** — S4 no PR #56; S5 neste documento |
-| S5-07 Quadro | — | Yuri | **Pendente** — `Iteration` a atribuir à mão no Projects |
-| S5-08 Medidas aplicadas | #25 | ninguém → Pimba/Juciano | **Concluído** — backend do Pimba (PR #66), filtros e interface de Juciano |
-| S5-09 Histórico do aluno | #26 | ninguém → Pimba | **Não entregue** — começado, sem commits |
+| Backend do M2 | #45 | Pimba | **Concluído** — PR #62; 5 módulos, 3 migrações |
+| Frontend do M2 | #46 | Mayele | **Concluído** — lista, pesquisa, criação/edição de alunos e gestão escolar |
+| Backend do M3 | #47 | Pimba | **Concluído** — PR #64; revisão acrescentou RN-02, leitura para `EMPLOYEE` e anulação |
+| Frontend do M3 | #48 | Juciano | **Concluído** — multi-aluno, testemunhas, data e anulação |
+| Login ligado à API | #20 | Mayele | **Concluído na S4** (PR #41) |
+| Registo da sprint | #49 | Yuri | **Concluído** |
+| Quadro | — | Yuri | **Pendente** — `Iteration` a atribuir no Projects |
+| Medidas aplicadas | #25 | Pimba/Juciano | **Concluído** — backend (PR #66), filtros, auditoria e interface |
+| Histórico do aluno | #26 | Pimba | **Backend concluído** — `GET /students/:id/history`; falta interface |
+| Contactos e reuniões | extras | Pimba | **Backend concluído** — falta interface |
+| Relatórios | RF-19 | Pimba/Mayele | **Concluído** — `/report/summary` e `/reports/classes`, página real e CSV |
+| Gestão escolar | RF-04–07 | Mayele | **Concluído** — cursos, classes/graus e turnos |
+| Menus por perfil | RF-02 | Mayele | **Concluído** |
 
-**Fora do âmbito entregue:** o histórico consolidado do aluno (M5) e os relatórios, que
-continuam em dados fictícios. O M4 entrou por decisão da equipa a 12/12, quando ficou claro que
-o Pimba já o tinha começado.
+**Fora do âmbito entregue:** gestão de utilizadores no ecrã (RF-03), interface de contactos,
+reuniões e histórico consolidado. O backend desses módulos existe.
 
 ## Correcção de âmbito a 10/12
 
-A 10/12 foram abertos e mergeados dois PRs que **não deviam ter existido**:
-
-- **#53** (`3076a19`) — backend dos M2 e M3, que era do Pimba;
-- **#54** (`d9e31a7`) — frontend de turmas e alunos (do Mayele) mais ocorrências.
-
-O autor dos commits era o Juciano, não os donos das tarefas. O revert (PR #59) devolveu o
-backend ao estado da `sprint-3` e deixou apenas o #48 em dados fictícios. A partir daí, cada
-dono refez o seu trabalho na própria branch — e foi isso que permitiu chegar a 13/12 com o
-M2, o M3 e o M4 a funcionar.
+Os PRs #53 e #54 foram abertos com trabalho do Pimba e do Mayele e revertidos no mesmo dia
+(PR #59). A equipa voltou a dividir o trabalho por dono e o produto foi recuperado entre 11 e
+13/12.
 
 ## O que ficou entregue
 
-### Backend do M2 (#45, Pimba) — PR #62
+### Backend
 
-Cinco módulos NestJS com CRUD, validação e controlo por perfil: cursos, turnos, classes,
-turmas e alunos, com pesquisa por nome/processo e encarregados. Três migrações:
-`birthYear` → `birthDate`, `Class` → `ClassGroup` e unicidade de telefone/e-mail do encarregado.
+- **M2:** cursos, turnos, classes, turmas e alunos, com pesquisa e encarregados.
+- **M3:** ocorrências com criação atómica de alunos (RN-02), testemunhas, filtros e anulação.
+- **M4:** medidas com estado, prazo, atraso e auditoria.
+- **M5:** histórico individual do aluno.
+- **Extras:** contactos, reuniões, associação de encarregados, contagem de medidas em atraso.
+- **Relatórios:** resumo com KPIs e relatório por turma/período.
 
-### Backend do M3 (#47, Pimba) e revisão
+### Frontend
 
-O Pimba entregou o registo de ocorrências, associação de alunos, testemunhas e filtros. A
-revisão de Juciano fechou três buracos:
+- Login e menus filtrados por perfil.
+- Turmas, alunos, pesquisa, ficha e criação/edição de aluno com encarregado.
+- Gestão escolar (cursos, classes/graus e turnos) para `ADMIN`.
+- Ocorrências multi-aluno, testemunhas, data, filtros e anulação com motivo.
+- Medidas registadas e acompanhadas na ocorrência e na ficha, com destaque de atraso.
+- Relatórios reais com exportação CSV.
 
-- **RN-02 imposta no servidor:** a ocorrência é criada atomicamente com pelo menos um aluno;
-  sem alunos devolve 400 e não ficam registos órfãos;
-- **leitura para `EMPLOYEE`:** quem regista uma ocorrência passa a poder vê-la;
-- **anulação:** `PATCH /api/incident/:id/cancel`, com motivo obrigatório, `canceledBy` e
-  `status: REJECTED`; segunda anulação dá 409.
+### Migrações
 
-### Frontend do M2/M3 (#46/#48, Mayele e Juciano)
-
-Navegação própria (`#/ocorrencias`, `#/alunos`, `#/turmas`, `#/relatorios`) e cliente HTTP em
-`features/api/`. O formulário de ocorrência passou a aceitar **vários alunos com papel**,
-**testemunhas com ligação à escola** e **data escolhida**, e o detalhe tem anulação com motivo
-para `ADMIN`/`COORDINATOR`.
-
-### Medidas aplicadas (#25, Pimba e Juciano)
-
-Backend com estado (`PENDING`/`FULFILLED`/`UNFULFILLED`), prazo, destaque de atraso e auditoria
-(`MeasureAudit`), mais filtros por aluno, ocorrência e estado. No frontend, a medida é
-registada e consultada na ocorrência e na ficha do aluno.
-
-### Migrações seguras
-
-As migrações 4 e 5 eram destrutivas: `DROP COLUMN "birthYear"` + `ADD "birthDate" NOT NULL`
-falhava com alunos, e `Class` era apagada e recriada vazia. Foram reescritas para **backfill**
-e **renomeação**, e aplicadas numa base com dados sem perda.
+- `birthYear` → `birthDate` com backfill.
+- `Class` → `ClassGroup` por renomeação, sem perder turmas nem alunos.
 
 ## Verificação
 
 | Verificação | Resultado |
 |---|---|
-| `npm test` (backend) | **170/170** em 26 ficheiros |
-| `npm run test:e2e` | **12/12** (segurança) |
+| `npm test` (backend) | **213/213** em 39 ficheiros |
+| `npm run test:e2e` | **12/12** |
 | `npx tsc --noEmit` + `nest build` | 0 erros |
-| `npm run build` (frontend) | 59 módulos, sem erros |
-| `prisma migrate deploy` | aplicado numa base com alunos e turmas, sem perda |
-| `seed` + `seed:demo` | base reposta de zero com 3 perfis e dados de demonstração |
+| `npm run build` (frontend) | 63 módulos, sem erros |
+| `prisma migrate deploy` | 6/6 numa base com dados |
+| `seed` + `seed:demo` | base nova com 3 perfis e demo completa |
 
-Verificação HTTP manual: `EMPLOYEE` lê ocorrências e medidas; cria ocorrência com 2 alunos e 1
-testemunha; recebe 400 sem alunos e 403 ao anular ou criar medidas; `COORDINATOR` anula e
-muda o estado da medida. Detalhe em [relatório de testes](../docs/relatorio-testes.md).
+Verificação HTTP: `/report/summary` responde 200 aos três perfis; `/reports/classes` responde a
+`ADMIN`; `EMPLOYEE` lê ocorrências e medidas e recebe 403 ao anular. Detalhe em
+[relatório de testes](../docs/relatorio-testes.md).
 
 ## Reuniões diárias
 
 | Data | Registo |
 |---|---|
-| 10/12 | Abertura dos PRs #53/#54 e correcção de âmbito no mesmo dia. O #48 fica em dados fictícios. |
-| 11/12 | Pimba: backend do M2 (turnos, turmas, cursos, classes, alunos). Mayele: páginas de turmas, alunos e ocorrências. |
-| 12/12 | Pimba: API de ocorrências, seed de demonstração e backend de medidas. Mayele: ligação à API. Juciano: revisão do #47, RN-02, anulação e registo. |
-| 13/12 | Fecho: interface de medidas, migrações seguras, verificação final e tag. |
+| 10/12 | Abertura dos PRs #53/#54 e correcção de âmbito no mesmo dia. |
+| 11/12 | Pimba: backend do M2. Mayele: páginas de turmas, alunos e ocorrências. |
+| 12/12 | Pimba: API de ocorrências, seed e medidas. Mayele: ligação à API. Juciano: revisão, RN-02, anulação e registo. |
+| 13/12 | Pimba: M5, contactos, reuniões e relatórios. Mayele: gestão escolar, aluno, menus e relatórios. Juciano: revisão, interface M4, migrações, manual e integração. |
 
 ## Revisão da Sprint (13/12/2026)
 
-**Demonstração.** Entrar com `coordenador.demo@caderneta.test` / `demo12345`, percorrer
-Turmas, Alunos, Ficha, Ocorrências e Relatórios. Registar uma ocorrência com dois alunos e uma
-testemunha, abrir o detalhe, registar uma medida e mudá-la para «Cumprida», anular a ocorrência
-com motivo. Repetir com `funcionario.demo@caderneta.test`: vê ocorrências e medidas, mas recebe
-403 ao anular ou criar medidas.
+**Demonstração.** Entrar com `coordenador.demo@caderneta.test` / `demo12345`: Turmas, Alunos,
+Ficha, Ocorrências, Relatórios. Registar ocorrência com dois alunos e uma testemunha, anular
+com motivo, registar medida e mudá-la para «Cumprida». Como `ADMIN`, abrir Gestão escolar.
+Como `funcionario.demo@caderneta.test`, confirmar que Turmas/Gestão não aparecem e que as
+ocorrências e medidas são só de leitura.
 
 **Retorno do coordenador de turno.** Não há retorno registado; o PO representa-o.
 
-**Backlog reordenado?** Sim: o M5 (#26) e os relatórios ficam como próximos itens; o #45–#48 e
-o #25 podem fechar depois da revisão. O #20 e o #49 estão fechados.
+**Backlog reordenado?** Sim: ficam a interface de contactos/reuniões, o histórico consolidado e
+a gestão de utilizadores. O resto do produto mínimo está entregue.
 
 ## Retrospectiva (10–13/12/2026)
 
 | O que correu bem | O que correu mal | O que vamos mudar |
 |---|---|---|
-| A correcção de âmbito funcionou: os donos refizeram o trabalho e o produto fechou. | Duas tentativas para o mesmo trabalho e dois PRs revertidos. | Nenhum PR fora do dono da issue; se o dono não entrega, escala-se, não se substitui. |
-| O backend passou de 31 para 170 testes e o M3/M4 ficaram cobertos. | O M5 não arrancou e os relatórios continuam fictícios. | Fechar um módulo por vez, com backend, interface e testes na mesma ronda. |
-| As migrações destrutivas foram detectadas e corrigidas antes da entrega. | A revisão continuou concentrada no autor e houve auto-merges. | Proibir auto-merge; cada PR tem revisor nomeado antes de abrir. |
-| A equipa entregou o produto mínimo com uma demo guiada. | O quadro continua sem `Iteration` e o frontend não tem testes. | Fechar o quadro no dia 1 e acrescentar testes de interface. |
+| A correcção de âmbito funcionou e o produto fechou. | Duas tentativas para o mesmo trabalho e dois PRs revertidos. | Nenhum PR fora do dono da issue. |
+| O backend passou de 31 para 213 testes. | O frontend do Mayele ficou baseado numa `main` antiga e exigiu integração manual. | Sincronizar com a `main` antes de começar e abrir PR cedo. |
+| As migrações destrutivas foram corrigidas antes da entrega. | A revisão continuou concentrada no autor e houve auto-merges. | Proibir auto-merge e nomear revisor antes de abrir. |
+| A demo cobre os cinco módulos e os três perfis. | Contactos, reuniões e histórico ficaram sem interface. | Fechar o vertical completo, não só o backend. |
 
 ## Contribuições e revisões
 
 | Membro | Contribuição na S5 | Revisão na S5 |
 |---|---|---|
-| Pimba | Backend do M2 (#45), backend do M3 (#47), backend de medidas (#25), seed de demonstração | — |
-| Mayele | Frontend do M2/M3 ligado à API (#46/#48) | — |
-| Juciano | Revisão do #47 (RN-02, `EMPLOYEE`, anulação), formulário multi-aluno, interface de medidas, migrações, README e relatório | Revisão do #47 e do #66 |
-| Yuri | Registo da S5 e da S4; diagrama de casos de uso | Merge do #61 |
+| Pimba | Backend do M2, M3, M4, M5, contactos, reuniões e relatórios; seed de demonstração | — |
+| Mayele | Frontend do M2/M3, gestão escolar, aluno, menus por perfil, relatórios e CSV | — |
+| Juciano | Revisão do M3/M4, RN-02, anulação, migrações, manual, relatório e integração | Revisão do #47 e do #66 |
+| Yuri | Registos da S4/S5, diagrama de casos de uso | Merge do #68 |
 
-**Nota honesta.** O critério «cada membro com contribuição e revisão» fica cumprido de forma
-parcial: há contribuição dos quatro, mas a revisão cruzada formal continua fraca e os PRs #62,
-#64 e #66 foram auto-mergeados.
+**Nota honesta.** Há contribuição dos quatro, mas a revisão cruzada formal continua fraca e os
+PRs #62, #64 e #66 foram auto-mergeados.
 
 ## Medidas de fluxo (S5)
 
 | Medida | Valor | Nota |
 |---|---|---|
-| **WIP máximo** | 2 PRs abertos em simultâneo | #61 e #62 a 12/12; depois #64 e #66. |
-| **Débito** | 2 itens em falta | M5 e relatórios; todo o resto do produto mínimo foi entregue. |
-| **Idade do item mais antigo em curso** | 6 dias (#26) | Criado a 07/12, ainda aberto. |
-| **Tempo de ciclo** | #62 ~3 dias; #64 e #66 < 1 dia | Trabalho concentrado entre 11 e 12/12. |
-| **Retrabalho** | 2 PRs revertidos (#53, #54) | Recuperado depois pelos donos. |
+| **WIP máximo** | 2 PRs abertos em simultâneo | #61/#62, depois #64/#66. |
+| **Débito** | 3 interfaces em falta | Contactos/reuniões, histórico e utilizadores. |
+| **Idade do item mais antigo em curso** | 6 dias (#26) | Criado a 07/12. |
+| **Tempo de ciclo** | #62 ~3 dias; #64/#66 < 1 dia | Trabalho concentrado em 11–13/12. |
+| **Retrabalho** | 2 PRs revertidos + 1 integração manual | Frontend do Mayele baseado em `main` antiga. |
 
 ## Riscos e dívida assumida
 
-1. **M5 sem backend.** A ficha mostra ocorrências e medidas, mas não há histórico consolidado.
-2. **Relatórios fictícios.** `ReportsPage` continua a ler de `features/dados/ficticios.ts`.
-3. **Zero testes de frontend.** A verificação é `tsc` + `vite build` e inspecção manual.
-4. **Revisão fraca.** Auto-merges e ausência de comentários de revisão nos PRs principais.
-5. **Quadro desatualizado.** A `Iteration` das issues tem de ser atribuída no Projects.
-6. **RF-02 e RF-03 incompletos.** Os menus não variam por perfil e as contas só se criam e
-   listam; não há edição nem desactivação.
+1. **Três interfaces em falta:** contactos/reuniões, histórico consolidado e utilizadores.
+2. **Dois endpoints de relatórios** (`/report/summary` e `/reports/classes`) a unificar.
+3. **Zero testes de frontend** e sem CI.
+4. **Lint:** 2 warnings em `student-history`.
+5. **`seed:demo`** não é idempotente com cursos de mesmo nome e `id` diferente.
+6. **Quadro desatualizado:** `Iteration` por atribuir.
 
 ## Fecho
 
-A etiqueta `sprint-5` ainda aponta para `65c8066` (merge do #60). Depois de este registo ser
-mergeado na `main`, deve ser movida para esse merge:
+A etiqueta `sprint-5` ainda aponta para `65c8066`. Depois de a integração do frontend entrar na
+`main`, deve ser movida para esse merge:
 
 ```bash
-git tag -f -a sprint-5 -m "Sprint 5 - M2, M3 e M4 funcionais; M5 e relatorios por entregar"
+git tag -f -a sprint-5 -m "Sprint 5 - M1-M5 no backend, M1-M4 no ecra, gestao escolar e relatorios"
 git push -f origin sprint-5
 ```

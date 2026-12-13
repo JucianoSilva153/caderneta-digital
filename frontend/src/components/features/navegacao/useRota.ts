@@ -5,9 +5,12 @@ export type Pagina =
   | 'nova-ocorrencia'
   | 'detalhe-ocorrencia'
   | 'alunos'
+  | 'novo-aluno'
+  | 'editar-aluno'
   | 'ficha-aluno'
   | 'turmas'
-  | 'relatorios';
+  | 'relatorios'
+  | 'gestao-escolar';
 
 export type Rota = {
   pagina: Pagina;
@@ -37,6 +40,14 @@ function lerRota(): Rota {
   }
 
   if (seccao === 'alunos') {
+    if (partes[1] === 'novo') return { pagina: 'novo-aluno', parametros };
+    if (partes[1] && partes[2] === 'editar') {
+      return {
+        pagina: 'editar-aluno',
+        alunoId: decodeURIComponent(partes[1]),
+        parametros,
+      };
+    }
     if (partes[1]) {
       return {
         pagina: 'ficha-aluno',
@@ -49,6 +60,7 @@ function lerRota(): Rota {
 
   if (seccao === 'turmas') return { pagina: 'turmas', parametros };
   if (seccao === 'relatorios') return { pagina: 'relatorios', parametros };
+  if (seccao === 'gestao-escolar') return { pagina: 'gestao-escolar', parametros };
 
   return { pagina: 'ocorrencias', parametros };
 }

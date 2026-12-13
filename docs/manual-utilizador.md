@@ -80,27 +80,28 @@ Para terminar sessão, use **Sair** no menu lateral (ou no menu do perfil, em te
 |---|---|---|---|
 | Entrar e consultar a sessão | ✅ | ✅ | ✅ |
 | Ver alunos e ficha do aluno | ✅ | ✅ | ✅ |
-| Ver turmas | ✅ | ✅ | ❌ (403) |
+| Criar e editar alunos | ✅ | ✅ | ❌ |
+| Ver turmas | ✅ | ✅ | ❌ |
+| Gestão escolar (cursos, graus, turnos) | ✅ | ❌ | ❌ |
 | Registar ocorrências | ✅ | ✅ | ✅ |
 | Consultar ocorrências e medidas | ✅ | ✅ | ✅ |
 | Anular ocorrências | ✅ | ✅ | ❌ |
 | Registar e alterar medidas | ✅ | ✅ | ❌ |
-| Gerir turmas, classes, alunos e turnos (API) | ✅ | ✅ | ❌ |
-| Gerir cursos (API) | ✅ | ❌ | ❌ |
+| Ver relatórios | ✅ | ✅ | ✅ |
 | Criar e listar utilizadores (API) | ✅ | Listar | ❌ |
 
-> **Limitação actual:** o menu lateral ainda mostra as mesmas opções a todos os perfis. Um
-> funcionário que abra **Turmas** recebe um erro de permissão. A restrição existe no servidor;
-> a adaptação dos menus está prevista (RF-02).
+> Os menus são filtrados por perfil. Se abrir directamente uma rota sem acesso, a aplicação
+> mostra «Secção não disponível para o seu perfil».
 
 ## 5. Navegação
 
 Depois de entrar, a aplicação abre em **Ocorrências**. O menu lateral tem:
 
 - **Ocorrências** — lista e registo de ocorrências;
-- **Alunos** — lista e pesquisa de alunos;
+- **Alunos** — lista, pesquisa e criação/edição de alunos;
 - **Turmas** — lista de turmas;
-- **Relatórios** — indicadores (ecrã de demonstração).
+- **Relatórios** — indicadores reais;
+- **Gestão escolar** — cursos, graus e turnos (apenas ADMIN).
 
 Em telemóvel, a navegação aparece na barra inferior. O botão **Voltar** das páginas de detalhe
 regressa à lista anterior.
@@ -116,8 +117,8 @@ Abra **Turmas**. A lista mostra, por turma:
 - classe/grau e turno;
 - número de alunos.
 
-Pode filtrar e limpar os filtros. Nesta versão, a lista é apenas de consulta: criar ou editar
-turmas ainda é feito pela API.
+Pode filtrar e limpar os filtros. A criação de turmas ainda é feita pela API; a **Gestão
+escolar** cobre os cursos, as classes/graus e os turnos.
 
 ### 6.2 Lista de alunos
 
@@ -134,7 +135,7 @@ A lista mostra o nome, o processo, a turma e o estado do aluno.
 A ficha reúne:
 
 - identificação: nome, processo, data de nascimento, turma e turno;
-- **Histórico** de ocorrências, com data, descrição, gravidade e estado;
+- **Histórico** de ocorrências, com data, descrição, gravidade e estado, e filtro por período;
 - **Medidas** do aluno, com estado, prazo e aviso **«Em atraso»** quando o prazo já passou;
 - **Encarregado de educação**, com telefone e grau de parentesco.
 
@@ -144,6 +145,26 @@ Acções disponíveis:
 - **Registar ocorrência** — abre o formulário já com o aluno seleccionado;
 - **Abrir ocorrência** — salta para o detalhe da ocorrência;
 - **Registar contacto** — ainda é uma demonstração; o módulo de contactos não existe na API.
+
+### 6.4 Criar ou editar um aluno
+
+Em **Alunos** → **Novo aluno** (ou **Editar** numa ficha), preencha:
+
+- nome, número de processo, data de nascimento e turma;
+- nome, telefone e grau de parentesco do **encarregado de educação**.
+
+Ao guardar, o aluno fica disponível na lista e no formulário de ocorrências. O número de
+processo tem de ser único.
+
+### 6.5 Gestão escolar (apenas ADMIN)
+
+Em **Gestão escolar** há três separadores:
+
+- **Cursos** — criar, renomear e remover cursos;
+- **Classes e graus** — criar, renomear e remover graus, associados a um curso;
+- **Turnos** — criar, renomear e remover turnos (Manhã, Tarde, Noite).
+
+A ordem recomendada é: curso → grau → turno → turma.
 
 ## 7. Ocorrências
 
@@ -231,27 +252,37 @@ cumprida, o ecrã assinala **«Medida em atraso»**.
 
 ### 8.3 Na ficha do aluno
 
-A ficha mostra todas as medidas do aluno, com descrição, estado, prazo e atraso. Nesta versão a
-ficha é de consulta; a alteração de estado faz-se no detalhe da ocorrência.
+A ficha mostra todas as medidas do aluno, com descrição, estado, prazo e atraso. O
+**Administrador** e o **Coordenador** podem alterar o estado directamente na ficha, com motivo
+opcional; o **Funcionário** só consulta.
 
 ## 9. Relatórios
 
-O ecrã **Relatórios** apresenta indicadores por turma, gravidade e cumprimento de medidas.
-**Nesta versão os dados são fictícios** e servem apenas para validar o desenho do ecrã. A
-ligação às APIs de ocorrências e medidas está prevista.
+O ecrã **Relatórios** apresenta dados reais a partir de `GET /api/report/summary`:
+
+- total de ocorrências e evolução nos últimos 30 dias;
+- distribuição por gravidade;
+- turma com mais ocorrências;
+- medidas por estado, em atraso e taxa de cumprimento;
+- lista por turma e exportação **CSV**.
+
+O Administrador e o Coordenador podem ainda consultar o relatório por turma e período em
+`GET /api/reports/classes`.
 
 ## 10. O que ainda é demonstrativo
 
 | Funcionalidade | Estado |
 |---|---|
-| Login, turmas, alunos, ficha | Funcional |
+| Login, turmas, alunos e ficha | Funcional |
+| Criar e editar alunos | Funcional |
+| Gestão escolar (cursos, graus e turnos) | Funcional (ADMIN) |
 | Ocorrências (lista, registo, testemunhas, anulação) | Funcional |
 | Medidas (registo, estado, atraso) | Funcional |
-| Relatórios | Dados fictícios |
-| Histórico consolidado do aluno (M5) | Parcial: a ficha junta ocorrências e medidas, mas não há endpoint próprio |
-| Contactos com encarregados | Ainda não existe |
-| Criar/editar turmas e alunos no ecrã | Ainda não; existe na API |
-| Menus por perfil (RF-02) | Ainda não; a restrição é feita no servidor |
+| Relatórios | Funcional (dados reais e CSV) |
+| Histórico consolidado do aluno (M5) | Endpoint pronto; a ficha ainda compõe ocorrências e medidas |
+| Contactos e reuniões | Endpoints prontos; falta a interface |
+| Criar/editar turmas no ecrã | Ainda não; existe na API |
+| Menus por perfil (RF-02) | Funcional |
 | Editar/desactivar contas (RF-03) | Ainda não |
 
 ## 11. Problemas frequentes
@@ -283,6 +314,8 @@ Guardar em `docs/manual/imagens/`, em 360 px e 1280 px quando fizer sentido:
 | `menu-perfis.png` | Menu lateral com o perfil visível |
 | `turmas.png` | Lista de turmas |
 | `alunos.png` | Lista e pesquisa de alunos |
+| `novo-aluno.png` | Formulário de aluno com encarregado |
+| `gestao-escolar.png` | Separadores de cursos, graus e turnos |
 | `ficha-aluno.png` | Ficha com histórico e medidas |
 | `ficha-medida-atraso.png` | Medida em atraso na ficha |
 | `ocorrencias-lista.png` | Lista com filtros activos |
@@ -291,7 +324,7 @@ Guardar em `docs/manual/imagens/`, em 360 px e 1280 px quando fizer sentido:
 | `ocorrencia-detalhe.png` | Detalhe com alunos, testemunhas e medidas |
 | `anular-ocorrencia.png` | Formulário de anulação com motivo |
 | `medida-nova.png` | Registo de medida |
-| `relatorios.png` | Ecrã de relatórios (identificado como demonstração) |
+| `relatorios.png` | Relatórios com KPIs, turmas e exportação |
 
 Para capturar: arrancar com `seed:demo`, entrar com `coordenador.demo@caderneta.test`
 (`demo12345`), usar o modo dispositivo do navegador para 360 px e a janela normal para 1280 px.

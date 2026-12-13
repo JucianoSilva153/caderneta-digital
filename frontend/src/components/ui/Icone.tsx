@@ -28,7 +28,8 @@ export type NomeIcone =
   | 'forum'
   | 'telemovel'
   | 'material'
-  | 'saida';
+  | 'saida'
+  | 'gestao';
 
 const CAMINHOS: Record<NomeIcone, ReactNode> = {
   ocorrencias: (
@@ -157,6 +158,12 @@ const CAMINHOS: Record<NomeIcone, ReactNode> = {
     <>
       <path d="M14 4h5v16h-5" />
       <path d="M4 12h10M10 8l4 4-4 4" />
+    </>
+  ),
+  gestao: (
+    <>
+      <path d="M3 21h18M5 21V8l7-4 7 4v13" />
+      <path d="M9 12h2M13 12h2M9 16h2M13 16h2" />
     </>
   ),
 };

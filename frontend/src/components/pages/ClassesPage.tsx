@@ -1,48 +1,82 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import PageContainer from '../layout/PageContainer.tsx';
 import Icone from '../ui/Icone.tsx';
-import { listarTurmas } from '../features/api/turmasApi.ts';
-import type { Turma } from '../features/api/tipos.ts';
-import { ErroApi } from '../features/auth/authApi.ts';
+import {
+  atualizarTurma,
+  apagarTurma,
+  criarTurma,
+  listarTurmas,
+  type DadosTurma,
+} from '../features/api/turmasApi.ts';
+import { listarGraus, listarTurnos } from '../features/api/gestaoApi.ts';
+import type { Grau, Turma, Turno } from '../features/api/tipos.ts';
+import { ErroApi, type TipoUtilizador } from '../features/auth/authApi.ts';
 
-export default function ClassesPage() {
+type Props = {
+  perfil: TipoUtilizador;
+};
+
+/** Ano letivo por omissão quando ainda não existem turmas. */
+function anoLetivoSugerido(): string {
+  const agora = new Date();
+  const inicio = agora.getMonth() >= 8 ? agora.getFullYear() : agora.getFullYear() - 1;
+  return `${inicio}/${String((inicio + 1) % 100).padStart(2, '0')}`;
+}
+
+export default function ClassesPage({ perfil }: Props) {
+  const podeGerir = perfil === 'ADMIN' || perfil === 'COORDINATOR';
+
   const [pesquisa, setPesquisa] = useState('');
   const [ano, setAno] = useState('');
   const [turno, setTurno] = useState('');
-  const [mensagem, setMensagem] = useState<string | null>(null);
   const [turmas, setTurmas] = useState<Turma[]>([]);
+  const [graus, setGraus] = useState<Grau[]>([]);
+  const [turnosCatalogo, setTurnosCatalogo] = useState<Turno[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
 
-  useEffect(() => {
-    let ativo = true;
+  const [formAberto, setFormAberto] = useState(false);
+  const [emEdicao, setEmEdicao] = useState<Turma | null>(null);
+  const [nome, setNome] = useState('');
+  const [academicYear, setAcademicYear] = useState(anoLetivoSugerido());
+  const [gradeId, setGradeId] = useState('');
+  const [shiftId, setShiftId] = useState('');
+  const [erroForm, setErroForm] = useState<string | null>(null);
+  const [aGuardar, setAGuardar] = useState(false);
+  const [mensagem, setMensagem] = useState<string | null>(null);
 
-    async function carregar() {
-      setCarregando(true);
-      setErro(null);
+  const carregar = useCallback(async () => {
+    setCarregando(true);
+    setErro(null);
 
-      try {
-        const resposta = await listarTurmas();
-        if (!ativo) return;
-        setTurmas(resposta.data);
-      } catch (falha) {
-        if (!ativo) return;
-        setErro(
-          falha instanceof ErroApi
-            ? falha.message
-            : 'Não foi possível carregar as turmas.',
-        );
-      } finally {
-        if (ativo) setCarregando(false);
-      }
+    try {
+      const resposta = await listarTurmas();
+      setTurmas(resposta.data);
+      setAcademicYear((atual) => resposta.data[0]?.academicYear ?? atual);
+    } catch (falha) {
+      setErro(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível carregar as turmas.',
+      );
+      setCarregando(false);
+      return;
     }
 
-    void carregar();
+    const [grausOuErro, turnosOuErro] = await Promise.allSettled([
+      listarGraus(),
+      listarTurnos(),
+    ]);
 
-    return () => {
-      ativo = false;
-    };
+    if (grausOuErro.status === 'fulfilled') setGraus(grausOuErro.value.data);
+    if (turnosOuErro.status === 'fulfilled') setTurnosCatalogo(turnosOuErro.value.data);
+
+    setCarregando(false);
   }, []);
+
+  useEffect(() => {
+    void carregar();
+  }, [carregar]);
 
   const turnos = useMemo(
     () => [...new Set(turmas.map((item) => item.shift.name))].sort(),
@@ -53,6 +87,18 @@ export default function ClassesPage() {
     () => [...new Set(turmas.map((item) => item.grade.name))].sort(),
     [turmas],
   );
+
+  const grausPorCurso = useMemo(() => {
+    const grupos = new Map<string, { nome: string; graus: Grau[] }>();
+
+    for (const grau of graus) {
+      const grupo = grupos.get(grau.course.id) ?? { nome: grau.course.name, graus: [] };
+      grupo.graus.push(grau);
+      grupos.set(grau.course.id, grupo);
+    }
+
+    return [...grupos.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+  }, [graus]);
 
   const lista = useMemo(() => {
     const termo = pesquisa.trim().toLowerCase();
@@ -76,6 +122,103 @@ export default function ClassesPage() {
     setTurno('');
   }
 
+  function abrirFormulario(turma?: Turma) {
+    setEmEdicao(turma ?? null);
+    setNome(turma?.name ?? '');
+    setAcademicYear(turma?.academicYear ?? anoLetivoSugerido());
+    setGradeId(
+      turma ? (graus.find((grau) => grau.name === turma.grade.name)?.id ?? '') : '',
+    );
+    setShiftId(
+      turma
+        ? (turnosCatalogo.find((item) => item.name === turma.shift.name)?.id ?? '')
+        : '',
+    );
+    setErroForm(null);
+    setMensagem(null);
+    setFormAberto(true);
+  }
+
+  function fecharFormulario() {
+    setFormAberto(false);
+    setEmEdicao(null);
+    setErroForm(null);
+  }
+
+  async function submeter(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    setErroForm(null);
+    setMensagem(null);
+
+    if (!nome.trim() || !academicYear.trim() || !gradeId || !shiftId) {
+      setErroForm('Preencha o nome, o ano letivo, a classe/grau e o turno.');
+      return;
+    }
+
+    const dados: DadosTurma = {
+      name: nome.trim(),
+      academicYear: academicYear.trim(),
+      gradeId,
+      shiftId,
+    };
+
+    if (!graus.length || !turnosCatalogo.length) {
+      setErroForm(
+        'A estrutura escolar (classes/graus e turnos) não está disponível para este perfil. Peça ao administrador para a configurar em Gestão escolar.',
+      );
+      return;
+    }
+
+    setAGuardar(true);
+
+    try {
+      if (emEdicao) {
+        await atualizarTurma(emEdicao.id, dados);
+        setMensagem(`Turma ${dados.name} atualizada.`);
+      } else {
+        await criarTurma(dados);
+        setMensagem(`Turma ${dados.name} criada.`);
+      }
+
+      fecharFormulario();
+      await carregar();
+    } catch (falha) {
+      setErroForm(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível guardar a turma. Tente novamente.',
+      );
+    } finally {
+      setAGuardar(false);
+    }
+  }
+
+  async function eliminar(turma: Turma) {
+    setErro(null);
+    setMensagem(null);
+
+    if (
+      !window.confirm(
+        `Eliminar a turma ${turma.name}? Os alunos e ocorrências associados impedem a eliminação.`,
+      )
+    ) {
+      return;
+    }
+
+    try {
+      await apagarTurma(turma.id);
+      setMensagem(`Turma ${turma.name} eliminada.`);
+      if (emEdicao?.id === turma.id) fecharFormulario();
+      await carregar();
+    } catch (falha) {
+      setErro(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível eliminar a turma. Verifique se tem alunos associados.',
+      );
+    }
+  }
+
   const totalAlunos = turmas.reduce((soma, turma) => soma + turma.studentCount, 0);
 
   return (
@@ -85,15 +228,21 @@ export default function ClassesPage() {
       subtitulo="Gestão e visão consolidada das turmas, com os dados de alunos e turnos gravados na base de dados."
       acoes={
         <div className="acoes-cabecalho">
-          <span className="chip chip-info">Ano letivo 2026/27</span>
-          <button
-            type="button"
-            className="botao-acao botao-acao-secundario"
-            onClick={() => setMensagem('A exportação da pauta será ligada numa próxima iteração.')}
-          >
-            <Icone nome="descarregar" tamanho={18} />
-            Exportar pauta do turno
-          </button>
+          <span className="chip chip-info">
+            {turmas[0]?.academicYear
+              ? `Ano letivo ${turmas[0].academicYear}`
+              : 'Sem ano letivo definido'}
+          </span>
+          {podeGerir && (
+            <button
+              type="button"
+              className="botao-acao botao-acao-primario"
+              onClick={() => abrirFormulario()}
+            >
+              <Icone nome="add" tamanho={18} />
+              Nova turma
+            </button>
+          )}
         </div>
       }
     >
@@ -107,6 +256,112 @@ export default function ClassesPage() {
         <p className="aviso-accoes" role="alert">
           {erro}
         </p>
+      )}
+
+      {formAberto && (
+        <section className="cartao" aria-labelledby="formulario-turma">
+          <div className="cartao-cabecalho">
+            <h2 id="formulario-turma">{emEdicao ? 'Editar turma' : 'Nova turma'}</h2>
+            <span className="etiqueta-mono">M3 · TURMAS</span>
+          </div>
+
+          {erroForm && (
+            <p className="aviso-accoes" role="alert">
+              {erroForm}
+            </p>
+          )}
+
+          <form className="formulario-simples" onSubmit={submeter} noValidate>
+            <div className="grelha-2">
+              <div className="campo-app">
+                <label htmlFor="turma-nome">Nome da turma</label>
+                <input
+                  id="turma-nome"
+                  type="text"
+                  maxLength={80}
+                  value={nome}
+                  onChange={(evento) => setNome(evento.target.value)}
+                  placeholder="Ex.: 10.º I1"
+                  required
+                />
+              </div>
+
+              <div className="campo-app">
+                <label htmlFor="turma-ano">Ano letivo</label>
+                <input
+                  id="turma-ano"
+                  type="text"
+                  maxLength={9}
+                  value={academicYear}
+                  onChange={(evento) => setAcademicYear(evento.target.value)}
+                  placeholder="Ex.: 2026/27"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="grelha-2">
+              <div className="campo-app">
+                <label htmlFor="turma-grau">Classe / grau</label>
+                <select
+                  id="turma-grau"
+                  value={gradeId}
+                  onChange={(evento) => setGradeId(evento.target.value)}
+                  required
+                >
+                  <option value="">Selecione a classe/grau</option>
+                  {grausPorCurso.map((grupo) => (
+                    <optgroup key={grupo.nome} label={grupo.nome}>
+                      {grupo.graus.map((grau) => (
+                        <option key={grau.id} value={grau.id}>
+                          {grau.name} · {grau.course.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </div>
+
+              <div className="campo-app">
+                <label htmlFor="turma-turno">Turno</label>
+                <select
+                  id="turma-turno"
+                  value={shiftId}
+                  onChange={(evento) => setShiftId(evento.target.value)}
+                  required
+                >
+                  <option value="">Selecione o turno</option>
+                  {turnosCatalogo.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {(!graus.length || !turnosCatalogo.length) && (
+              <p className="texto-secundario pequeno">
+                Não foi possível obter as classes/graus ou os turnos da API. Confirme a estrutura em{' '}
+                <a href="#/gestao-escolar">Gestão escolar</a>.
+              </p>
+            )}
+
+            <div className="formulario-acoes">
+              <button
+                type="submit"
+                className="botao-acao botao-acao-primario"
+                disabled={aGuardar}
+              >
+                <Icone nome="verificado" tamanho={18} />
+                {aGuardar ? 'A guardar…' : emEdicao ? 'Guardar alterações' : 'Criar turma'}
+              </button>
+              <button type="button" className="botao-texto" onClick={fecharFormulario}>
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </section>
       )}
 
       <section className="grelha-metricas" aria-label="Indicadores de gestão das turmas">
@@ -277,6 +532,26 @@ export default function ClassesPage() {
                   Ver alunos ({turma.studentCount})
                   <Icone nome="avancar" tamanho={14} />
                 </a>
+                {podeGerir && (
+                  <>
+                    <button
+                      type="button"
+                      className="botao-acao botao-acao-secundario"
+                      onClick={() => abrirFormulario(turma)}
+                    >
+                      <Icone nome="editar" tamanho={14} />
+                      Editar
+                    </button>
+                    <button
+                      type="button"
+                      className="botao-acao botao-acao-neutro"
+                      onClick={() => void eliminar(turma)}
+                    >
+                      <Icone nome="fechar" tamanho={14} />
+                      Eliminar
+                    </button>
+                  </>
+                )}
               </div>
             </article>
           ))}

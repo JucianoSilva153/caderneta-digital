@@ -4,6 +4,7 @@ import type {
   LigacaoTestemunha,
   Ocorrencia,
   PapelAluno,
+  Testemunha,
 } from './tipos.ts';
 
 export type FiltrosOcorrencias = {
@@ -76,4 +77,26 @@ export function associarAluno(
     method: 'POST',
     body: { studentId, role },
   });
+}
+
+/** POST /api/incident/:id/witnesses */
+export function adicionarTestemunha(
+  ocorrenciaId: string,
+  dados: { name: string; bond: LigacaoTestemunha },
+): Promise<Testemunha> {
+  return pedidoApi<Testemunha>(
+    `/incident/${encodeURIComponent(ocorrenciaId)}/witnesses`,
+    { method: 'POST', body: dados },
+  );
+}
+
+/** DELETE /api/incident/:id/witnesses/:witnessId */
+export function removerTestemunha(
+  ocorrenciaId: string,
+  witnessId: string,
+): Promise<void> {
+  return pedidoApi<void>(
+    `/incident/${encodeURIComponent(ocorrenciaId)}/witnesses/${encodeURIComponent(witnessId)}`,
+    { method: 'DELETE' },
+  );
 }
