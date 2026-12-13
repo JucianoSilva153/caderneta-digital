@@ -1,12 +1,14 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MeasureState, UserType } from '../../generated/prisma/enums.js';
+import { PROFILES_KEY } from '../security/jwt/decorators/profiles.decorator.js';
 import { MeasureController } from './measure.controller.js';
 import { MeasureService } from './measure.service.js';
 
 const measureServiceMock = {
   createMeasure: vi.fn(),
   getMeasures: vi.fn(),
+  getOverdueMeasureCount: vi.fn(),
   findMeasure: vi.fn(),
   updateMeasureState: vi.fn(),
 };
@@ -74,6 +76,21 @@ describe('MeasureController', () => {
       limit: 10,
     });
     expect(measureServiceMock.findMeasure).toHaveBeenCalledWith('measure-id');
+  });
+
+  it('returns the overdue count through the service', async () => {
+    measureServiceMock.getOverdueMeasureCount.mockResolvedValue({ count: 3 });
+
+    await expect(controller.getOverdueMeasureCount()).resolves.toEqual({
+      count: 3,
+    });
+    expect(measureServiceMock.getOverdueMeasureCount).toHaveBeenCalledOnce();
+    expect(
+      Reflect.getMetadata(
+        PROFILES_KEY,
+        MeasureController.prototype.getOverdueMeasureCount,
+      ),
+    ).toEqual([UserType.ADMIN, UserType.COORDINATOR]);
   });
 
   it('passes the state change and authenticated actor to the service', async () => {
