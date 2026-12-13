@@ -315,6 +315,14 @@
     align-self: flex-start;
   }
 
+  .formulario-estado-medida {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tabela-acoes {
+    justify-content: flex-start;
+  }
+
   .navegacao-inferior {
     position: fixed;
     right: 0;

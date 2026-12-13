@@ -1,31 +1,33 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import PageContainer from '../layout/PageContainer.tsx';
 import Icone from '../ui/Icone.tsx';
 import { classeChip } from '../ui/estado.ts';
 import { obterAluno } from '../features/api/alunosApi.ts';
 import { listarOcorrencias } from '../features/api/ocorrenciasApi.ts';
-import { listarMedidas } from '../features/api/medidasApi.ts';
 import { listarTurmas } from '../features/api/turmasApi.ts';
 import {
+  alterarEstadoMedida,
+  listarMedidasDoAluno,
+} from '../features/api/medidasApi.ts';
+import {
   NOMES_ESTADO,
+  NOMES_ESTADO_MEDIDA,
   NOMES_GRAVIDADE,
-  NOMES_MEDIDA,
   iniciais,
   type Aluno,
+  type EstadoMedida,
   type Medida,
   type Ocorrencia,
   type Turma,
 } from '../features/api/tipos.ts';
-import { ErroApi } from '../features/auth/authApi.ts';
+import { ErroApi, type TipoUtilizador } from '../features/auth/authApi.ts';
 
 type Props = {
   alunoId?: string;
+  perfil: TipoUtilizador;
 };
 
-const ABAS = [
-  ['all', 'Tudo'],
-  ['ocorrencias', 'Ocorrências'],
-] as const;
+const ESTADOS_MEDIDA: EstadoMedida[] = ['PENDING', 'FULFILLED', 'UNFULFILLED'];
 
 function formatarData(dataIso: string): string {
   const data = new Date(dataIso);
@@ -35,22 +37,161 @@ function formatarData(dataIso: string): string {
 function formatarHora(dataIso: string): string {
   const data = new Date(dataIso);
   if (Number.isNaN(data.getTime())) return '';
-  return data.toLocaleTimeString('pt-PT', {
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+  return data.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
 }
 
 function resumir(texto: string, limite = 80): string {
   return texto.length > limite ? `${texto.slice(0, limite).trimEnd()}…` : texto;
 }
 
-export default function StudentRecordPage({ alunoId }: Props) {
-  const [filtro, setFiltro] = useState<(typeof ABAS)[number][0]>('all');
-  const [mensagem, setMensagem] = useState<string | null>(null);
+function dentroDoPeriodo(dataIso: string, de: string, ate: string): boolean {
+  const data = new Date(dataIso).getTime();
+  if (Number.isNaN(data)) return false;
+  if (de && data < new Date(de).getTime()) return false;
+  if (ate && data > new Date(`${ate}T23:59:59`).getTime()) return false;
+  return true;
+}
+
+type ItemMedidaProps = {
+  medida: Medida;
+  podeGerir: boolean;
+  aoAtualizar: (medida: Medida) => void;
+};
+
+function ItemMedida({ medida, podeGerir, aoAtualizar }: ItemMedidaProps) {
+  const [estado, setEstado] = useState<EstadoMedida>(medida.state);
+  const [motivo, setMotivo] = useState('');
+  const [aGuardar, setAGuardar] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+
+  async function guardar(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    setErro(null);
+    setAGuardar(true);
+
+    try {
+      const atualizada = await alterarEstadoMedida(
+        medida.id,
+        estado,
+        motivo.trim() || undefined,
+      );
+      setMotivo('');
+      aoAtualizar(atualizada);
+    } catch (falha) {
+      setErro(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível atualizar o estado da medida.',
+      );
+    } finally {
+      setAGuardar(false);
+    }
+  }
+
+  return (
+    <li>
+      <div className="linha-entre">
+        <strong>{medida.description}</strong>
+        <span className={classeChip(NOMES_ESTADO_MEDIDA[medida.state])}>
+          {NOMES_ESTADO_MEDIDA[medida.state]}
+        </span>
+      </div>
+
+      <span className="texto-secundario mini">
+        Registada a {formatarData(medida.date)} por {medida.user.name}
+        {medida.dueDate ? ` · Prazo ${formatarData(medida.dueDate)}` : ''}
+      </span>
+
+      {medida.isOverdue && (
+        <span className="texto-erro mini forte">Prazo ultrapassado.</span>
+      )}
+
+      {medida.observation && (
+        <span className="texto-secundario mini">{medida.observation}</span>
+      )}
+
+      {podeGerir && (
+        <form className="formulario-estado-medida" onSubmit={guardar}>
+          <div className="campo-app">
+            <label htmlFor={`medida-estado-${medida.id}`}>Estado</label>
+            <select
+              id={`medida-estado-${medida.id}`}
+              value={estado}
+              onChange={(evento) => setEstado(evento.target.value as EstadoMedida)}
+              disabled={aGuardar}
+            >
+              {ESTADOS_MEDIDA.map((valor) => (
+                <option key={valor} value={valor}>
+                  {NOMES_ESTADO_MEDIDA[valor]}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="campo-app">
+            <label htmlFor={`medida-motivo-${medida.id}`}>Motivo (opcional)</label>
+            <input
+              id={`medida-motivo-${medida.id}`}
+              type="text"
+              maxLength={200}
+              value={motivo}
+              onChange={(evento) => setMotivo(evento.target.value)}
+              placeholder="Ex.: cumprida na reunião com o encarregado"
+              disabled={aGuardar}
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="botao-acao botao-acao-pequeno botao-acao-secundario"
+            disabled={aGuardar || estado === medida.state}
+          >
+            {aGuardar ? 'A guardar…' : 'Atualizar'}
+          </button>
+        </form>
+      )}
+
+      {erro && (
+        <span className="texto-erro mini" role="alert">
+          {erro}
+        </span>
+      )}
+
+      {medida.measureAudits.length > 0 && (
+        <details className="auditoria-medida">
+          <summary>
+            Histórico de estados ({medida.measureAudits.length})
+          </summary>
+          <ol className="auditoria-lista">
+            {medida.measureAudits.map((auditoria) => (
+              <li key={auditoria.id}>
+                <span className="mono pequeno">{formatarData(auditoria.changedAt)}</span>{' '}
+                <strong>
+                  {auditoria.previousState
+                    ? `${NOMES_ESTADO_MEDIDA[auditoria.previousState]} → `
+                    : ''}
+                  {NOMES_ESTADO_MEDIDA[auditoria.newState]}
+                </strong>{' '}
+                · {auditoria.actor.name}
+                {auditoria.reason ? ` — ${auditoria.reason}` : ''}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+    </li>
+  );
+}
+
+export default function StudentRecordPage({ alunoId, perfil }: Props) {
+  const podeGerir = perfil === 'ADMIN' || perfil === 'COORDINATOR';
+  const [de, setDe] = useState('');
+  const [ate, setAte] = useState('');
   const [aluno, setAluno] = useState<Aluno | null>(null);
   const [turmas, setTurmas] = useState<Turma[]>([]);
+  const [turmasRestritas, setTurmasRestritas] = useState(false);
   const [ocorrencias, setOcorrencias] = useState<Ocorrencia[]>([]);
+  const [ocorrenciasRestritas, setOcorrenciasRestritas] = useState(false);
   const [medidas, setMedidas] = useState<Medida[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
@@ -72,6 +213,7 @@ export default function StudentRecordPage({ alunoId }: Props) {
 
       setCarregando(true);
       setErro(null);
+      setOcorrenciasRestritas(false);
 
       try {
         const dados = await obterAluno(alunoId);
@@ -92,16 +234,26 @@ export default function StudentRecordPage({ alunoId }: Props) {
       }
 
       const [turmasOuErro, ocorrenciasOuErro, medidasOuErro] = await Promise.allSettled([
-        listarTurmas(),
+        perfil === 'EMPLOYEE' ? Promise.resolve(null) : listarTurmas(),
         listarOcorrencias({ studentId: alunoId }),
-        listarMedidas({ studentId: alunoId, limit: 100 }),
+        listarMedidasDoAluno(alunoId),
       ]);
 
       if (!ativo) return;
 
-      if (turmasOuErro.status === 'fulfilled') setTurmas(turmasOuErro.value.data);
-      if (ocorrenciasOuErro.status === 'fulfilled') setOcorrencias(ocorrenciasOuErro.value);
-      if (medidasOuErro.status === 'fulfilled') setMedidas(medidasOuErro.value.data);
+      if (perfil === 'EMPLOYEE') setTurmasRestritas(true);
+      if (turmasOuErro.status === 'fulfilled' && turmasOuErro.value) {
+        setTurmas(turmasOuErro.value.data);
+      }
+
+      if (ocorrenciasOuErro.status === 'fulfilled') {
+        setOcorrencias(ocorrenciasOuErro.value);
+      } else {
+        const falha = ocorrenciasOuErro.reason;
+        setOcorrenciasRestritas(falha instanceof ErroApi && falha.estado === 403);
+      }
+
+      if (medidasOuErro.status === 'fulfilled') setMedidas(medidasOuErro.value);
 
       setCarregando(false);
     }
@@ -111,14 +263,33 @@ export default function StudentRecordPage({ alunoId }: Props) {
     return () => {
       ativo = false;
     };
-  }, [alunoId]);
+  }, [alunoId, perfil]);
 
-  const turma = useMemo(() => turmas.find((item) => item.id === aluno?.classId), [turmas, aluno]);
+  const turma = useMemo(
+    () => turmas.find((item) => item.id === aluno?.classId),
+    [turmas, aluno],
+  );
 
   const itens = useMemo(
-    () => (filtro === 'ocorrencias' ? ocorrencias : ocorrencias),
-    [ocorrencias, filtro],
+    () => ocorrencias.filter((ocorrencia) => dentroDoPeriodo(ocorrencia.date, de, ate)),
+    [ocorrencias, de, ate],
   );
+
+  const resumo = useMemo(() => {
+    const total = itens.length;
+    const registadas = itens.filter((item) => item.status === 'PENDING').length;
+    const concluidas = itens.filter((item) => item.status === 'RESOLVED').length;
+    const canceladas = itens.filter((item) => item.status === 'REJECTED').length;
+    const graves = itens.filter((item) => item.severity === 'HIGH').length;
+
+    return { total, registadas, concluidas, canceladas, graves };
+  }, [itens]);
+
+  function atualizarMedida(atualizada: Medida) {
+    setMedidas((atuais) =>
+      atuais.map((medida) => (medida.id === atualizada.id ? atualizada : medida)),
+    );
+  }
 
   if (carregando) {
     return (
@@ -149,8 +320,15 @@ export default function StudentRecordPage({ alunoId }: Props) {
 
   const encarregado = aluno.parents?.[0];
   const emAcompanhamento = ocorrencias.some((item) => item.status === 'PENDING');
-  const estadoAluno = emAcompanhamento ? 'Em acompanhamento' : 'Regular';
-  const codigo = `ALU-${(turma?.name ?? 'SEM-TURMA').replace(/[^0-9A-Za-z]/g, '')}`;
+  const estadoAluno = ocorrenciasRestritas
+    ? 'Restrito'
+    : emAcompanhamento
+      ? 'Em acompanhamento'
+      : 'Regular';
+  const codigo = turma
+    ? `ALU-${turma.name.replace(/[^0-9A-Za-z]/g, '')}`
+    : `ALU-${aluno.processNumber}`;
+  const medidasEmFalta = medidas.filter((medida) => medida.state !== 'FULFILLED').length;
 
   return (
     <main className="conteudo-principal" id="conteudo" aria-labelledby="titulo-aluno">
@@ -168,12 +346,6 @@ export default function StudentRecordPage({ alunoId }: Props) {
           <span className="etiqueta-mono">{turma?.academicYear ?? 'ANO LETIVO'}</span>
         </span>
       </div>
-
-      {mensagem && (
-        <p className="aviso-accoes" role="status">
-          {mensagem}
-        </p>
-      )}
 
       {erro && (
         <p className="aviso-accoes" role="alert">
@@ -194,9 +366,17 @@ export default function StudentRecordPage({ alunoId }: Props) {
               <span className="etiqueta-mono">{codigo}</span>
             </div>
             <p className="identidade-aluno-meta">
-              <strong>{turma ? `Turma ${turma.name}` : 'Sem turma atribuída'}</strong>
+              <strong>
+                {turma
+                  ? `Turma ${turma.name}`
+                  : turmasRestritas
+                    ? 'Turma restrita ao seu perfil'
+                    : 'Sem turma atribuída'}
+              </strong>
               <span aria-hidden="true">·</span>
-              <span>{turma?.shift.name ?? 'Turno não disponível'}</span>
+              <span>
+                {turma?.shift.name ?? (turmasRestritas ? 'Turno restrito' : 'Turno não disponível')}
+              </span>
               <span aria-hidden="true">·</span>
               <span className="mono">N.º {aluno.processNumber}</span>
             </p>
@@ -208,6 +388,15 @@ export default function StudentRecordPage({ alunoId }: Props) {
         </div>
 
         <div className="acoes-cabecalho identidade-aluno-acoes">
+          {podeGerir && (
+            <a
+              className="botao-acao botao-acao-neutro"
+              href={`#/alunos/${encodeURIComponent(aluno.id)}/editar`}
+            >
+              <Icone nome="editar" tamanho={18} />
+              Editar aluno
+            </a>
+          )}
           <button
             type="button"
             className="botao-acao botao-acao-secundario"
@@ -231,27 +420,74 @@ export default function StudentRecordPage({ alunoId }: Props) {
           <div className="cartao-cabecalho">
             <div className="linha-com-icone">
               <h2 id="historico-aluno">Histórico</h2>
-              <span className="contador">{ocorrencias.length}</span>
+              <span className="contador">{itens.length}</span>
             </div>
 
-            <div className="segmentado" role="group" aria-label="Filtrar histórico">
-              {ABAS.map(([valor, rotulo]) => (
-                <button
-                  key={valor}
-                  type="button"
-                  aria-pressed={filtro === valor}
-                  onClick={() => setFiltro(valor)}
-                >
-                  {rotulo}
-                </button>
-              ))}
+            <div className="filtro-campo">
+              <label htmlFor="historico-de">Período</label>
+              <div className="linha-entre">
+                <input
+                  id="historico-de"
+                  type="date"
+                  aria-label="Data inicial do período"
+                  value={de}
+                  max={ate || undefined}
+                  onChange={(evento) => setDe(evento.target.value)}
+                />
+                <span aria-hidden="true">—</span>
+                <input
+                  id="historico-ate"
+                  type="date"
+                  aria-label="Data final do período"
+                  value={ate}
+                  min={de || undefined}
+                  onChange={(evento) => setAte(evento.target.value)}
+                />
+                {(de || ate) && (
+                  <button
+                    type="button"
+                    className="botao-texto"
+                    onClick={() => {
+                      setDe('');
+                      setAte('');
+                    }}
+                  >
+                    <Icone nome="fechar" tamanho={14} />
+                    Limpar
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
-          {itens.length === 0 ? (
+          {itens.length > 0 && (
+            <p className="linha-entre texto-secundario pequeno" aria-live="polite">
+              <span className="linha-com-ponto">
+                <strong>{resumo.total}</strong> no período
+              </span>
+              <span>
+                {resumo.registadas} registadas · {resumo.concluidas} concluídas ·{' '}
+                {resumo.canceladas} canceladas · {resumo.graves} graves
+              </span>
+            </p>
+          )}
+
+          {ocorrenciasRestritas ? (
+            <div className="estado-vazio compacto">
+              <Icone nome="aviso" tamanho={26} />
+              <p>
+                A consulta do histórico de ocorrências está reservada a administradores e
+                coordenadores. O seu perfil pode registar ocorrências na mesma.
+              </p>
+            </div>
+          ) : itens.length === 0 ? (
             <div className="estado-vazio compacto">
               <Icone nome="pesquisar" tamanho={26} />
-              <p>Este aluno ainda não tem ocorrências registadas.</p>
+              <p>
+                {de || ate
+                  ? 'Este aluno não tem ocorrências no período selecionado.'
+                  : 'Este aluno ainda não tem ocorrências registadas.'}
+              </p>
             </div>
           ) : (
             <ul className="historico">
@@ -279,7 +515,8 @@ export default function StudentRecordPage({ alunoId }: Props) {
                         </p>
                         <p className="texto-secundario pequeno">{ocorrencia.description}</p>
                         <p className="texto-secundario mini">
-                          {ocorrencia.local} · Gravidade {NOMES_GRAVIDADE[ocorrencia.severity]} ·{' '}
+                          {ocorrencia.local} · Gravidade{' '}
+                          {NOMES_GRAVIDADE[ocorrencia.severity]} ·{' '}
                           {ocorrencia.registeredByUser.name}
                         </p>
                       </div>
@@ -310,47 +547,34 @@ export default function StudentRecordPage({ alunoId }: Props) {
                 <h2 id="medidas-aluno">Medidas</h2>
                 <span className="contador">{medidas.length}</span>
               </div>
-              <span className="etiqueta-seccao">Pedagógicas</span>
+              {medidasEmFalta > 0 ? (
+                <span className="chip chip-erro">{medidasEmFalta} sem cumprimento</span>
+              ) : (
+                <span className="etiqueta-seccao">Pedagógicas</span>
+              )}
             </div>
 
             {medidas.length === 0 ? (
               <div className="estado-vazio compacto">
-                <p>Este aluno ainda não tem medidas registadas.</p>
+                <p>Este aluno não tem medidas disciplinares registadas.</p>
               </div>
             ) : (
-              <ul className="pilha">
+              <ul className="lista-medidas">
                 {medidas.map((medida) => (
-                  <li key={medida.id} className="pilha">
-                    <div className="linha-entre">
-                      <strong>{medida.description}</strong>
-                      <span className={classeChip(NOMES_MEDIDA[medida.state])}>
-                        {NOMES_MEDIDA[medida.state]}
-                      </span>
-                    </div>
-                    <span className="texto-secundario pequeno">
-                      {resumir(medida.incidentStudent.incident.description, 60)}
-                    </span>
-                    <span className="texto-secundario pequeno">
-                      {medida.dueDate
-                        ? `Prazo: ${formatarData(medida.dueDate)}`
-                        : 'Sem prazo definido'}
-                    </span>
-                    {medida.isOverdue && (
-                      <span className="texto-erro pequeno">Medida em atraso</span>
-                    )}
-                    {medida.observation && (
-                      <p className="texto-secundario pequeno">{medida.observation}</p>
-                    )}
-                    <a
-                      className="ligacao-acao"
-                      href={`#/ocorrencias/${encodeURIComponent(medida.incidentStudent.incident.id)}`}
-                    >
-                      Abrir ocorrência
-                      <Icone nome="abrir" tamanho={14} />
-                    </a>
-                  </li>
+                  <ItemMedida
+                    key={medida.id}
+                    medida={medida}
+                    podeGerir={podeGerir}
+                    aoAtualizar={atualizarMedida}
+                  />
                 ))}
               </ul>
+            )}
+
+            {!podeGerir && medidas.length > 0 && (
+              <p className="texto-secundario mini">
+                A alteração do estado das medidas é feita por administradores e coordenadores.
+              </p>
             )}
           </section>
 
@@ -380,7 +604,9 @@ export default function StudentRecordPage({ alunoId }: Props) {
                       <Icone nome="telefone" tamanho={15} />
                       Telefone
                     </span>
-                    <span className="mono pequeno">{encarregado.phone}</span>
+                    <a className="mono pequeno ligacao-acao" href={`tel:${encarregado.phone}`}>
+                      {encarregado.phone}
+                    </a>
                   </div>
                 </div>
               </>
@@ -390,16 +616,20 @@ export default function StudentRecordPage({ alunoId }: Props) {
               </p>
             )}
 
-            <button
-              type="button"
-              className="botao-acao botao-acao-secundario largura-total"
-              onClick={() =>
-                setMensagem('O registo de contactos será ligado quando o módulo existir na API.')
-              }
-            >
-              <Icone nome="telefone" tamanho={18} />
-              Registar contacto
-            </button>
+            {encarregado && (
+              <a
+                className="botao-acao botao-acao-secundario largura-total"
+                href={`tel:${encarregado.phone}`}
+              >
+                <Icone nome="telefone" tamanho={18} />
+                Ligar ao encarregado
+              </a>
+            )}
+
+            <p className="texto-secundario mini">
+              O registo de contactos e reuniões fica disponível quando o módulo de contactos for
+              exposto pela API.
+            </p>
           </section>
         </aside>
       </div>

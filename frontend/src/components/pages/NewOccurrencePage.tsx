@@ -10,10 +10,11 @@ import type {
   PapelAluno,
   Turma,
 } from '../features/api/tipos.ts';
-import { ErroApi } from '../features/auth/authApi.ts';
+import { ErroApi, type TipoUtilizador } from '../features/auth/authApi.ts';
 
 type Props = {
   alunoInicial?: string;
+  perfil?: TipoUtilizador;
 };
 
 type Envolvido = {
@@ -64,7 +65,7 @@ function hojeIso(): string {
   return local.toISOString().slice(0, 10);
 }
 
-export default function NewOccurrencePage({ alunoInicial }: Props) {
+export default function NewOccurrencePage({ alunoInicial, perfil }: Props) {
   const [descricao, setDescricao] = useState('');
   const [local, setLocal] = useState(LOCAIS[0]);
   const [data, setData] = useState(hojeIso());
@@ -102,7 +103,11 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
         return;
       }
 
-      const turmasOuErro = await Promise.resolve(listarTurmas()).catch(() => null);
+      // GET /class está reservado a ADMIN/COORDINATOR; o EMPLOYEE não o pede.
+      const turmasOuErro =
+        perfil === 'EMPLOYEE'
+          ? null
+          : await Promise.resolve(listarTurmas()).catch(() => null);
       if (!ativo) return;
       if (turmasOuErro) setTurmas(turmasOuErro.data);
       setCarregando(false);

@@ -6,26 +6,37 @@ import { listarAlunos } from '../features/api/alunosApi.ts';
 import { listarTurmas } from '../features/api/turmasApi.ts';
 import { listarOcorrencias } from '../features/api/ocorrenciasApi.ts';
 import { iniciais, type Aluno, type Ocorrencia, type Turma } from '../features/api/tipos.ts';
-import { ErroApi } from '../features/auth/authApi.ts';
+import { ErroApi, type TipoUtilizador } from '../features/auth/authApi.ts';
 
 type Props = {
   turmaInicial?: string;
+  perfil: TipoUtilizador;
 };
+
+/** Máximo aceite por `GET /api/student` e por `GET /api/incident`. */
+const LIMITE_ALUNOS = 100;
 
 function formatarData(dataIso: string): string {
   const data = new Date(dataIso);
   return Number.isNaN(data.getTime()) ? '—' : data.toLocaleDateString('pt-PT');
 }
 
-export default function StudentsPage({ turmaInicial }: Props) {
+export default function StudentsPage({ turmaInicial, perfil }: Props) {
+  const podeCriar = perfil === 'ADMIN' || perfil === 'COORDINATOR';
+  // `/class` e `/incident` estão reservados a ADMIN/COORDINATOR; para EMPLOYEE
+  // evitam-se pedidos que a API recusaria e mostram-se colunas neutras.
+  const podeConsultarTurmas = perfil !== 'EMPLOYEE';
+  const podeConsultarDisciplina = perfil !== 'EMPLOYEE';
+
   const [pesquisa, setPesquisa] = useState('');
   const [turma, setTurma] = useState(turmaInicial ?? '');
   const [estado, setEstado] = useState('');
-  const [mensagem, setMensagem] = useState<string | null>(null);
   const [alunos, setAlunos] = useState<Aluno[]>([]);
+  const [total, setTotal] = useState(0);
   const [turmas, setTurmas] = useState<Turma[]>([]);
   const [ocorrencias, setOcorrencias] = useState<Ocorrencia[]>([]);
   const [carregando, setCarregando] = useState(true);
+  const [aCarregarMais, setACarregarMais] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
@@ -40,9 +51,10 @@ export default function StudentsPage({ turmaInicial }: Props) {
       setErro(null);
 
       try {
-        const respostaAlunos = await listarAlunos({ limit: 100 });
+        const respostaAlunos = await listarAlunos({ limit: LIMITE_ALUNOS });
         if (!ativo) return;
         setAlunos(respostaAlunos.data);
+        setTotal(respostaAlunos.total);
       } catch (falha) {
         if (!ativo) return;
         setErro(
@@ -55,14 +67,18 @@ export default function StudentsPage({ turmaInicial }: Props) {
       }
 
       const [turmasOuErro, ocorrenciasOuErro] = await Promise.allSettled([
-        listarTurmas(),
-        listarOcorrencias(),
+        podeConsultarTurmas ? listarTurmas() : Promise.resolve(null),
+        podeConsultarDisciplina ? listarOcorrencias() : Promise.resolve(null),
       ]);
 
       if (!ativo) return;
 
-      if (turmasOuErro.status === 'fulfilled') setTurmas(turmasOuErro.value.data);
-      if (ocorrenciasOuErro.status === 'fulfilled') setOcorrencias(ocorrenciasOuErro.value);
+      if (turmasOuErro.status === 'fulfilled' && turmasOuErro.value) {
+        setTurmas(turmasOuErro.value.data);
+      }
+      if (ocorrenciasOuErro.status === 'fulfilled' && ocorrenciasOuErro.value) {
+        setOcorrencias(ocorrenciasOuErro.value);
+      }
 
       setCarregando(false);
     }
@@ -72,7 +88,30 @@ export default function StudentsPage({ turmaInicial }: Props) {
     return () => {
       ativo = false;
     };
-  }, []);
+  }, [podeConsultarTurmas, podeConsultarDisciplina]);
+
+  async function carregarMais() {
+    const proximaPagina = Math.floor(alunos.length / LIMITE_ALUNOS) + 1;
+    setACarregarMais(true);
+    setErro(null);
+
+    try {
+      const resposta = await listarAlunos({ page: proximaPagina, limit: LIMITE_ALUNOS });
+      setAlunos((atuais) => {
+        const existentes = new Set(atuais.map((aluno) => aluno.id));
+        return [...atuais, ...resposta.data.filter((aluno) => !existentes.has(aluno.id))];
+      });
+      setTotal(resposta.total);
+    } catch (falha) {
+      setErro(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível carregar mais alunos.',
+      );
+    } finally {
+      setACarregarMais(false);
+    }
+  }
 
   const turmasPorId = useMemo(() => {
     const mapa = new Map<string, Turma>();
@@ -142,27 +181,25 @@ export default function StudentsPage({ turmaInicial }: Props) {
       subtitulo="Registo de alunos matriculados e acompanhamento disciplinar, com dados da base de dados da escola."
       acoes={
         <div className="acoes-cabecalho">
-          <span className="chip chip-neutro">Total: {alunos.length} alunos</span>
-          <span className="chip chip-erro">{emAcompanhamento} com ocorrências ativas</span>
-          <button
-            type="button"
-            className="botao-acao botao-acao-secundario"
-            onClick={() =>
-              setMensagem('A exportação da listagem será ligada numa próxima iteração.')
-            }
-          >
-            <Icone nome="descarregar" tamanho={18} />
-            Exportar listagem
-          </button>
+          <span className="chip chip-neutro">
+            Total: {total} {total === 1 ? 'aluno' : 'alunos'}
+          </span>
+          {podeConsultarDisciplina ? (
+            <span className="chip chip-erro">
+              {emAcompanhamento} com ocorrências ativas
+            </span>
+          ) : (
+            <span className="chip chip-neutro">Estado disciplinar restrito</span>
+          )}
+          {podeCriar && (
+            <a className="botao-acao botao-acao-primario" href="#/alunos/novo">
+              <Icone nome="add" tamanho={18} />
+              Novo aluno
+            </a>
+          )}
         </div>
       }
     >
-      {mensagem && (
-        <p className="aviso-accoes" role="status">
-          {mensagem}
-        </p>
-      )}
-
       {erro && (
         <p className="aviso-accoes" role="alert">
           {erro}
@@ -184,26 +221,46 @@ export default function StudentsPage({ turmaInicial }: Props) {
           />
         </div>
 
-        <div className="filtro-campo">
-          <label htmlFor="alunos-turma">Turma</label>
-          <select id="alunos-turma" value={turma} onChange={(evento) => setTurma(evento.target.value)}>
-            <option value="">Todas as turmas</option>
-            {turmas.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-        </div>
+        {podeConsultarTurmas && (
+          <div className="filtro-campo">
+            <label htmlFor="alunos-turma">Turma</label>
+            <select
+              id="alunos-turma"
+              value={turma}
+              onChange={(evento) => setTurma(evento.target.value)}
+            >
+              <option value="">Todas as turmas</option>
+              {turmas.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
-        <div className="filtro-campo">
-          <label htmlFor="alunos-estado">Estado</label>
-          <select id="alunos-estado" value={estado} onChange={(evento) => setEstado(evento.target.value)}>
-            <option value="">Todos</option>
-            <option value="Regular">Regular</option>
-            <option value="Em acompanhamento">Em acompanhamento</option>
-          </select>
-        </div>
+        {podeConsultarDisciplina && (
+          <div className="filtro-campo">
+            <label htmlFor="alunos-estado">Estado</label>
+            <select
+              id="alunos-estado"
+              value={estado}
+              onChange={(evento) => setEstado(evento.target.value)}
+            >
+              <option value="">Todos</option>
+              <option value="Regular">Regular</option>
+              <option value="Em acompanhamento">Em acompanhamento</option>
+            </select>
+          </div>
+        )}
+
+        {!podeConsultarTurmas && (
+          <p className="texto-secundario pequeno">
+            A turma e o estado disciplinar estão reservados a administradores e
+            coordenadores. Pode pesquisar por nome ou n.º de processo e abrir a ficha
+            de cada aluno.
+          </p>
+        )}
 
         <button type="button" className="botao-texto" onClick={limparFiltros}>
           <Icone nome="fechar" tamanho={16} />
@@ -260,10 +317,18 @@ export default function StudentsPage({ turmaInicial }: Props) {
                       </div>
                     </td>
                     <td>
-                      <strong>{turmaDoAluno?.name ?? 'Sem turma'}</strong>
-                      <span className="texto-secundario pequeno bloco">
-                        {turmaDoAluno?.grade.name ?? 'Curso não disponível'}
-                      </span>
+                      {podeConsultarTurmas ? (
+                        <>
+                          <strong>{turmaDoAluno?.name ?? 'Sem turma'}</strong>
+                          <span className="texto-secundario pequeno bloco">
+                            {turmaDoAluno?.grade.name ?? 'Curso não disponível'}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="texto-secundario pequeno">
+                          Turma restrita ao seu perfil
+                        </span>
+                      )}
                     </td>
                     <td>
                       <span className="texto-secundario pequeno">
@@ -271,13 +336,23 @@ export default function StudentsPage({ turmaInicial }: Props) {
                       </span>
                     </td>
                     <td>
-                      <span className={classeChip(estadoAluno)}>{estadoAluno}</span>
+                      {podeConsultarDisciplina ? (
+                        <span className={classeChip(estadoAluno)}>{estadoAluno}</span>
+                      ) : (
+                        <span className="chip chip-neutro">Restrito</span>
+                      )}
                     </td>
                     <td>
-                      {resumo?.ultima ? (
-                        <span className="mono pequeno">{formatarData(resumo.ultima)}</span>
+                      {podeConsultarDisciplina ? (
+                        resumo?.ultima ? (
+                          <span className="mono pequeno">{formatarData(resumo.ultima)}</span>
+                        ) : (
+                          <span className="texto-secundario pequeno">Nenhuma registada</span>
+                        )
                       ) : (
-                        <span className="texto-secundario pequeno">Nenhuma registada</span>
+                        <span className="texto-secundario pequeno">
+                          Disponível para administradores e coordenadores
+                        </span>
                       )}
                     </td>
                     <td className="texto-direita">
@@ -312,12 +387,22 @@ export default function StudentsPage({ turmaInicial }: Props) {
             {lista.length > 0 ? (
               <>
                 A mostrar <span className="mono">1</span> a <span className="mono">{lista.length}</span>{' '}
-                de <span className="mono">{alunos.length}</span> alunos
+                de <span className="mono">{total}</span> alunos
               </>
             ) : (
               'Nenhum aluno apresentado'
             )}
           </span>
+          {alunos.length < total && (
+            <button
+              type="button"
+              className="botao-acao botao-acao-secundario botao-acao-pequeno"
+              onClick={() => void carregarMais()}
+              disabled={aCarregarMais}
+            >
+              {aCarregarMais ? 'A carregar…' : 'Carregar mais alunos'}
+            </button>
+          )}
           <span className="mono pequeno texto-secundario">ISPTEC · DADOS DA API</span>
         </div>
       </section>

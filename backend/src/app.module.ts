@@ -14,6 +14,7 @@ import { MeasureModule } from './measure/measure.module.js';
 import { StudentHistoryModule } from './student-history/student-history.module.js';
 import { ContactModule } from './contact/contact.module.js';
 import { ReportsModule } from './reports/reports.module.js';
+import { ReportModule } from './report/report.module.js';
 import { MeetingsModule } from './meetings/meetings.module.js';
 
 @Module({
@@ -33,6 +34,7 @@ import { MeetingsModule } from './meetings/meetings.module.js';
     StudentHistoryModule,
     ContactModule,
     ReportsModule,
+    ReportModule,
     MeetingsModule,
   ],
 })

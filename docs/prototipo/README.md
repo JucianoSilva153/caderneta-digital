@@ -1,6 +1,6 @@
 # Protótipo da interface — Caderneta Digital
 
-**Estado:** protótipo navegável em HTML (8 de 15 ecrãs) · **Atualizado:** 06/12/2026 · **Ferramenta visual:** Stitch (Google)
+**Estado:** protótipo navegável em HTML (8 de 15 ecrãs + 5 telas 2.0) · **Atualizado:** 13/12/2026 · **Ferramenta visual:** Stitch (Google)
 
 Este diretório contém o protótipo da interface. A entrega exigida nos critérios de aceitação são três telas — Entrar, Ocorrências e Ficha do aluno — em versões de **360 px** (telemóvel) e **1280 px** (computador). Todo o texto visível está em português de Portugal e os dados são fictícios.
 
@@ -43,10 +43,11 @@ O guião de [referencias.md](referencias.md) cobre as três telas obrigatórias.
 
 ## Protótipo HTML navegável
 
-Em [stitch/](stitch/) estão as telas em HTML. Abrir [stitch/index.html](stitch/index.html) para ver o índice dos 15 ecrãs e o estado de cada um.
+Em [stitch/](stitch/) estão as telas em HTML. Abrir [stitch/index.html](stitch/index.html) para ver o índice dos 15 ecrãs, das cinco telas 2.0 e o estado de cada um.
 
 - **Disponíveis (8):** Entrar, Ocorrências, Nova ocorrência, Detalhe da ocorrência, Alunos, Turmas, Ficha do aluno e Relatórios e estatísticas.
 - **Origem:** todas as oito telas vêm do pacote de exportação do Stitch de 30/11/2026, revistas segundo o design system e as decisões do grupo. Os originais ficam em `stitch/<ecrã>/original/code.html`.
+- **Novas (5, Stitch 2.0):** Novo aluno, Detalhe da ocorrência com intervenientes, Ficha do aluno (medidas), Ficha do aluno (período e impressão) e Gestão escolar. Vêm do pacote `stitch_caderneta_digital_isptec 2.0.zip` de 13/12/2026 e ficam guardadas sem alterações, como referência visual (shell com cabeçalho global, ainda não revisto).
 - **Por fazer (7):** Utilizadores, Detalhe da turma, Configurações académicas, Aplicar medida, Medidas, Encarregados e Reuniões.
 - As correções aplicadas e os desvios assumidos estão em [stitch/LEIA-ME.md](stitch/LEIA-ME.md).
 

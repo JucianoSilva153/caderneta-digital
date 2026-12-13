@@ -36,7 +36,7 @@ export class StudentController {
   listAllStudents(
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
     @Query('limit', new DefaultValuePipe(15), ParseIntPipe) limit: number,
-    @Query('classId') classId: string,
+    @Query('classId') classId?: string,
   ) {
     return this.studentService.listStudents({
       page,

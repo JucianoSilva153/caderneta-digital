@@ -1,12 +1,12 @@
 # Protótipo HTML — ecrãs em ficheiros autónomos
 
-**Atualizado em 06/12/2026** · Guião: [../prompts-stitch.md](../prompts-stitch.md) · Sistema visual: [../design-system.md](../design-system.md)
+**Atualizado em 13/12/2026** · Guião: [../prompts-stitch.md](../prompts-stitch.md) · Sistema visual: [../design-system.md](../design-system.md)
 
 Esta pasta guarda as telas em HTML prontas a abrir no browser. Cada ecrã é um ficheiro autónomo que usa a mesma configuração Tailwind, as mesmas fontes e os mesmos tokens de cor do sistema «Campus Caderneta».
 
 ## Abrir
 
-1. Abrir [index.html](index.html) no browser — é o índice com os 15 ecrãs e o estado de cada um.
+1. Abrir [index.html](index.html) no browser — é o índice com os 15 ecrãs do guião, cinco telas complementares 2.0 e o estado de cada um.
 2. Clicar num ecrã marcado como **DISPONÍVEL**.
 3. É necessária ligação à Internet: o Tailwind, as fontes (Manrope, Space Mono) e os ícones (Material Symbols) vêm de CDNs. Sem rede, o HTML abre sem estilo.
 
@@ -14,7 +14,7 @@ Esta pasta guarda as telas em HTML prontas a abrir no browser. Cada ecrã é um 
 
 | Ficheiro | Origem | Estado |
 |---|---|---|
-| [index.html](index.html) | Escrito para este repositório | Índice dos 15 ecrãs |
+| [index.html](index.html) | Escrito para este repositório | Índice dos 15 ecrãs e das 5 telas 2.0 |
 | [entrar/code.html](entrar/code.html) | Export do Stitch, revisto | Disponível |
 | [ocorrencias/code.html](ocorrencias/code.html) | Export do Stitch, revisto | Disponível |
 | [nova-ocorrencia/code.html](nova-ocorrencia/code.html) | Export do Stitch, revisto | Disponível |
@@ -23,6 +23,11 @@ Esta pasta guarda as telas em HTML prontas a abrir no browser. Cada ecrã é um 
 | [turmas/code.html](turmas/code.html) | Export do Stitch, revisto | Disponível |
 | [ficha-aluno/code.html](ficha-aluno/code.html) | Export do Stitch, revisto | Disponível |
 | [relatorios/code.html](relatorios/code.html) | Export do Stitch, revisto | Disponível |
+| [novo-aluno/code.html](novo-aluno/code.html) | Export do Stitch 2.0, cru | Disponível |
+| [ocorrencia-intervenientes/code.html](ocorrencia-intervenientes/code.html) | Export do Stitch 2.0, cru | Disponível |
+| [ficha-aluno-medidas/code.html](ficha-aluno-medidas/code.html) | Export do Stitch 2.0, cru | Disponível |
+| [ficha-aluno-impressao/code.html](ficha-aluno-impressao/code.html) | Export do Stitch 2.0, cru | Disponível |
+| [gestao-escolar/code.html](gestao-escolar/code.html) | Export do Stitch 2.0, cru | Disponível |
 
 Cada pasta guarda ainda `screen.png` (imagem de referência do Stitch) e `original/code.html` (export sem alterações, para comparação).
 
@@ -31,6 +36,7 @@ Cada pasta guarda ainda `screen.png` (imagem de referência do Stitch) e `origin
 - `stitch_caderneta_digital_export.zip` (30/11/2026) — **oito** ecrãs: Entrar, Ocorrências, Nova ocorrência, Detalhe da ocorrência, Alunos, Turmas, Ficha do aluno e Relatórios e estatísticas. É a fonte de todos os ficheiros disponíveis. O `DESIGN.md` do pacote foi lido e as cores, tipos e espaçamentos foram reconciliados com [../design-system.md](../design-system.md).
 - `stitch_caderneta_digital_login.zip` (30/11/2026) — pacote azul «Institutional Shift Ledger», com três ecrãs duplicados. **Não foi integrado**: pertence a uma direção visual rejeitada pelo grupo. Fica como histórico em [../imagens/](../imagens/).
 - As versões anteriores de Entrar, Ocorrências e Ficha do aluno, construídas à mão, foram substituídas pelas exportações revistas.
+- `stitch_caderneta_digital_isptec 2.0.zip` (13/12/2026) — **cinco** telas novas: Novo aluno, Detalhe da ocorrência com intervenientes, Ficha do aluno (medidas), Ficha do aluno (período e impressão) e Gestão escolar. Foram guardadas **sem alterações**, tal como saíram do Stitch, no fim do índice. A direção 2.0 usa um cabeçalho global e a navegação «Painel Geral / Presenças», que ainda não substitui os oito ecrãs revistos; serve de referência visual para a próxima iteração. Os originais ficam em `export/<nome-do-export>/` e em cada pasta `original/code.html`.
 
 ## Correções feitas ao export
 
@@ -86,6 +92,7 @@ Cada pasta guarda ainda `screen.png` (imagem de referência do Stitch) e `origin
 - O contador de caracteres da nova ocorrência é estático.
 - O Tailwind, as fontes e os ícones são carregados da Internet.
 - As tabelas de alunos e de relatórios deslocam-se horizontalmente a 360 px.
+- As cinco telas 2.0 são cópias cruas: os links do menu estão em `#`, não há atalho de salto, foco próprio nem adaptação a 360 px, e o item «Alunos» não existe nesse shell. Não passaram por revisão de conteúdo.
 - Faltam sete ecrãs do guião (ver abaixo).
 
 ## Próximo passo

@@ -840,6 +840,21 @@
   outline-offset: 2px;
 }
 
+.filtro-campo input[type='date'] {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-controlo);
+  background: var(--cor-superficie);
+  color: var(--cor-tinta);
+  font-size: 14px;
+}
+
+.filtro-campo input[type='date']:focus-visible {
+  outline: var(--foco);
+  outline-offset: 2px;
+}
+
 .campo-cabecalho {
   display: flex;
   align-items: baseline;
@@ -1973,6 +1988,82 @@
   border-radius: 10px;
 }
 
+/* Formulários de gestão e tabelas de catálogo */
+.formulario-simples {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tabela-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.lista-simples {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: disc;
+}
+
+/* Medidas na ficha do aluno e na ocorrência */
+.formulario-estado-medida {
+  margin-top: 8px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  align-items: end;
+  gap: 8px;
+  background: var(--cor-superficie-suave);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+}
+
+.formulario-estado-medida .campo-app label {
+  font-size: 11px;
+}
+
+.formulario-estado-medida .campo-app input,
+.formulario-estado-medida .campo-app select {
+  min-height: 34px;
+  font-size: 13px;
+}
+
+.auditoria-medida {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.auditoria-medida summary {
+  cursor: pointer;
+  color: var(--cor-tinta-suave);
+  font-weight: 600;
+}
+
+.auditoria-medida summary:focus-visible {
+  outline: var(--foco);
+  outline-offset: 2px;
+}
+
+.auditoria-lista {
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+}
+
+.auditoria-lista li {
+  padding-left: 10px;
+  border-left: 2px solid var(--cor-borda);
+}
+
 /* Estado de carregamento */
 .pagina-estado {
   min-height: 100vh;
@@ -1993,7 +2084,14 @@
   .navegacao-inferior,
   .skip-link,
   .acoes-cabecalho,
-  .formulario-acoes {
+  .formulario-acoes,
+  .cartao-filtros,
+  .segmentado,
+  .formulario-estado-medida,
+  .tabela-acoes,
+  .migalhas-meta,
+  .aviso-accoes,
+  .rodape-institucional {
     display: none !important;
   }
 
@@ -2009,5 +2107,30 @@
 
   .conteudo-principal {
     padding: 0;
+  }
+
+  .grelha-12 {
+    display: block;
+  }
+
+  .col-8,
+  .col-4,
+  .col-7,
+  .col-5 {
+    width: 100%;
+  }
+
+  .cartao {
+    border: 1px solid #b9b3a8;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .historico-linha {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .historico-tile {
+    display: none;
   }
 }
