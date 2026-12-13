@@ -1,5 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { ConflictException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma } from '../../generated/prisma/client.js';
 import { CreateUserDto } from './dtos/create-user.dto';
 import { UserResponseDto } from './dtos/user-response.dto';
@@ -18,6 +22,7 @@ const mockPrisma = {
   user: {
     create: vi.fn(),
     findMany: vi.fn(),
+    update: vi.fn(),
   },
 };
 
@@ -36,35 +41,34 @@ describe('UserService', () => {
     name: 'João Silva',
     email: 'joao@email.com',
     userType: UserType.ADMIN,
+    active: true,
   };
 
-  const mockCreatedUser = {
-    id: 'uuid-123',
-    name: 'João Silva',
-    email: 'joao@email.com',
-    passwordHash: 'hashed-password',
-    userType: UserType.ADMIN,
+  // O `select` garante que o passwordHash nunca sai da base de dados.
+  const publicFields = {
+    id: true,
+    name: true,
+    email: true,
+    userType: true,
     active: true,
-    createdAt: new Date(),
-    updatedAt: new Date(),
   };
 
   const mockUsersList = [
     {
-      ...mockCreatedUser,
+      ...mockUserResponse,
       id: 'uuid-1',
       name: 'João Silva',
       email: 'joao@email.com',
     },
     {
-      ...mockCreatedUser,
+      ...mockUserResponse,
       id: 'uuid-2',
       name: 'Maria Santos',
       email: 'maria@email.com',
       userType: UserType.COORDINATOR,
     },
     {
-      ...mockCreatedUser,
+      ...mockUserResponse,
       id: 'uuid-3',
       name: 'Pedro Costa',
       email: 'pedro@email.com',
@@ -93,13 +97,7 @@ describe('UserService', () => {
 
   describe('createUser', () => {
     it('deve criar utilizador e retornar UserResponseDto sem passwordHash', async () => {
-      mockPrisma.user.create.mockResolvedValue(mockCreatedUser);
-    });
-  });
-
-  describe('createUser', () => {
-    it('deve criar utilizador e retornar UserResponseDto sem passwordHash', async () => {
-      mockPrisma.user.create.mockResolvedValue(mockCreatedUser);
+      mockPrisma.user.create.mockResolvedValue(mockUserResponse);
 
       const result = await service.createUser(validCreateUserDto);
 
@@ -110,6 +108,7 @@ describe('UserService', () => {
           passwordHash: expect.any(String),
           userType: validCreateUserDto.userType,
         },
+        select: publicFields,
       });
       expect(result).toEqual(mockUserResponse);
       expect(result).not.toHaveProperty('passwordHash');
@@ -126,7 +125,7 @@ describe('UserService', () => {
         ConflictException,
       );
       await expect(service.createUser(validCreateUserDto)).rejects.toThrow(
-        'Email já está registrado. Utilize um email diferente ou faça login.',
+        'Já existe uma conta com este e-mail. Utilize um e-mail diferente.',
       );
     });
 
@@ -147,7 +146,7 @@ describe('UserService', () => {
         ...validCreateUserDto,
         password: '1234567',
       };
-      mockPrisma.user.create.mockResolvedValue(mockCreatedUser);
+      mockPrisma.user.create.mockResolvedValue(mockUserResponse);
 
       const result = await service.createUser(dtoWithShortPassword);
 
@@ -164,12 +163,8 @@ describe('UserService', () => {
       const result = await service.getAllUsers();
 
       expect(mockPrisma.user.findMany).toHaveBeenCalledWith({
-        select: {
-          id: true,
-          name: true,
-          email: true,
-          userType: true,
-        },
+        select: publicFields,
+        orderBy: { name: 'asc' },
       });
       expect(result).toHaveLength(3);
       result.forEach((user) => {
@@ -190,6 +185,87 @@ describe('UserService', () => {
       const result = await service.getAllUsers();
 
       expect(result).toEqual([]);
+    });
+  });
+
+  describe('updateUser', () => {
+    const adminId = 'admin-id';
+
+    it('desativa outra conta sem tocar na palavra-passe', async () => {
+      const disabled = { ...mockUserResponse, active: false };
+      mockPrisma.user.update.mockResolvedValue(disabled);
+
+      const result = await service.updateUser(
+        'uuid-123',
+        { active: false },
+        adminId,
+      );
+
+      const call = mockPrisma.user.update.mock.calls[0][0];
+      expect(call.where).toEqual({ id: 'uuid-123' });
+      expect(call.data.active).toBe(false);
+      expect(call.data).not.toHaveProperty('passwordHash');
+      expect(call.select).toEqual(publicFields);
+      expect(result).toEqual(disabled);
+    });
+
+    it('guarda a nova palavra-passe apenas como hash', async () => {
+      mockPrisma.user.update.mockResolvedValue(mockUserResponse);
+
+      await service.updateUser(
+        'uuid-123',
+        { password: 'nova-senha-1' },
+        adminId,
+      );
+
+      const { data } = mockPrisma.user.update.mock.calls[0][0];
+      expect(data.passwordHash).toBe('hashed-password');
+      expect(JSON.stringify(data)).not.toContain('nova-senha-1');
+    });
+
+    it('recusa um pedido sem campos', async () => {
+      await expect(service.updateUser('uuid-123', {}, adminId)).rejects.toThrow(
+        BadRequestException,
+      );
+      expect(mockPrisma.user.update).not.toHaveBeenCalled();
+    });
+
+    it.each([{ active: false }, { userType: UserType.EMPLOYEE }])(
+      'impede o administrador de se bloquear a si próprio: %o',
+      async (changes) => {
+        await expect(
+          service.updateUser(adminId, changes, adminId),
+        ).rejects.toThrow(BadRequestException);
+        expect(mockPrisma.user.update).not.toHaveBeenCalled();
+      },
+    );
+
+    it('permite ao administrador editar o próprio nome', async () => {
+      mockPrisma.user.update.mockResolvedValue(mockUserResponse);
+
+      await service.updateUser(
+        adminId,
+        { name: 'Novo Nome', userType: UserType.ADMIN },
+        adminId,
+      );
+
+      expect(mockPrisma.user.update).toHaveBeenCalled();
+    });
+
+    it.each([
+      ['P2002', ConflictException],
+      ['P2025', NotFoundException],
+    ])('traduz o erro %s do Prisma', async (code, expected) => {
+      mockPrisma.user.update.mockRejectedValue(
+        new Prisma.PrismaClientKnownRequestError('erro', {
+          code,
+          clientVersion: '1.0.0',
+        }),
+      );
+
+      await expect(
+        service.updateUser('uuid-123', { name: 'Ana' }, adminId),
+      ).rejects.toThrow(expected);
     });
   });
 });

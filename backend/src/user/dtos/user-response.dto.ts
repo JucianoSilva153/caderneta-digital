@@ -5,4 +5,5 @@ export interface UserResponseDto {
   name: string;
   email: string;
   userType: UserType;
+  active: boolean;
 }
