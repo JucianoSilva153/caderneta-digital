@@ -12,6 +12,9 @@ import { ShiftModule } from './shift/shift.module.js';
 import { IncidentModule } from './incident/incident.module.js';
 import { MeasureModule } from './measure/measure.module.js';
 import { StudentHistoryModule } from './student-history/student-history.module.js';
+import { ContactModule } from './contact/contact.module.js';
+import { ReportsModule } from './reports/reports.module.js';
+import { MeetingsModule } from './meetings/meetings.module.js';
 
 @Module({
   controllers: [AppController],
@@ -28,6 +31,9 @@ import { StudentHistoryModule } from './student-history/student-history.module.j
     IncidentModule,
     MeasureModule,
     StudentHistoryModule,
+    ContactModule,
+    ReportsModule,
+    MeetingsModule,
   ],
 })
 export class AppModule {}

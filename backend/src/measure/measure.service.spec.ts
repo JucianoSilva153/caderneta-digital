@@ -165,6 +165,18 @@ describe('MeasureService', () => {
     });
   });
 
+  it('counts overdue measures using the same state and due-date rule', async () => {
+    prismaMock.measure.count.mockResolvedValue(3);
+
+    await expect(service.getOverdueMeasureCount()).resolves.toEqual({
+      count: 3,
+    });
+
+    const [query] = prismaMock.measure.count.mock.calls[0];
+    expect(query.where.state).toEqual({ not: MeasureState.FULFILLED });
+    expect(query.where.dueDate.lt).toBeInstanceOf(Date);
+  });
+
   it('marks a measure fulfilled and records its transition audit', async () => {
     transactionMock.measure.findUnique.mockResolvedValue({
       id: 'measure-id',
@@ -245,11 +257,11 @@ describe('MeasureService', () => {
   });
 
   it('rejects invalid pagination values', async () => {
-    await expect(
-      service.getMeasures({ page: 0, limit: 10 }),
-    ).rejects.toThrow('A página deve ser um inteiro maior que zero.');
-    await expect(
-      service.getMeasures({ page: 1, limit: 101 }),
-    ).rejects.toThrow('O limite deve estar entre 1 e 100.');
+    await expect(service.getMeasures({ page: 0, limit: 10 })).rejects.toThrow(
+      'A página deve ser um inteiro maior que zero.',
+    );
+    await expect(service.getMeasures({ page: 1, limit: 101 })).rejects.toThrow(
+      'O limite deve estar entre 1 e 100.',
+    );
   });
 });

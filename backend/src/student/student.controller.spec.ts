@@ -12,6 +12,8 @@ const studentServiceMock = {
   findStudent: vi.fn(),
   updateStudent: vi.fn(),
   removeStudent: vi.fn(),
+  associateParent: vi.fn(),
+  removeParent: vi.fn(),
 };
 
 describe('StudentController', () => {
@@ -68,5 +70,54 @@ describe('StudentController', () => {
       processNumber: '12345678',
       classId: 'class-id',
     });
+  });
+
+  it('associates a guardian with a student through the service', async () => {
+    const dto = {
+      name: 'Maria',
+      phone: '+244923456789',
+      relationship: 'Mãe',
+    };
+    studentServiceMock.associateParent.mockResolvedValue({
+      id: 'parent-id',
+      ...dto,
+    });
+
+    await expect(
+      controller.associateParent('student-id', dto),
+    ).resolves.toEqual({ id: 'parent-id', ...dto });
+    expect(studentServiceMock.associateParent).toHaveBeenCalledWith(
+      'student-id',
+      dto,
+    );
+  });
+
+  it('removes a guardian association through the service', async () => {
+    studentServiceMock.removeParent.mockResolvedValue(undefined);
+
+    await expect(
+      controller.removeParent('student-id', 'parent-id'),
+    ).resolves.toBeUndefined();
+    expect(studentServiceMock.removeParent).toHaveBeenCalledWith(
+      'student-id',
+      'parent-id',
+    );
+  });
+
+  it('restricts guardian association management to admins and coordinators', () => {
+    const allowedProfiles = [UserType.ADMIN, UserType.COORDINATOR];
+
+    expect(
+      Reflect.getMetadata(
+        PROFILES_KEY,
+        StudentController.prototype.associateParent,
+      ),
+    ).toEqual(allowedProfiles);
+    expect(
+      Reflect.getMetadata(
+        PROFILES_KEY,
+        StudentController.prototype.removeParent,
+      ),
+    ).toEqual(allowedProfiles);
   });
 });

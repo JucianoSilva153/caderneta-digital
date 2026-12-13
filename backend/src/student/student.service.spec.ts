@@ -9,7 +9,27 @@ import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { StudentService } from './student.service.js';
 
+const transactionMock = {
+  student: {
+    findUnique: vi.fn(),
+  },
+  parent: {
+    findUnique: vi.fn(),
+    create: vi.fn(),
+    update: vi.fn(),
+  },
+  studentParent: {
+    findUnique: vi.fn(),
+    create: vi.fn(),
+  },
+};
+
 const prismaMock = {
+  $transaction: vi.fn(
+    async (
+      callback: (transaction: Prisma.TransactionClient) => Promise<unknown>,
+    ) => callback(transactionMock as unknown as Prisma.TransactionClient),
+  ),
   student: {
     create: vi.fn(),
     findMany: vi.fn(),
@@ -17,6 +37,9 @@ const prismaMock = {
     findUnique: vi.fn(),
     update: vi.fn(),
     delete: vi.fn(),
+  },
+  studentParent: {
+    deleteMany: vi.fn(),
   },
 };
 
@@ -43,10 +66,29 @@ const studentWithParent = {
       parent: {
         id: 'parent-id',
         name: 'Maria',
-        phone: '+244900000000',
+        phone: '+244923456789',
       },
     },
   ],
+};
+
+const studentParentDto = {
+  name: 'Maria',
+  phone: '+244923456789',
+  relationship: 'Mãe',
+};
+
+const studentParentTestIds = {
+  student: 'c0a80101-0000-4000-8000-000000000001',
+  secondStudent: 'c0a80101-0000-4000-8000-000000000002',
+  parent: 'c0a80101-0000-4000-8000-000000000003',
+};
+
+const parentRecord = {
+  id: studentParentTestIds.parent,
+  name: 'Maria',
+  phone: '+244923456789',
+  email: null as string | null,
 };
 
 describe('StudentService', () => {
@@ -86,7 +128,7 @@ describe('StudentService', () => {
       parents: [
         {
           name: 'Maria',
-          phone: '+244900000000',
+          phone: '+244923456789',
           email: 'maria@example.com',
           relationship: 'Mãe',
         },
@@ -101,10 +143,10 @@ describe('StudentService', () => {
               expect.objectContaining({
                 parent: {
                   connectOrCreate: expect.objectContaining({
-                    where: { phone: '+244900000000' },
+                    where: { phone: '+244923456789' },
                     create: {
                       name: 'Maria',
-                      phone: '+244900000000',
+                      phone: '+244923456789',
                       email: 'maria@example.com',
                     },
                   }),
@@ -119,7 +161,7 @@ describe('StudentService', () => {
       {
         id: 'parent-id',
         name: 'Maria',
-        phone: '+244900000000',
+        phone: '+244923456789',
         relationship: 'Mãe',
       },
     ]);
@@ -242,11 +284,159 @@ describe('StudentService', () => {
         {
           id: 'parent-id',
           name: 'Maria',
-          phone: '+244900000000',
+          phone: '+244923456789',
           relationship: 'Mãe',
         },
       ],
     });
+  });
+
+  it('creates a guardian and associates them with an existing student', async () => {
+    transactionMock.student.findUnique.mockResolvedValue({
+      id: studentParentTestIds.student,
+    });
+    transactionMock.parent.findUnique.mockResolvedValue(null);
+    transactionMock.parent.create.mockResolvedValue(parentRecord);
+    transactionMock.studentParent.findUnique.mockResolvedValue(null);
+    transactionMock.studentParent.create.mockResolvedValue({
+      studentId: studentParentTestIds.student,
+      parentId: studentParentTestIds.parent,
+      relationship: 'Mãe',
+    });
+
+    await expect(
+      service.associateParent(studentParentTestIds.student, studentParentDto),
+    ).resolves.toEqual({
+      id: studentParentTestIds.parent,
+      name: 'Maria',
+      phone: '+244923456789',
+      relationship: 'Mãe',
+    });
+
+    expect(transactionMock.parent.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: {
+          name: 'Maria',
+          phone: '+244923456789',
+          email: undefined,
+        },
+      }),
+    );
+    expect(transactionMock.studentParent.create).toHaveBeenCalledWith({
+      data: {
+        studentId: studentParentTestIds.student,
+        parentId: studentParentTestIds.parent,
+        relationship: 'Mãe',
+      },
+    });
+  });
+
+  it('reuses an existing guardian for a second student when email is omitted', async () => {
+    transactionMock.student.findUnique.mockResolvedValue({
+      id: studentParentTestIds.secondStudent,
+    });
+    transactionMock.parent.findUnique.mockResolvedValue({
+      ...parentRecord,
+      email: 'maria@example.com',
+    });
+    transactionMock.studentParent.findUnique.mockResolvedValue(null);
+    transactionMock.studentParent.create.mockResolvedValue({
+      studentId: studentParentTestIds.secondStudent,
+      parentId: studentParentTestIds.parent,
+      relationship: 'Mãe',
+    });
+
+    await expect(
+      service.associateParent(
+        studentParentTestIds.secondStudent,
+        studentParentDto,
+      ),
+    ).resolves.toEqual({
+      id: studentParentTestIds.parent,
+      name: 'Maria',
+      phone: '+244923456789',
+      relationship: 'Mãe',
+    });
+
+    expect(transactionMock.parent.create).not.toHaveBeenCalled();
+    expect(transactionMock.parent.update).not.toHaveBeenCalled();
+    expect(transactionMock.studentParent.create).toHaveBeenCalledWith({
+      data: {
+        studentId: studentParentTestIds.secondStudent,
+        parentId: studentParentTestIds.parent,
+        relationship: 'Mãe',
+      },
+    });
+  });
+
+  it('adds an email to an existing guardian when they do not have one', async () => {
+    transactionMock.student.findUnique.mockResolvedValue({
+      id: studentParentTestIds.student,
+    });
+    transactionMock.parent.findUnique.mockResolvedValue(parentRecord);
+    transactionMock.parent.update.mockResolvedValue({
+      ...parentRecord,
+      email: 'maria@example.com',
+    });
+    transactionMock.studentParent.findUnique.mockResolvedValue(null);
+    transactionMock.studentParent.create.mockResolvedValue({});
+
+    await service.associateParent(studentParentTestIds.student, {
+      ...studentParentDto,
+      email: 'maria@example.com',
+    });
+
+    expect(transactionMock.parent.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: studentParentTestIds.parent },
+        data: { email: 'maria@example.com' },
+      }),
+    );
+    expect(transactionMock.studentParent.create).toHaveBeenCalled();
+  });
+
+  it('rejects an association that already exists', async () => {
+    transactionMock.student.findUnique.mockResolvedValue({
+      id: studentParentTestIds.student,
+    });
+    transactionMock.parent.findUnique.mockResolvedValue(parentRecord);
+    transactionMock.studentParent.findUnique.mockResolvedValue({
+      studentId: studentParentTestIds.student,
+      parentId: studentParentTestIds.parent,
+    });
+
+    await expect(
+      service.associateParent(studentParentTestIds.student, studentParentDto),
+    ).rejects.toBeInstanceOf(ConflictException);
+    expect(transactionMock.studentParent.create).not.toHaveBeenCalled();
+  });
+
+  it('removes only the requested student-guardian association', async () => {
+    prismaMock.studentParent.deleteMany.mockResolvedValue({ count: 1 });
+
+    await expect(
+      service.removeParent(
+        studentParentTestIds.student,
+        studentParentTestIds.parent,
+      ),
+    ).resolves.toBeUndefined();
+    expect(prismaMock.studentParent.deleteMany).toHaveBeenCalledWith({
+      where: {
+        studentId: studentParentTestIds.student,
+        parentId: studentParentTestIds.parent,
+      },
+    });
+  });
+
+  it('returns not found when removing a missing student-guardian association', async () => {
+    prismaMock.studentParent.deleteMany.mockResolvedValue({ count: 0 });
+
+    await expect(
+      service.removeParent(
+        studentParentTestIds.student,
+        studentParentTestIds.parent,
+      ),
+    ).rejects.toBeInstanceOf(NotFoundException);
   });
 
   it('throws not found when the requested student does not exist', async () => {

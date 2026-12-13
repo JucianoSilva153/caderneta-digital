@@ -175,6 +175,18 @@ export class MeasureService {
     };
   }
 
+  async getOverdueMeasureCount(): Promise<{ count: number }> {
+    const now = new Date();
+    const count = await this.prisma.measure.count({
+      where: {
+        state: { not: MeasureState.FULFILLED },
+        dueDate: { lt: now },
+      },
+    });
+
+    return { count };
+  }
+
   async findMeasure(id: string) {
     const measure = await this.prisma.measure.findUnique({
       where: { id },

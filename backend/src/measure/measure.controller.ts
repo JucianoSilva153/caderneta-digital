@@ -41,6 +41,12 @@ export class MeasureController {
     return this.measureService.getMeasures(query);
   }
 
+  @Get('overdue/count')
+  @Profile(UserType.ADMIN, UserType.COORDINATOR)
+  getOverdueMeasureCount() {
+    return this.measureService.getOverdueMeasureCount();
+  }
+
   @Get(':id')
   @Profile(UserType.ADMIN, UserType.COORDINATOR, UserType.EMPLOYEE)
   findMeasure(@Param('id', ParseUUIDPipe) id: string) {

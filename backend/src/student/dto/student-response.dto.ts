@@ -1,9 +1,4 @@
-export interface StudentParentResponseDto {
-  id: string;
-  name: string;
-  phone: string;
-  relationship: string;
-}
+import type { StudentParentResponseDto } from './student-parent-response.dto.js';
 
 export interface StudentResponseDto {
   id: string;

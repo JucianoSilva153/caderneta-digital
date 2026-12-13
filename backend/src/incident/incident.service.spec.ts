@@ -85,9 +85,7 @@ describe('IncidentService', () => {
       service.createIncident(
         {
           ...baseDto,
-          witnesses: [
-            { name: 'Professor Paulo', bond: WitnessBond.TEACHER },
-          ],
+          witnesses: [{ name: 'Professor Paulo', bond: WitnessBond.TEACHER }],
         },
         'user-id',
       ),
@@ -121,9 +119,7 @@ describe('IncidentService', () => {
             ],
           },
           witnesses: {
-            create: [
-              { name: 'Professor Paulo', bond: WitnessBond.TEACHER },
-            ],
+            create: [{ name: 'Professor Paulo', bond: WitnessBond.TEACHER }],
           },
         }),
       }),

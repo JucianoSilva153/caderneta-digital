@@ -4,6 +4,7 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
+  Matches,
   MaxLength,
 } from 'class-validator';
 
@@ -18,6 +19,9 @@ export class CreateStudentParentDto {
   @IsNotEmpty()
   @MaxLength(30)
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @Matches(/^(?:\+244|00244)?9[1-579]\d{7}$/, {
+    message: 'O número de telemóvel é inválido.',
+  })
   phone: string;
 
   @IsOptional()
@@ -25,7 +29,10 @@ export class CreateStudentParentDto {
   @Transform(({ value }) =>
     typeof value === 'string' ? value.trim().toLowerCase() : value,
   )
-  email: string;
+  @Matches(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, {
+    message: 'O formato do e-mail é inválido.',
+  })
+  email?: string;
 
   @IsString()
   @IsNotEmpty()

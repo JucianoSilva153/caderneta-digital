@@ -3,6 +3,7 @@ import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { describe, expect, it } from 'vitest';
 import { CreateStudentDto } from './create-student.dto.js';
+import { CreateStudentParentDto } from './create-student-parent.dto.js';
 
 const validStudent = {
   name: 'Ana',
@@ -12,6 +13,17 @@ const validStudent = {
 };
 
 describe('CreateStudentDto', () => {
+  it('accepts a guardian with the required H-14 fields and no email', () => {
+    const dto = plainToInstance(CreateStudentParentDto, {
+      name: 'Maria',
+      phone: '+244923456789',
+      relationship: 'Mãe',
+    });
+
+    expect(validateSync(dto)).toHaveLength(0);
+    expect(dto.email).toBeUndefined();
+  });
+
   it('accepts a student without optional guardians', () => {
     const dto = plainToInstance(CreateStudentDto, validStudent);
 
@@ -24,7 +36,7 @@ describe('CreateStudentDto', () => {
       parents: [
         {
           name: 'Maria',
-          phone: '+244900000000',
+          phone: '+244923456789',
           email: 'maria@example.com',
           relationship: 'Mãe',
         },
@@ -54,13 +66,13 @@ describe('CreateStudentDto', () => {
       parents: [
         {
           name: 'Maria',
-          phone: '+244900000000',
+          phone: '+244923456789',
           email: 'maria@example.com',
           relationship: 'Mãe',
         },
         {
           name: 'Maria',
-          phone: '+244900000000',
+          phone: '+244923456789',
           email: 'maria@example.com',
           relationship: 'Encarregada',
         },
