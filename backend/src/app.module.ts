@@ -12,6 +12,7 @@ import { ShiftModule } from './shift/shift.module.js';
 import { IncidentModule } from './incident/incident.module.js';
 import { MeasureModule } from './measure/measure.module.js';
 import { StudentHistoryModule } from './student-history/student-history.module.js';
+import { ContactModule } from './contact/contact.module.js';
 
 @Module({
   controllers: [AppController],
@@ -20,7 +21,6 @@ import { StudentHistoryModule } from './student-history/student-history.module.j
     PrismaModule,
     UserModule,
     AuthModule,
-    // Corrigido: as rotas de encarregados estão no módulo Student.
     StudentModule,
     ClassModule,
     GradeModule,
@@ -29,6 +29,7 @@ import { StudentHistoryModule } from './student-history/student-history.module.j
     IncidentModule,
     MeasureModule,
     StudentHistoryModule,
+    ContactModule,
   ],
 })
 export class AppModule {}

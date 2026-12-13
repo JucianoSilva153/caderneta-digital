@@ -32,7 +32,6 @@ export class CreateStudentParentDto {
   @Matches(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, {
     message: 'O formato do e-mail é inválido.',
   })
-  // Corrigido: o tipo também reflete que o e-mail é opcional no contrato.
   email?: string;
 
   @IsString()
