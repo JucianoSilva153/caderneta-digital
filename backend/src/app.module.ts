@@ -13,6 +13,7 @@ import { IncidentModule } from './incident/incident.module.js';
 import { MeasureModule } from './measure/measure.module.js';
 import { StudentHistoryModule } from './student-history/student-history.module.js';
 import { ContactModule } from './contact/contact.module.js';
+import { ReportsModule } from './reports/reports.module.js';
 
 @Module({
   controllers: [AppController],
@@ -30,6 +31,7 @@ import { ContactModule } from './contact/contact.module.js';
     MeasureModule,
     StudentHistoryModule,
     ContactModule,
+    ReportsModule,
   ],
 })
 export class AppModule {}
