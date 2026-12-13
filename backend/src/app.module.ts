@@ -11,6 +11,7 @@ import { CourseModule } from './course/course.module.js';
 import { ShiftModule } from './shift/shift.module.js';
 import { IncidentModule } from './incident/incident.module.js';
 import { MeasureModule } from './measure/measure.module.js';
+import { StudentHistoryModule } from './student-history/student-history.module.js';
 
 @Module({
   controllers: [AppController],
@@ -26,6 +27,7 @@ import { MeasureModule } from './measure/measure.module.js';
     ShiftModule,
     IncidentModule,
     MeasureModule,
+    StudentHistoryModule,
   ],
 })
 export class AppModule {}
