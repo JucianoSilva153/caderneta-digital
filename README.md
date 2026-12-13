@@ -43,15 +43,14 @@ individual de cada aluno.
 |---|---|---|---|
 | M1 — Autenticação e perfis | ✅ | ✅ | Login real e menus por perfil; as contas continuam só a criar/listar na API |
 | M2 — Turmas e alunos | ✅ | ✅ | Consulta, pesquisa, criação/edição de alunos e gestão escolar (cursos, graus, turnos) |
-| M3 — Ocorrências | ✅ | ✅ | Registo multi-aluno, testemunhas, filtros e anulação ligados à API |
+| M3 — Ocorrências | ✅ | ✅ | Registo multi-aluno, testemunhas, filtros, anulação e adição de intervenientes |
 | M4 — Medidas aplicadas | ✅ | ✅ | API com estado e auditoria; registo, consulta e mudança de estado na ocorrência e na ficha |
-| M5 — Histórico do aluno | ✅ | ⚠️ | `GET /students/:id/history`; a ficha ainda compõe ocorrências e medidas |
+| M5 — Histórico do aluno | ✅ | ✅ | `GET /students/:id/history`; a ficha agrega ocorrências, medidas, contactos e reuniões |
 | Relatórios | ✅ | ✅ | `GET /report/summary` com KPIs e `GET /reports/classes` por período |
-| Contactos e reuniões | ✅ | ❌ | Endpoints de contactos e reuniões; falta a interface |
+| Contactos e reuniões | ✅ | ✅ | Registados e consultados na ficha do aluno |
 
-Tudo persiste no PostgreSQL. Continuam sem interface própria o **histórico consolidado (M5)**,
-os **contactos/reuniões** e a **gestão de utilizadores**. O antigo ficheiro de dados fictícios
-foi removido.
+Ficam sem interface própria a **gestão de utilizadores (RF-03)** e a **criação de turmas**
+(existe na API). O antigo ficheiro de dados fictícios foi removido.
 
 ## Como executar localmente
 

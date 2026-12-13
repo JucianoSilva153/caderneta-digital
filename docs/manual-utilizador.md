@@ -137,6 +137,7 @@ A ficha reúne:
 - identificação: nome, processo, data de nascimento, turma e turno;
 - **Histórico** de ocorrências, com data, descrição, gravidade e estado, e filtro por período;
 - **Medidas** do aluno, com estado, prazo e aviso **«Em atraso»** quando o prazo já passou;
+- **Contactos e reuniões** com o encarregado, por data, com resumo e autor.
 - **Encarregado de educação**, com telefone e grau de parentesco.
 
 Acções disponíveis:
@@ -208,6 +209,7 @@ O detalhe mostra:
 - descrição, local, data, gravidade e quem registou;
 - alunos envolvidos, com papel, processo e turma;
 - testemunhas e ligação à escola;
+- **adicionar aluno** e **adicionar/remover testemunha** (ADMIN/COORDINATOR);
 - linha de acompanhamento (criação, alunos associados e estado actual);
 - medidas disciplinares (ver secção 8).
 
@@ -256,6 +258,17 @@ A ficha mostra todas as medidas do aluno, com descrição, estado, prazo e atras
 **Administrador** e o **Coordenador** podem alterar o estado directamente na ficha, com motivo
 opcional; o **Funcionário** só consulta.
 
+### 8.4 Contactos e reuniões
+
+Na ficha do aluno, o cartão **Contactos e reuniões** mostra o que já foi registado e permite:
+
+- **Registar contacto**: encarregado, data, método (telefone, e-mail, presencial ou outro) e
+  resultado.
+- **Registar reunião**: encarregado, data e resumo.
+
+Só o Administrador e o Coordenador registam; o Funcionário consulta. Estas entradas aparecem
+no histórico do aluno.
+
 ## 9. Relatórios
 
 O ecrã **Relatórios** apresenta dados reais a partir de `GET /api/report/summary`:
@@ -279,8 +292,9 @@ O Administrador e o Coordenador podem ainda consultar o relatório por turma e p
 | Ocorrências (lista, registo, testemunhas, anulação) | Funcional |
 | Medidas (registo, estado, atraso) | Funcional |
 | Relatórios | Funcional (dados reais e CSV) |
-| Histórico consolidado do aluno (M5) | Endpoint pronto; a ficha ainda compõe ocorrências e medidas |
-| Contactos e reuniões | Endpoints prontos; falta a interface |
+| Histórico consolidado do aluno (M5) | Funcional na ficha (ocorrências, medidas, contactos e reuniões) |
+| Contactos e reuniões | Funcional (registo e consulta na ficha) |
+| Adicionar aluno/testemunha a uma ocorrência | Funcional (ADMIN/COORDINATOR) |
 | Criar/editar turmas no ecrã | Ainda não; existe na API |
 | Menus por perfil (RF-02) | Funcional |
 | Editar/desactivar contas (RF-03) | Ainda não |
@@ -317,6 +331,7 @@ Guardar em `docs/manual/imagens/`, em 360 px e 1280 px quando fizer sentido:
 | `novo-aluno.png` | Formulário de aluno com encarregado |
 | `gestao-escolar.png` | Separadores de cursos, graus e turnos |
 | `ficha-aluno.png` | Ficha com histórico e medidas |
+| `contactos-reunioes.png` | Cartão de contactos e reuniões na ficha |
 | `ficha-medida-atraso.png` | Medida em atraso na ficha |
 | `ocorrencias-lista.png` | Lista com filtros activos |
 | `nova-ocorrencia-alunos.png` | Formulário com dois alunos e papéis |

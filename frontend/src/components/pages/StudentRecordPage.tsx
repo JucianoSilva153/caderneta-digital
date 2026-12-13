@@ -10,6 +10,15 @@ import {
   listarMedidasDoAluno,
 } from '../features/api/medidasApi.ts';
 import {
+  NOMES_CONTACTO,
+  obterHistorico,
+  registarContacto,
+  registarReuniao,
+  type EntradaHistorico,
+  type HistoricoAluno,
+  type MetodoContacto,
+} from '../features/api/historicoApi.ts';
+import {
   NOMES_ESTADO,
   NOMES_ESTADO_MEDIDA,
   NOMES_GRAVIDADE,
@@ -193,6 +202,19 @@ export default function StudentRecordPage({ alunoId, perfil }: Props) {
   const [ocorrencias, setOcorrencias] = useState<Ocorrencia[]>([]);
   const [ocorrenciasRestritas, setOcorrenciasRestritas] = useState(false);
   const [medidas, setMedidas] = useState<Medida[]>([]);
+  const [historico, setHistorico] = useState<HistoricoAluno | null>(null);
+  const [parentId, setParentId] = useState('');
+  const [mostrarContacto, setMostrarContacto] = useState(false);
+  const [mostrarReuniao, setMostrarReuniao] = useState(false);
+  const [contactoData, setContactoData] = useState('');
+  const [contactoMetodo, setContactoMetodo] = useState<MetodoContacto>('PHONE');
+  const [contactoResultado, setContactoResultado] = useState('');
+  const [contactoErro, setContactoErro] = useState<string | null>(null);
+  const [aGuardarContacto, setAGuardarContacto] = useState(false);
+  const [reuniaoData, setReuniaoData] = useState('');
+  const [reuniaoResumo, setReuniaoResumo] = useState('');
+  const [reuniaoErro, setReuniaoErro] = useState<string | null>(null);
+  const [aGuardarReuniao, setAGuardarReuniao] = useState(false);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
   const tituloRef = useRef<HTMLHeadingElement>(null);
@@ -219,6 +241,7 @@ export default function StudentRecordPage({ alunoId, perfil }: Props) {
         const dados = await obterAluno(alunoId);
         if (!ativo) return;
         setAluno(dados);
+        setParentId(dados.parents?.[0]?.id ?? '');
       } catch (falha) {
         if (!ativo) return;
         setAluno(null);
@@ -233,11 +256,13 @@ export default function StudentRecordPage({ alunoId, perfil }: Props) {
         return;
       }
 
-      const [turmasOuErro, ocorrenciasOuErro, medidasOuErro] = await Promise.allSettled([
-        perfil === 'EMPLOYEE' ? Promise.resolve(null) : listarTurmas(),
-        listarOcorrencias({ studentId: alunoId }),
-        listarMedidasDoAluno(alunoId),
-      ]);
+      const [turmasOuErro, ocorrenciasOuErro, medidasOuErro, historicoOuErro] =
+        await Promise.allSettled([
+          perfil === 'EMPLOYEE' ? Promise.resolve(null) : listarTurmas(),
+          listarOcorrencias({ studentId: alunoId }),
+          listarMedidasDoAluno(alunoId),
+          obterHistorico(alunoId),
+        ]);
 
       if (!ativo) return;
 
@@ -254,6 +279,7 @@ export default function StudentRecordPage({ alunoId, perfil }: Props) {
       }
 
       if (medidasOuErro.status === 'fulfilled') setMedidas(medidasOuErro.value);
+      if (historicoOuErro.status === 'fulfilled') setHistorico(historicoOuErro.value);
 
       setCarregando(false);
     }
@@ -289,6 +315,83 @@ export default function StudentRecordPage({ alunoId, perfil }: Props) {
     setMedidas((atuais) =>
       atuais.map((medida) => (medida.id === atualizada.id ? atualizada : medida)),
     );
+  }
+
+  async function recarregarHistorico() {
+    if (!alunoId) return;
+    const atualizado = await obterHistorico(alunoId).catch(() => null);
+    if (atualizado) setHistorico(atualizado);
+  }
+
+  async function submeterContacto(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    if (!alunoId) return;
+    if (!parentId) {
+      setContactoErro('Selecione o encarregado de educação.');
+      return;
+    }
+    if (!contactoData || !contactoResultado.trim()) {
+      setContactoErro('Indique a data e o resultado do contacto.');
+      return;
+    }
+
+    setAGuardarContacto(true);
+    setContactoErro(null);
+
+    try {
+      await registarContacto(alunoId, {
+        parentId,
+        date: new Date(`${contactoData}T12:00:00`).toISOString(),
+        method: contactoMetodo,
+        result: contactoResultado.trim(),
+      });
+      setContactoResultado('');
+      setMostrarContacto(false);
+      await recarregarHistorico();
+    } catch (falha) {
+      setContactoErro(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível registar o contacto.',
+      );
+    } finally {
+      setAGuardarContacto(false);
+    }
+  }
+
+  async function submeterReuniao(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    if (!alunoId) return;
+    if (!parentId) {
+      setReuniaoErro('Selecione o encarregado de educação.');
+      return;
+    }
+    if (!reuniaoData || !reuniaoResumo.trim()) {
+      setReuniaoErro('Indique a data e o resumo da reunião.');
+      return;
+    }
+
+    setAGuardarReuniao(true);
+    setReuniaoErro(null);
+
+    try {
+      await registarReuniao(alunoId, {
+        parentId,
+        date: new Date(`${reuniaoData}T12:00:00`).toISOString(),
+        summary: reuniaoResumo.trim(),
+      });
+      setReuniaoResumo('');
+      setMostrarReuniao(false);
+      await recarregarHistorico();
+    } catch (falha) {
+      setReuniaoErro(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível registar a reunião.',
+      );
+    } finally {
+      setAGuardarReuniao(false);
+    }
   }
 
   if (carregando) {
@@ -329,6 +432,11 @@ export default function StudentRecordPage({ alunoId, perfil }: Props) {
     ? `ALU-${turma.name.replace(/[^0-9A-Za-z]/g, '')}`
     : `ALU-${aluno.processNumber}`;
   const medidasEmFalta = medidas.filter((medida) => medida.state !== 'FULFILLED').length;
+  const hoje = new Date().toISOString().slice(0, 10);
+  const entradas: EntradaHistorico[] = [
+    ...(historico?.timeline.filter((item) => item.type === 'CONTACT') ?? []),
+    ...(historico?.timeline.filter((item) => item.type === 'MEETING') ?? []),
+  ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
     <main className="conteudo-principal" id="conteudo" aria-labelledby="titulo-aluno">
@@ -627,9 +735,224 @@ export default function StudentRecordPage({ alunoId, perfil }: Props) {
             )}
 
             <p className="texto-secundario mini">
-              O registo de contactos e reuniões fica disponível quando o módulo de contactos for
-              exposto pela API.
+              Os contactos e as reuniões ficam registados no histórico do aluno.
             </p>
+          </section>
+
+          <section className="cartao" aria-labelledby="contactos-aluno">
+            <div className="cartao-cabecalho">
+              <h2 id="contactos-aluno">Contactos e reuniões</h2>
+              <span className="etiqueta-seccao">Família</span>
+            </div>
+
+            {entradas.length === 0 ? (
+              <p className="texto-secundario pequeno">
+                Sem contactos ou reuniões registados.
+              </p>
+            ) : (
+              <ul className="pilha">
+                {entradas.map((item, indice) => (
+                  <li key={`${item.type}-${indice}`} className="pilha">
+                    <span className="texto-secundario mini">
+                      {formatarData(item.date)} ·{' '}
+                      {item.type === 'CONTACT' ? 'Contacto' : 'Reunião'}
+                    </span>
+                    <strong>{item.title}</strong>
+                    <p className="texto-secundario pequeno">{item.description}</p>
+                    {item.meta && (
+                      <span className="texto-secundario mini">{item.meta}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {podeGerir && (aluno.parents?.length ?? 0) > 0 && (
+              <div className="formulario-acoes">
+                <button
+                  type="button"
+                  className="botao-acao botao-acao-secundario"
+                  onClick={() => {
+                    setContactoData(hoje);
+                    setMostrarContacto((valor) => !valor);
+                  }}
+                >
+                  <Icone nome="telefone" tamanho={16} />
+                  Registar contacto
+                </button>
+                <button
+                  type="button"
+                  className="botao-acao botao-acao-secundario"
+                  onClick={() => {
+                    setReuniaoData(hoje);
+                    setMostrarReuniao((valor) => !valor);
+                  }}
+                >
+                  <Icone nome="calendario" tamanho={16} />
+                  Registar reunião
+                </button>
+              </div>
+            )}
+
+            {podeGerir && (aluno.parents?.length ?? 0) === 0 && (
+              <p className="texto-secundario mini">
+                Adicione um encarregado de educação para registar contactos e reuniões.
+              </p>
+            )}
+
+            {mostrarContacto && (
+              <form onSubmit={submeterContacto}>
+                <div className="campo-app">
+                  <label htmlFor="contacto-encarregado">Encarregado</label>
+                  <select
+                    id="contacto-encarregado"
+                    value={parentId}
+                    onChange={(evento) => setParentId(evento.target.value)}
+                    required
+                  >
+                    {(aluno.parents ?? []).map((parente) => (
+                      <option key={parente.id} value={parente.id}>
+                        {parente.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grelha-2">
+                  <div className="campo-app">
+                    <label htmlFor="contacto-data">Data</label>
+                    <input
+                      id="contacto-data"
+                      type="date"
+                      max={hoje}
+                      value={contactoData}
+                      onChange={(evento) => setContactoData(evento.target.value)}
+                      required
+                    />
+                  </div>
+
+                  <div className="campo-app">
+                    <label htmlFor="contacto-metodo">Método</label>
+                    <select
+                      id="contacto-metodo"
+                      value={contactoMetodo}
+                      onChange={(evento) =>
+                        setContactoMetodo(evento.target.value as MetodoContacto)
+                      }
+                    >
+                      {(Object.keys(NOMES_CONTACTO) as MetodoContacto[]).map(
+                        (metodo) => (
+                          <option key={metodo} value={metodo}>
+                            {NOMES_CONTACTO[metodo]}
+                          </option>
+                        ),
+                      )}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="campo-app">
+                  <label htmlFor="contacto-resultado">Resultado</label>
+                  <textarea
+                    id="contacto-resultado"
+                    rows={2}
+                    maxLength={500}
+                    value={contactoResultado}
+                    onChange={(evento) => setContactoResultado(evento.target.value)}
+                    required
+                  />
+                </div>
+
+                {contactoErro && (
+                  <p className="aviso-accoes" role="alert">
+                    {contactoErro}
+                  </p>
+                )}
+
+                <div className="formulario-acoes">
+                  <button
+                    type="submit"
+                    className="botao-acao botao-acao-primario"
+                    disabled={aGuardarContacto}
+                  >
+                    {aGuardarContacto ? 'A guardar…' : 'Guardar contacto'}
+                  </button>
+                  <button
+                    type="button"
+                    className="botao-texto"
+                    onClick={() => setMostrarContacto(false)}
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {mostrarReuniao && (
+              <form onSubmit={submeterReuniao}>
+                <div className="campo-app">
+                  <label htmlFor="reuniao-encarregado">Encarregado</label>
+                  <select
+                    id="reuniao-encarregado"
+                    value={parentId}
+                    onChange={(evento) => setParentId(evento.target.value)}
+                    required
+                  >
+                    {(aluno.parents ?? []).map((parente) => (
+                      <option key={parente.id} value={parente.id}>
+                        {parente.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="campo-app">
+                  <label htmlFor="reuniao-data">Data</label>
+                  <input
+                    id="reuniao-data"
+                    type="date"
+                    value={reuniaoData}
+                    onChange={(evento) => setReuniaoData(evento.target.value)}
+                    required
+                  />
+                </div>
+
+                <div className="campo-app">
+                  <label htmlFor="reuniao-resumo">Resumo</label>
+                  <textarea
+                    id="reuniao-resumo"
+                    rows={3}
+                    maxLength={2000}
+                    value={reuniaoResumo}
+                    onChange={(evento) => setReuniaoResumo(evento.target.value)}
+                    required
+                  />
+                </div>
+
+                {reuniaoErro && (
+                  <p className="aviso-accoes" role="alert">
+                    {reuniaoErro}
+                  </p>
+                )}
+
+                <div className="formulario-acoes">
+                  <button
+                    type="submit"
+                    className="botao-acao botao-acao-primario"
+                    disabled={aGuardarReuniao}
+                  >
+                    {aGuardarReuniao ? 'A guardar…' : 'Guardar reunião'}
+                  </button>
+                  <button
+                    type="button"
+                    className="botao-texto"
+                    onClick={() => setMostrarReuniao(false)}
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </form>
+            )}
           </section>
         </aside>
       </div>
