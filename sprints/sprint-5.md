@@ -29,14 +29,14 @@ e ecrã ligados, até **13/12/2026**.
 | Registo da sprint | #49 | Yuri | **Concluído** |
 | Quadro | — | Yuri | **Pendente** — `Iteration` a atribuir no Projects |
 | Medidas aplicadas | #25 | Pimba/Juciano | **Concluído** — backend (PR #66), filtros, auditoria e interface |
-| Histórico do aluno | #26 | Pimba | **Backend concluído** — `GET /students/:id/history`; falta interface |
-| Contactos e reuniões | extras | Pimba | **Backend concluído** — falta interface |
+| Histórico do aluno | #26 | Pimba | **Concluído** — API e ficha com histórico consolidado |
+| Contactos e reuniões | extras | Pimba | **Concluído** — API e registo/consulta na ficha |
 | Relatórios | RF-19 | Pimba/Mayele | **Concluído** — `/report/summary` e `/reports/classes`, página real e CSV |
 | Gestão escolar | RF-04–07 | Mayele | **Concluído** — cursos, classes/graus e turnos |
 | Menus por perfil | RF-02 | Mayele | **Concluído** |
 
-**Fora do âmbito entregue:** gestão de utilizadores no ecrã (RF-03), interface de contactos,
-reuniões e histórico consolidado. O backend desses módulos existe.
+**Fora do âmbito entregue:** a gestão de utilizadores no ecrã (RF-03) e a criação de turmas na
+interface (existe na API).
 
 ## Correcção de âmbito a 10/12
 
@@ -76,8 +76,8 @@ Os PRs #53 e #54 foram abertos com trabalho do Pimba e do Mayele e revertidos no
 | `npm test` (backend) | **213/213** em 39 ficheiros |
 | `npm run test:e2e` | **12/12** |
 | `npx tsc --noEmit` + `nest build` | 0 erros |
-| `npm run build` (frontend) | 63 módulos, sem erros |
-| `prisma migrate deploy` | 6/6 numa base com dados |
+| `npm run build` (frontend) | 64 módulos, sem erros |
+| `prisma migrate deploy` | 7/7 numa base com dados |
 | `seed` + `seed:demo` | base nova com 3 perfis e demo completa |
 
 Verificação HTTP: `/report/summary` responde 200 aos três perfis; `/reports/classes` responde a
@@ -139,7 +139,7 @@ PRs #62, #64 e #66 foram auto-mergeados.
 
 ## Riscos e dívida assumida
 
-1. **Três interfaces em falta:** contactos/reuniões, histórico consolidado e utilizadores.
+1. **Duas interfaces em falta:** gestão de utilizadores (RF-03) e criação de turmas.
 2. **Dois endpoints de relatórios** (`/report/summary` e `/reports/classes`) a unificar.
 3. **Zero testes de frontend** e sem CI.
 4. **Lint:** 2 warnings em `student-history`.

@@ -1,8 +1,8 @@
 # Relatório de testes
 
-**Versão:** 1.3 · **Data:** 13/12/2026 · **Responsável:** Juciano Silva (PO)
-**Base:** `integration/s5-frontend` (main + frontend do Mayele): M1–M5, contactos, reuniões,
-relatórios e migrações de backfill.
+**Versão:** 1.4 · **Data:** 13/12/2026 · **Responsável:** Juciano Silva (PO)
+**Base:** `integration/s5-frontend` + contactos/reuniões e intervenientes na interface: M1–M5,
+relatórios, migrações de backfill e 7 migrações aplicadas.
 **Documento irmão:** [manual do utilizador](manual-utilizador.md)
 
 ## 1. Âmbito
@@ -46,8 +46,8 @@ npm run build
 | `npm run test:e2e` | 1 | **12** | ✅ 12/12 |
 | `npx tsc --noEmit` | — | — | ✅ 0 erros |
 | `npx nest build` | — | — | ✅ sem erros |
-| `npm run build` (frontend) | — | — | ✅ 63 módulos, sem erros |
-| `prisma migrate deploy` | 6 | — | ✅ base com dados, sem perda |
+| `npm run build` (frontend) | — | — | ✅ 64 módulos, sem erros |
+| `prisma migrate deploy` | 7 | — | ✅ base com dados, sem perda |
 
 O `npm test` demora cerca de 16 s e o `test:e2e` cerca de 4 s.
 
@@ -83,7 +83,10 @@ O `npm test` demora cerca de 16 s e o `test:e2e` cerca de 4 s.
 - **Contactos e reuniões:** criação e validação de DTOs.
 - **Relatórios:** resumo (`/report/summary`) e relatório por turma (`/reports/classes`).
 - **Histórico:** `GET /students/:id/history`.
-- **Migrações:** backfill de `birthDate` e renomeação de `ClassGroup`.
+- **Migrações:** `birthDate` com backfill, `ClassGroup` por renomeação e `Meeting.summary`.
+- **Interface:** ficha com histórico consolidado, contactos/reuniões e medidas; detalhe da
+  ocorrência com adição de alunos e testemunhas; menus por perfil; gestão escolar; relatórios
+  com CSV. Verificado manualmente por HTTP e build.
 
 ## 7. Requisitos não funcionais
 
@@ -107,22 +110,20 @@ O `npm test` demora cerca de 16 s e o `test:e2e` cerca de 4 s.
 
 ## 9. Defeitos e dívida conhecida
 
-1. **Contactos e reuniões sem interface.** Endpoints prontos; a ficha ainda mostra um aviso.
-2. **M5 sem interface própria.** O endpoint existe; a ficha compõe ocorrências e medidas.
-3. **Gestão de utilizadores (RF-03):** criar/listar na API; falta editar e desactivar.
-4. **Dois endpoints de relatórios:** `/report/summary` (resumo) e `/reports/classes` (por
+1. **Gestão de utilizadores (RF-03):** criar/listar na API; falta editar e desactivar.
+2. **Criação de turmas no ecrã:** existe na API; a Gestão escolar cobre cursos, graus e turnos.
+3. **Dois endpoints de relatórios:** `/report/summary` (resumo) e `/reports/classes` (por
    turma). Funcionam, mas devem ser unificados numa próxima ronda.
-5. **Lint:** 2 warnings em `student-history` (variáveis não usadas).
-6. **`seed:demo` não é idempotente** se a base já tiver cursos com o mesmo nome e outro `id`.
-7. **Filtros de estado/gravidade das ocorrências** continuam a ser aplicados no browser.
-8. **Revisão:** os PRs #62/#64/#66 foram auto-mergeados; o #65 foi revisto por outra pessoa.
+4. **Lint:** 2 warnings em `student-history` (variáveis não usadas).
+5. **`seed:demo` não é idempotente** se a base já tiver cursos com o mesmo nome e outro `id`.
+6. **Filtros de estado/gravidade das ocorrências** continuam a ser aplicados no browser.
+7. **Revisão:** os PRs #62/#64/#66 foram auto-mergeados; o #65 foi revisto por outra pessoa.
 
 ## 10. Conclusão
 
 O backend está **completo e testado**: 213 unitários e 12 e2e, migrações seguras e todos os
 módulos do produto mínimo, incluindo contactos, reuniões, relatórios e histórico. O frontend
-compila e cobre M1–M4, gestão escolar, alunos e relatórios.
+compila e cobre **M1–M5**, gestão escolar, alunos, relatórios, contactos e reuniões.
 
-Ficam em falta **três interfaces** — contactos/reuniões, histórico consolidado e gestão de
-utilizadores — e testes de frontend. A avaliação de «software a funcionar» continua a depender
-de verificação manual.
+Ficam em falta a **gestão de utilizadores (RF-03)**, a criação de turmas no ecrã e testes de
+frontend. A avaliação de «software a funcionar» continua a depender de verificação manual.
