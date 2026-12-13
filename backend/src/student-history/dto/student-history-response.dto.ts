@@ -2,7 +2,7 @@ import { Expose, Transform } from 'class-transformer';
 import {
   IncidentSeverity,
   MeasureState,
-} from '../../../generated/prisma/enums';
+} from '../../../generated/prisma/enums.js';
 
 // Tipos de entrada no histórico
 export enum HistoryEntryType {

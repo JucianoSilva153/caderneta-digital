@@ -1,17 +1,17 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
+import { PrismaService } from '../prisma/prisma.service.js';
 import {
   IncidentSeverity,
   MeasureState,
   MeetingStatus,
   ContactMethod,
-} from '../../generated/prisma/enums';
+} from '../../generated/prisma/enums.js';
 import {
   StudentHistoryResponseDto,
   HistoryEntryType,
   BaseHistoryEntry,
   MeasureAuditDto,
-} from './dto/student-history-response.dto';
+} from './dto/student-history-response.dto.js';
 
 type TimelineSourceItem = {
   type: HistoryEntryType;
