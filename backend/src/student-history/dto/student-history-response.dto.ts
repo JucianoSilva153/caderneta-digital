@@ -35,6 +35,9 @@ export class MeasureAuditDto {
 
 export class BaseHistoryEntry {
   @Expose()
+  id?: string;
+
+  @Expose()
   type: HistoryEntryType;
 
   @Expose()

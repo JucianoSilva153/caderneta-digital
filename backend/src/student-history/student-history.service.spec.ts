@@ -79,6 +79,48 @@ describe('StudentHistoryService', () => {
       expect(result.timeline).toHaveLength(0);
     });
 
+    it('shows future meetings as scheduled and includes their decisions in history', async () => {
+      const futureDate = new Date(Date.now() + 24 * 60 * 60 * 1000);
+      const pastDate = new Date(Date.now() - 24 * 60 * 60 * 1000);
+      mockPrisma.student.findUnique.mockResolvedValue(mockStudent);
+      mockPrisma.incidentStudent.findMany.mockResolvedValue([]);
+      mockPrisma.measure.findMany.mockResolvedValue([]);
+      mockPrisma.contact.findMany.mockResolvedValue([]);
+      mockPrisma.meeting.findMany.mockResolvedValue([
+        {
+          id: 'future-meeting',
+          date: futureDate,
+          status: 'SCHEDULED',
+          summary: 'Rever a evolução do aluno.',
+          parent: { name: 'Mãe da Ana' },
+          registeredByUser: { name: 'Coord. Maria' },
+        },
+        {
+          id: 'past-meeting',
+          date: pastDate,
+          status: 'SCHEDULED',
+          summary: 'Reunião realizada.',
+          parent: { name: 'Mãe da Ana' },
+          registeredByUser: { name: 'Coord. Maria' },
+        },
+      ]);
+
+      const result = await service.getStudentTimeline(studentId);
+
+      expect(result.timeline[0]).toMatchObject({
+        id: 'future-meeting',
+        type: 'MEETING',
+        title: 'Reunião (Agendada)',
+        description: 'Rever a evolução do aluno.',
+      });
+      expect(result.timeline[1]).toMatchObject({
+        id: 'past-meeting',
+        type: 'MEETING',
+        title: 'Reunião (Realizada)',
+        description: 'Reunião realizada.',
+      });
+    });
+
     it('should merge incidents, measures, contacts, meetings in chronological order DESC', async () => {
       const now = new Date();
       const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);

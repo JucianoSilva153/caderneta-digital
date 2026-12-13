@@ -7,6 +7,7 @@ import {
   IncidentRole,
   IncidentSeverity,
   IncidentStatus,
+  MeetingStatus,
   MeasureState,
   PrismaClient,
   UserType,
@@ -53,6 +54,10 @@ const ids = {
     overdueCreated: 'f3000000-0000-4000-8000-000000000001',
     fulfilledCreated: 'f3000000-0000-4000-8000-000000000002',
     fulfilledCompleted: 'f3000000-0000-4000-8000-000000000003',
+  },
+  meetings: {
+    completed: 'f4000000-0000-4000-8000-000000000001',
+    scheduled: 'f4000000-0000-4000-8000-000000000002',
   },
 } as const;
 
@@ -183,6 +188,12 @@ const students = [
 function daysAgo(days: number): Date {
   const date = new Date();
   date.setDate(date.getDate() - days);
+  return date;
+}
+
+function daysFromNow(days: number): Date {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
   return date;
 }
 
@@ -519,6 +530,57 @@ async function main() {
       }
     }
 
+    const meetingData = [
+      {
+        id: ids.meetings.completed,
+        date: daysAgo(2),
+        status: MeetingStatus.COMPLETED,
+        parentPhone: parents[2].phone,
+        registeredByEmail: 'coordenador.demo@caderneta.test',
+        summary:
+          'A coordenação e a encarregada analisaram a evolução do aluno e acordaram manter o acompanhamento pedagógico.',
+      },
+      {
+        id: ids.meetings.scheduled,
+        date: daysFromNow(3),
+        status: MeetingStatus.SCHEDULED,
+        parentPhone: parents[1].phone,
+        registeredByEmail: 'coordenador.demo@caderneta.test',
+        summary:
+          'Reunião para rever a tarefa de reflexão, ouvir o aluno e definir os próximos passos com a família.',
+      },
+    ];
+
+    for (const meetingDataItem of meetingData) {
+      const { parentPhone, registeredByEmail, ...meetingFields } =
+        meetingDataItem;
+      const parent = await prisma.parent.findUniqueOrThrow({
+        where: { phone: parentPhone },
+        select: { id: true },
+      });
+      const registeredBy = userIds.get(registeredByEmail);
+
+      if (!registeredBy) {
+        throw new Error(
+          `Utilizador de demonstração não encontrado: ${registeredByEmail}`,
+        );
+      }
+
+      await prisma.meeting.upsert({
+        where: { id: meetingFields.id },
+        update: {
+          ...meetingFields,
+          parentId: parent.id,
+          registeredBy,
+        },
+        create: {
+          ...meetingFields,
+          parentId: parent.id,
+          registeredBy,
+        },
+      });
+    }
+
     console.log('Seed de demonstração concluído.');
     console.log('Contas de demonstração (palavra-passe: demo12345):');
     for (const user of demoUsers) {
@@ -528,13 +590,16 @@ async function main() {
       'Registos criados/atualizados: cursos, classes, turnos, turmas,',
     );
     console.log(
-      'alunos, encarregados, ocorrências, testemunhas e medidas.',
+      'alunos, encarregados, ocorrências, testemunhas, medidas e reuniões.',
     );
     console.log(
       'As testemunhas são semeadas separadamente da associação de alunos.',
     );
     console.log(
       'Incluídas medidas pendentes/atrasadas, cumpridas e respetivo histórico.',
+    );
+    console.log(
+      'Incluídas reuniões realizadas e agendadas com resumo das decisões.',
     );
   } finally {
     await prisma.$disconnect();

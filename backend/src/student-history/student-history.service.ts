@@ -257,16 +257,22 @@ export class StudentHistoryService {
   }
 
   private toMeetingEntry(meeting: any): TimelineSourceItem {
-    const statusLabel = this.getMeetingStatusLabel(meeting.status);
+    const effectiveStatus =
+      meeting.status === MeetingStatus.SCHEDULED &&
+      new Date(meeting.date).getTime() <= Date.now()
+        ? MeetingStatus.COMPLETED
+        : meeting.status;
+    const statusLabel = this.getMeetingStatusLabel(effectiveStatus);
 
     return {
       type: HistoryEntryType.MEETING,
       date: meeting.date,
       data: {
+        id: meeting.id,
         type: HistoryEntryType.MEETING,
         date: meeting.date,
         title: `Reunião (${statusLabel})`,
-        description: '',
+        description: meeting.summary ?? '',
         meta: `${meeting.parent?.name ?? '—'} · ${meeting.registeredByUser?.name ?? '—'}`,
       } satisfies BaseHistoryEntry,
     };

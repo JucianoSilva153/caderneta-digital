@@ -267,6 +267,7 @@ model Meeting {
   id           String        @id @default(uuid()) @db.Uuid
   date         DateTime
   status       MeetingStatus @default(SCHEDULED)
+  summary      String?
   parentId     String        @db.Uuid
   registeredBy String        @db.Uuid
   createdAt    DateTime      @default(now())

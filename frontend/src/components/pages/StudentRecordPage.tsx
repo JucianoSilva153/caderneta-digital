@@ -35,7 +35,10 @@ function formatarData(dataIso: string): string {
 function formatarHora(dataIso: string): string {
   const data = new Date(dataIso);
   if (Number.isNaN(data.getTime())) return '';
-  return data.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+  return data.toLocaleTimeString('pt-PT', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 }
 
 function resumir(texto: string, limite = 80): string {
@@ -88,12 +91,11 @@ export default function StudentRecordPage({ alunoId }: Props) {
         return;
       }
 
-      const [turmasOuErro, ocorrenciasOuErro, medidasOuErro] =
-        await Promise.allSettled([
-          listarTurmas(),
-          listarOcorrencias({ studentId: alunoId }),
-          listarMedidas({ studentId: alunoId, limit: 100 }),
-        ]);
+      const [turmasOuErro, ocorrenciasOuErro, medidasOuErro] = await Promise.allSettled([
+        listarTurmas(),
+        listarOcorrencias({ studentId: alunoId }),
+        listarMedidas({ studentId: alunoId, limit: 100 }),
+      ]);
 
       if (!ativo) return;
 
@@ -111,10 +113,7 @@ export default function StudentRecordPage({ alunoId }: Props) {
     };
   }, [alunoId]);
 
-  const turma = useMemo(
-    () => turmas.find((item) => item.id === aluno?.classId),
-    [turmas, aluno],
-  );
+  const turma = useMemo(() => turmas.find((item) => item.id === aluno?.classId), [turmas, aluno]);
 
   const itens = useMemo(
     () => (filtro === 'ocorrencias' ? ocorrencias : ocorrencias),
@@ -280,8 +279,7 @@ export default function StudentRecordPage({ alunoId }: Props) {
                         </p>
                         <p className="texto-secundario pequeno">{ocorrencia.description}</p>
                         <p className="texto-secundario mini">
-                          {ocorrencia.local} · Gravidade{' '}
-                          {NOMES_GRAVIDADE[ocorrencia.severity]} ·{' '}
+                          {ocorrencia.local} · Gravidade {NOMES_GRAVIDADE[ocorrencia.severity]} ·{' '}
                           {ocorrencia.registeredByUser.name}
                         </p>
                       </div>
