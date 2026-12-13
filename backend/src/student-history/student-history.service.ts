@@ -1,7 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import {
-  IncidentSeverity,
   MeasureState,
   MeetingStatus,
   ContactMethod,
@@ -187,7 +186,6 @@ export class StudentHistoryService {
   private toIncidentEntry(is: any): TimelineSourceItem {
     const incident = is.incident;
     const roleLabel = this.getRoleLabel(is.role);
-    const severityLabel = this.getSeverityLabel(incident.severity);
 
     return {
       type: HistoryEntryType.INCIDENT,
@@ -320,15 +318,6 @@ export class StudentHistoryService {
       WITNESS: 'Testemunha',
     };
     return labels[role] ?? role;
-  }
-
-  private getSeverityLabel(severity: IncidentSeverity): string {
-    const labels: Record<IncidentSeverity, string> = {
-      LOW: 'Leve',
-      MEDIUM: 'Média',
-      HIGH: 'Grave',
-    };
-    return labels[severity] ?? severity;
   }
 
   private getContactMethodLabel(method: ContactMethod): string {

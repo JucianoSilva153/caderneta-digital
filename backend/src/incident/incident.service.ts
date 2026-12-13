@@ -26,6 +26,7 @@ const createIncidentInclude = {
       student: {
         select: { id: true, name: true, processNumber: true },
       },
+      classAtIncident: { select: { id: true, name: true } },
     },
   },
   witnesses: {
@@ -37,6 +38,7 @@ const incidentStudentInclude = {
   student: {
     select: { id: true, name: true, processNumber: true },
   },
+  classAtIncident: { select: { id: true, name: true } },
 } satisfies Prisma.IncidentStudentInclude;
 
 @Injectable()

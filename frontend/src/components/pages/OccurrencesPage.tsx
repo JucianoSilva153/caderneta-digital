@@ -110,12 +110,6 @@ export default function OccurrencesPage({ perfil }: Props) {
     };
   }, [perfil]);
 
-  const nomesTurmas = useMemo(() => {
-    const mapa = new Map<string, string>();
-    turmas.forEach((item) => mapa.set(item.id, item.name));
-    return mapa;
-  }, [turmas]);
-
   const lista = useMemo(() => {
     return ocorrencias.filter((ocorrencia) => {
       const dias = diferencaEmDias(ocorrencia.date);
@@ -139,18 +133,21 @@ export default function OccurrencesPage({ perfil }: Props) {
   const concluidas = ocorrencias.filter((item) => item.status === 'RESOLVED').length;
 
   const turmasComOcorrencias = useMemo(() => {
-    const contagem = new Map<string, number>();
+    const contagem = new Map<string, { id: string; nome: string; total: number }>();
 
     for (const ocorrencia of ocorrencias) {
-      const ids = new Set(ocorrencia.incidentStudents.map((item) => item.classId));
-      for (const id of ids) contagem.set(id, (contagem.get(id) ?? 0) + 1);
+      const nomes = new Map(
+        ocorrencia.incidentStudents.map(({ classAtIncident: { id, name } }) => [id, name]),
+      );
+      for (const [id, nome] of nomes) {
+        contagem.set(id, { id, nome, total: (contagem.get(id)?.total ?? 0) + 1 });
+      }
     }
 
-    return [...contagem.entries()]
-      .map(([id, total]) => ({ nome: nomesTurmas.get(id) ?? 'Turma sem nome', total }))
+    return [...contagem.values()]
       .sort((a, b) => b.total - a.total)
       .slice(0, 4);
-  }, [ocorrencias, nomesTurmas]);
+  }, [ocorrencias]);
 
   function limparFiltros() {
     setTurma('');
@@ -295,7 +292,7 @@ export default function OccurrencesPage({ perfil }: Props) {
                 const nomes = [
                   ...new Set(
                     ocorrencia.incidentStudents.map(
-                      (item) => nomesTurmas.get(item.classId) ?? 'Sem turma',
+                      (item) => item.classAtIncident.name,
                     ),
                   ),
                 ];
@@ -376,7 +373,7 @@ export default function OccurrencesPage({ perfil }: Props) {
             ) : (
               <ul className="lista-contactos">
                 {turmasComOcorrencias.map((item) => (
-                  <li key={item.nome}>
+                  <li key={item.id}>
                     <span className="linha-contacto">
                       <Icone nome="turmas" tamanho={17} />
                       <strong>{item.nome}</strong>
