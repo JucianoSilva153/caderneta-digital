@@ -5,10 +5,11 @@ import { listarAlunos } from '../features/api/alunosApi.ts';
 import { listarTurmas } from '../features/api/turmasApi.ts';
 import { associarAluno, criarOcorrencia } from '../features/api/ocorrenciasApi.ts';
 import type { Aluno, PapelAluno, Turma } from '../features/api/tipos.ts';
-import { ErroApi } from '../features/auth/authApi.ts';
+import { ErroApi, type TipoUtilizador } from '../features/auth/authApi.ts';
 
 type Props = {
   alunoInicial?: string;
+  perfil: TipoUtilizador;
 };
 
 const LOCAIS = [
@@ -28,7 +29,10 @@ const PAPEIS: { valor: PapelAluno; rotulo: string }[] = [
   { valor: 'WITNESS', rotulo: 'Testemunha' },
 ];
 
-export default function NewOccurrencePage({ alunoInicial }: Props) {
+export default function NewOccurrencePage({ alunoInicial, perfil }: Props) {
+  // `GET /class` está reservado a ADMIN/COORDINATOR; o perfil EMPLOYEE regista
+  // ocorrências sem resolver o nome da turma a partir do catálogo.
+  const podeConsultarTurmas = perfil !== 'EMPLOYEE';
   const [descricao, setDescricao] = useState('');
   const [local, setLocal] = useState(LOCAIS[0]);
   const [gravidade, setGravidade] = useState<'LOW' | 'MEDIUM' | 'HIGH'>('MEDIUM');
@@ -63,7 +67,9 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
         return;
       }
 
-      const turmasOuErro = await Promise.resolve(listarTurmas()).catch(() => null);
+      const turmasOuErro = await Promise.resolve(
+        podeConsultarTurmas ? listarTurmas() : null,
+      ).catch(() => null);
       if (!ativo) return;
       if (turmasOuErro) setTurmas(turmasOuErro.data);
       setCarregando(false);
@@ -200,7 +206,8 @@ export default function NewOccurrencePage({ alunoInicial }: Props) {
                       <p>
                         <strong>{alunoSelecionado.name}</strong>
                         <span className="etiqueta-mono">
-                          {turmaDoAluno?.name ?? 'SEM TURMA'}
+                          {turmaDoAluno?.name ??
+                            (podeConsultarTurmas ? 'SEM TURMA' : 'TURMA RESTRITA')}
                         </span>
                       </p>
                       <span className="texto-secundario pequeno">

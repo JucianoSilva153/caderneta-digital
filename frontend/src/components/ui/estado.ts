@@ -1,6 +1,9 @@
 const CLASSES: Record<string, string> = {
   Concluída: 'chip chip-sucesso',
   Regular: 'chip chip-sucesso',
+  Cumprida: 'chip chip-sucesso',
+  'Por cumprir': 'chip chip-info',
+  'Não cumprida': 'chip chip-erro',
   Realizado: 'chip chip-info',
   Realizada: 'chip chip-neutro',
   'Em curso': 'chip chip-info',

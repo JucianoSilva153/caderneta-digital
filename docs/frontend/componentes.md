@@ -30,8 +30,12 @@ frontend/
         │   │   ├── tipos.ts          ← tipos da API e nomes PT dos enums
         │   │   ├── ocorrenciasApi.ts ← /api/incident
         │   │   ├── alunosApi.ts      ← /api/student
-        │   │   ├── turmasApi.ts      ← /api/class
+        │   │   ├── turmasApi.ts      ← /api/class (listar, criar, editar, apagar)
+        │   │   ├── medidasApi.ts     ← /api/measure (listar, alterar estado e auditoria)
+        │   │   ├── gestaoApi.ts      ← /api/course, /api/grade e /api/shift
         │   │   └── relatoriosApi.ts  ← /api/report/summary
+        │   ├── exportar/
+        │   │   └── csv.ts            ← geração local de CSV (relatórios)
         │   └── navegacao/
         │       └── useRota.ts        ← rotas por hash e parâmetros de consulta
         ├── layout/
@@ -43,9 +47,11 @@ frontend/
         │   ├── NewOccurrencePage.tsx ← registo de ocorrência (validação local)
         │   ├── OccurrenceDetailPage.tsx ← detalhe, medidas e procedimento
         │   ├── StudentsPage.tsx      ← listagem e pesquisa de alunos
-        │   ├── StudentRecordPage.tsx ← ficha do aluno com histórico
-        │   ├── ClassesPage.tsx       ← turmas do turno
-        │   └── ReportsPage.tsx       ← indicadores e relatórios
+        │   ├── AlunoFormPage.tsx     ← criar e editar aluno
+        │   ├── StudentRecordPage.tsx ← ficha do aluno: histórico, medidas e auditoria
+        │   ├── ClassesPage.tsx       ← turmas do turno (criar, editar, apagar)
+        │   ├── GestaoEscolarPage.tsx ← cursos, classes/graus e turnos
+        │   └── ReportsPage.tsx       ← indicadores, impressão e CSV
         ├── ui/
         │   ├── Icone.tsx             ← ícones SVG decorativos (aria-hidden)
         │   └── estado.ts             ← chips de estado partilhados
@@ -71,12 +77,14 @@ frontend/
 | Ocorrências | `pages/OccurrencesPage.tsx` | `layout/AppShell.tsx`, `features/api/ocorrenciasApi.ts`, `turmasApi.ts` | ✅ ligado à API |
 | Nova ocorrência | `pages/NewOccurrencePage.tsx` | `layout/PageContainer.tsx`, `features/api/ocorrenciasApi.ts`, `alunosApi.ts` | ✅ grava na API |
 | Detalhe da ocorrência | `pages/OccurrenceDetailPage.tsx` | `features/api/ocorrenciasApi.ts` | ✅ ligado à API |
-| Alunos | `pages/StudentsPage.tsx` | `features/api/alunosApi.ts`, `turmasApi.ts` | ✅ ligado à API |
-| Ficha do aluno | `pages/StudentRecordPage.tsx` | `features/api/alunosApi.ts`, `ocorrenciasApi.ts` | ✅ ligado à API |
-| Turmas | `pages/ClassesPage.tsx` | `features/api/turmasApi.ts` | ✅ ligado à API |
-| Relatórios | `pages/ReportsPage.tsx` | `features/api/relatoriosApi.ts` | ✅ ligado à API |
+| Alunos | `pages/StudentsPage.tsx` | `features/api/alunosApi.ts`, `turmasApi.ts` | ✅ ligado à API (paginação por «carregar mais») |
+| Novo/editar aluno | `pages/AlunoFormPage.tsx` | `features/api/alunosApi.ts`, `turmasApi.ts` | ✅ grava na API (ADMIN/COORDINATOR) |
+| Ficha do aluno | `pages/StudentRecordPage.tsx` | `features/api/alunosApi.ts`, `ocorrenciasApi.ts`, `medidasApi.ts` | ✅ histórico, medidas, auditoria e impressão |
+| Turmas | `pages/ClassesPage.tsx` | `features/api/turmasApi.ts`, `gestaoApi.ts` | ✅ criar, editar e apagar (ADMIN/COORDINATOR) |
+| Gestão escolar | `pages/GestaoEscolarPage.tsx` | `features/api/gestaoApi.ts` | ✅ cursos, classes/graus e turnos (ADMIN) |
+| Relatórios | `pages/ReportsPage.tsx` | `features/api/relatoriosApi.ts`, `features/exportar/csv.ts` | ✅ ligado à API, impressão e CSV |
 
-Rotas por hash: `#/ocorrencias`, `#/ocorrencias/nova`, `#/ocorrencias/:id`, `#/alunos`, `#/alunos/:id`, `#/turmas` e `#/relatorios` (implementadas em `features/navegacao/useRota.ts`, sem router externo).
+Rotas por hash: `#/ocorrencias`, `#/ocorrencias/nova`, `#/ocorrencias/:id`, `#/alunos`, `#/alunos/novo`, `#/alunos/:id`, `#/alunos/:id/editar`, `#/turmas`, `#/gestao-escolar` e `#/relatorios` (implementadas em `features/navegacao/useRota.ts`, sem router externo). O `App` e o `AppShell` filtram as secções por `userType`; a API continua a ser a autoridade final (403).
 
 Textos exatos, estados e ordem de leitura: [docs/prototipo/referencias.md](../prototipo/referencias.md) e [prompts-stitch.md](../prototipo/prompts-stitch.md). Cores, tipografia e componentes: [docs/prototipo/design-system.md](../prototipo/design-system.md).
 
@@ -100,6 +108,19 @@ Regras aplicadas em `authApi.ts`:
 - O token e o perfil ficam em `localStorage` (`caderneta-digital.sessao`). Ao abrir a aplicação, `useAutenticacao` valida o token com `GET /api/auth/profile`; se o servidor responder `401`/`403`, a sessão é apagada. «Terminar sessão» limpa o armazenamento.
 - **Limitação conhecida:** `localStorage` é acessível a JavaScript da mesma origem; numa versão de produção com dados reais, avaliar cookies `HttpOnly` ou outra estratégia. Nesta fase os dados são de demonstração, carregados pelo seed.
 
+### Endpoints usados pelas páginas
+
+| Módulo | Endpoints (prefixo `/api`) | Perfis autorizados |
+|---|---|---|
+| Ocorrências | `GET /incident`, `GET /incident/:id`, `POST /incident`, `POST /incident/:id/students`, `POST /incident/:id/witnesses`, `DELETE /incident/:id/witnesses/:witnessId` | leitura: ADMIN, COORDINATOR; criação: os três; intervenientes: ADMIN, COORDINATOR |
+| Alunos | `GET /student`, `GET /student/search`, `GET /student/:id`, `POST /student`, `PATCH /student/:id`, `DELETE /student/:id` | leitura: todos; escrita: ADMIN, COORDINATOR |
+| Turmas | `GET/POST/PATCH/DELETE /class` | ADMIN, COORDINATOR |
+| Medidas | `GET /measure`, `GET /measure/:id`, `POST /measure`, `PATCH /measure/:id` | leitura: todos; escrita: ADMIN, COORDINATOR |
+| Gestão escolar | `GET/POST/PATCH/DELETE /course` (ADMIN), `/grade` (ADMIN, COORDINATOR), `/shift` (leitura ADMIN/COORDINATOR, escrita ADMIN) | ver coluna |
+| Relatórios | `GET /report/summary` | todos |
+
+`GET /measure` e `GET /class` estão limitados a 10 e 100 registos por página, respetivamente; `gestaoApi.ts` respeita os limites máximos de cada catálogo (10 cursos, 15 graus, 15 turnos). `medidasApi.ts` percorre as páginas de 10 em 10 para juntar as medidas de um aluno ou de uma ocorrência, porque a API não aceita filtros nesse endpoint.
+
 ### Como testar localmente
 
 ```bash
@@ -120,7 +141,8 @@ Se a base de dados ainda não tiver utilizadores, correr o seed do backend (`bac
 ### 4.1 `layout/AppShell.tsx`
 
 - Moldura autenticada: sidebar de 232 px (`Menu lateral`), topbar de 64 px e navegação inferior em mobile.
-- Sidebar: marca, navegação principal (Ocorrências, Alunos e Turmas), gestão (Relatórios) e bloco do utilizador com «Terminar sessão».
+- Sidebar: marca, navegação principal (Ocorrências, Alunos e Turmas), gestão (Relatórios e Gestão escolar) e bloco do utilizador com «Terminar sessão». A lista é filtrada por `userType`: ADMIN vê tudo; COORDINATOR vê Ocorrências, Alunos, Turmas e Relatórios; EMPLOYEE vê Ocorrências, Alunos e Relatórios. O perfil EMPLOYEE mantém «Ocorrências» por requisito do produto, mas a listagem é reservada pela API e a página explica a restrição.
+- A topbar mostra «Sessão ativa» e a data local (sem turno fixo) e o atalho «Nova ocorrência» na lista de ocorrências.
 - Navegação com `aria-current="page"` na secção ativa; ícones `aria-hidden`.
 - Abaixo de 900 px: o menu abre em painel deslizante com fundo, botão «Fechar menu», `Escape` para fechar e foco movido para dentro do painel; ao fechar, o foco regressa ao botão «Menu». A sidebar fechada fica `visibility: hidden` para sair da ordem de tabulação.
 - Recebe `pagina`, `utilizador` e `aoTerminarSessao`; **não** decide autenticação.
@@ -154,20 +176,25 @@ Se a base de dados ainda não tiver utilizadores, correr o seed do backend (`bac
 |---|---|
 | `api/clienteApi.ts` | Cliente HTTP autenticado: token da sessão, `AbortController` de 15 s, mensagens PT e limpeza da sessão em 401. |
 | `api/tipos.ts` | Tipos do contrato e nomes PT dos enums (gravidade, estado, papel e ligação). |
-| `api/ocorrenciasApi.ts` | Lista, detalhe, criação de ocorrências e associação de alunos. |
-| `api/alunosApi.ts` | Listagem, pesquisa e ficha do aluno. |
-| `api/turmasApi.ts` | Listagem de turmas. |
+| `api/ocorrenciasApi.ts` | Lista, detalhe e criação de ocorrências; associação de alunos e gestão de testemunhas. |
+| `api/alunosApi.ts` | Listagem paginada, pesquisa, ficha, criação e atualização do aluno. |
+| `api/turmasApi.ts` | Listagem, criação, atualização e remoção de turmas. |
+| `api/medidasApi.ts` | Medidas por aluno/ocorrência (paginação de 10 em 10) e alteração de estado com motivo. |
+| `api/gestaoApi.ts` | Cursos, classes/graus e turnos (catálogos da gestão escolar). |
+| `features/exportar/csv.ts` | Gera e descarrega CSV local, com BOM UTF-8 e separador `;`. |
 | `api/relatoriosApi.ts` | Resumo agregado de relatórios. |
 | `navegacao/useRota.ts` | Lê `window.location.hash`, expõe `pagina`, `alunoId`, `ocorrenciaId` e `parametros` e reage a `hashchange`. |
 
 ### 4.6 `pages/` restantes
 
 - `NewOccurrencePage`: formulário em dois blocos (identificação, classificação, descrição e intervenientes), contador de caracteres e resumo procedural. A submissão grava a ocorrência em `/api/incident` e associa o aluno em `/api/incident/:id/students`.
-- `OccurrenceDetailPage`: descrição, metadados, aluno e testemunhas, linha temporal, medida proposta, encarregado e checklist do procedimento. Os dados vêm de `/api/incident/:id`; a medida é derivada da gravidade e o prazo é calculado a partir da data.
-- `StudentsPage`: pesquisa por nome/processo/turma, filtros de turma e turno, tabela com scroll horizontal e ligação para a ficha. Usa `/api/student`, `/api/class` e `/api/incident`.
-- `StudentRecordPage`: identidade do aluno, histórico filtrável (tudo, ocorrências, contactos, reuniões), medidas e encarregado. A ficha e o histórico vêm de `/api/student/:id` e `/api/incident`; medidas e contactos ainda não têm endpoint e aparecem assinalados como «Em breve».
-- `ClassesPage`: indicadores do turno, filtros por ano/turno e cartões de turma; ligação para os alunos da turma. Os dados vêm de `/api/class`.
-- `ReportsPage`: KPIs, distribuição por gravidade (barras com texto e percentagem), relatórios oficiais, eficácia das medidas e quadro comparativo de turmas. Os dados vêm de `/api/report/summary`.
+- `OccurrenceDetailPage`: descrição, metadados, alunos e testemunhas, linha temporal e resumo. Em ADMIN/COORDINATOR permite associar alunos (`POST /api/incident/:id/students`), adicionar e remover testemunhas; em todos os perfis lista as medidas reais da ocorrência, com ligação para a ficha do aluno.
+- `StudentsPage`: pesquisa por nome/processo/turma, filtros de turma e estado disciplinar, tabela com scroll horizontal, «Novo aluno» (ADMIN/COORDINATOR) e paginação por «Carregar mais alunos» sobre `GET /api/student` (100 por página).
+- `AlunoFormPage`: criação (`POST /api/student`, com encarregado de educação) e edição (`PATCH /api/student/:id`). A edição mostra os encarregados do registo original, porque o DTO de atualização não os aceita.
+- `StudentRecordPage`: identidade, histórico com filtro de período (de/até), resumo por estado e gravidade, medidas com alteração de estado e motivo (`PATCH /api/measure/:id`, só ADMIN/COORDINATOR) e histórico de auditoria devolvido pela própria medida. «Imprimir histórico» usa `window.print()` com estilos `@media print`. Para EMPLOYEE, a consulta de ocorrências explica a restrição da API.
+- `ClassesPage`: indicadores do turno, filtros por curso/turno e cartões de turma. ADMIN/COORDINATOR criam, editam e apagam turmas (`POST`/`PATCH`/`DELETE /api/class`), escolhendo classe/grau e turno dos catálogos.
+- `GestaoEscolarPage`: abas de cursos, classes/graus e turnos com criação, edição e remoção; área exclusiva do ADMIN, alinhada com `/api/course`, `/api/grade` e `/api/shift`.
+- `ReportsPage`: KPIs, distribuição por gravidade (barras com texto e percentagem), âmbitos do relatório, eficácia das medidas e quadro comparativo de turmas, a partir de `/api/report/summary`. «Imprimir / PDF» usa a impressão do browser e «Exportar CSV» gera o ficheiro localmente.
 
 ### 4.7 `features/auth/`
 

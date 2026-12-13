@@ -6,6 +6,7 @@ import {
   type ResumoRelatorios,
 } from '../features/api/relatoriosApi.ts';
 import { NOMES_GRAVIDADE, type Gravidade } from '../features/api/tipos.ts';
+import { descarregarCsv } from '../features/exportar/csv.ts';
 import { ErroApi } from '../features/auth/authApi.ts';
 
 const TOM_GRAVIDADE: Record<Gravidade, 'primaria' | 'secundaria' | 'terciaria'> = {
@@ -227,6 +228,57 @@ export default function ReportsPage() {
     ? `Análise consolidada da disciplina discente, cumprimento de medidas pedagógicas e indicadores por turma. Dados atualizados a ${formatarDataHora(resumo.generatedAt)}.`
     : 'Análise consolidada da disciplina discente, cumprimento de medidas pedagógicas e indicadores por turma.';
 
+  function exportarDados() {
+    if (!resumo) return;
+
+    const { incidents, students, measures, classes } = resumo;
+    const linhas: (string | number)[][] = [
+      ['Relatório disciplinar', formatarAnoLetivo(resumo.academicYear)],
+      ['Gerado a', formatarDataHora(resumo.generatedAt)],
+      [],
+      ['Indicador', 'Valor'],
+      ['Ocorrências registadas', incidents.total],
+      ['Concluídas', incidents.resolved],
+      ['Registadas (por resolver)', incidents.pending],
+      ['Canceladas', incidents.rejected],
+      ['Últimos 30 dias', incidents.last30Days],
+      ['30 dias anteriores', incidents.previous30Days],
+      ['Variação (%)', incidents.changePercentage ?? '—'],
+      ['Alunos matriculados', students.total],
+      ['Alunos reincidentes', students.withRecurrence],
+      ['Taxa de reincidência (%)', students.recurrenceRate],
+      ['Medidas registadas', measures.total],
+      ['Medidas cumpridas', measures.fulfilled],
+      ['Medidas pendentes', measures.pending],
+      ['Medidas não cumpridas', measures.unfulfilled],
+      ['Medidas em atraso', measures.overdue],
+      ['Cumprimento de medidas (%)', measures.complianceRate],
+      [],
+      ['Gravidade', 'Ocorrências', 'Percentagem (%)'],
+      ...incidents.severityDistribution.map((item) => [
+        NOMES_GRAVIDADE[item.severity],
+        item.count,
+        item.percentage,
+      ]),
+      [],
+      ['Turma', 'Curso', 'Turno', 'Alunos', 'Ocorrências', 'Em aberto'],
+      ...classes.map((turma) => [
+        turma.name,
+        turma.course,
+        turma.shift,
+        turma.studentCount,
+        turma.incidentCount,
+        turma.openIncidentCount,
+      ]),
+    ];
+
+    descarregarCsv(
+      `relatorio-disciplinar-${new Date().toISOString().slice(0, 10)}`,
+      linhas,
+    );
+    setMensagem('Ficheiro CSV gerado com os indicadores e o quadro de turmas.');
+  }
+
   return (
     <PageContainer
       etiqueta="M3 · RELATÓRIOS"
@@ -240,22 +292,19 @@ export default function ReportsPage() {
           <button
             type="button"
             className="botao-acao botao-acao-secundario"
-            onClick={() =>
-              setMensagem('A exportação PDF será ligada numa próxima iteração.')
-            }
+            onClick={() => window.print()}
           >
-            <Icone nome="relatorios" tamanho={18} />
-            PDF mensal
+            <Icone nome="imprimir" tamanho={18} />
+            Imprimir / PDF
           </button>
           <button
             type="button"
             className="botao-acao botao-acao-secundario"
-            onClick={() =>
-              setMensagem('A exportação XLSX será ligada numa próxima iteração.')
-            }
+            onClick={exportarDados}
+            disabled={!resumo}
           >
-            <Icone nome="grafico" tamanho={18} />
-            Dados brutos (XLSX)
+            <Icone nome="descarregar" tamanho={18} />
+            Exportar CSV
           </button>
         </div>
       }
@@ -377,9 +426,9 @@ export default function ReportsPage() {
                       tamanho={20}
                       className="texto-primario"
                     />
-                    <h2 id="relatorios-oficiais">Relatórios oficiais prontos</h2>
+                    <h2 id="relatorios-oficiais">Âmbitos do relatório</h2>
                   </div>
-                  <span className="texto-secundario pequeno">Modelos ISPTEC</span>
+                  <span className="texto-secundario pequeno">Resumo atual</span>
                 </div>
 
                 <ul className="lista-relatorios">
@@ -397,18 +446,6 @@ export default function ReportsPage() {
                           {relatorio.meta}
                         </span>
                       </div>
-                      <button
-                        type="button"
-                        className="botao-acao botao-acao-primario botao-acao-pequeno"
-                        onClick={() =>
-                          setMensagem(
-                            `O documento "${relatorio.titulo}" será disponibilizado numa próxima iteração.`,
-                          )
-                        }
-                      >
-                        <Icone nome="descarregar" tamanho={15} />
-                        Emitir
-                      </button>
                     </li>
                   ))}
                 </ul>
@@ -542,17 +579,12 @@ export default function ReportsPage() {
                       </td>
                       <td>{turma.shift}</td>
                       <td className="texto-direita">
-                        <button
-                          type="button"
+                        <a
                           className="botao-acao botao-acao-neutro botao-acao-pequeno"
-                          onClick={() =>
-                            setMensagem(
-                              `A pauta da turma ${turma.name} será disponibilizada numa próxima iteração.`,
-                            )
-                          }
+                          href={`#/alunos?turma=${encodeURIComponent(turma.id)}`}
                         >
-                          Ver pauta
-                        </button>
+                          Ver alunos
+                        </a>
                       </td>
                     </tr>
                   ))}

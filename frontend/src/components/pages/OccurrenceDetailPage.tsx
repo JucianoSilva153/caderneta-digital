@@ -1,23 +1,39 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import PageContainer from '../layout/PageContainer.tsx';
 import Icone from '../ui/Icone.tsx';
 import { classeChip } from '../ui/estado.ts';
-import { obterOcorrencia } from '../features/api/ocorrenciasApi.ts';
+import {
+  adicionarTestemunha,
+  associarAluno,
+  obterOcorrencia,
+  removerTestemunha,
+} from '../features/api/ocorrenciasApi.ts';
 import { listarTurmas } from '../features/api/turmasApi.ts';
+import { listarAlunos } from '../features/api/alunosApi.ts';
+import { listarMedidasDaOcorrencia } from '../features/api/medidasApi.ts';
 import {
   NOMES_ESTADO,
+  NOMES_ESTADO_MEDIDA,
   NOMES_GRAVIDADE,
   NOMES_LIGACAO,
   NOMES_PAPEL,
   iniciais,
+  type Aluno,
+  type LigacaoTestemunha,
+  type Medida,
   type Ocorrencia,
+  type PapelAluno,
   type Turma,
 } from '../features/api/tipos.ts';
-import { ErroApi } from '../features/auth/authApi.ts';
+import { ErroApi, type TipoUtilizador } from '../features/auth/authApi.ts';
 
 type Props = {
   ocorrenciaId?: string;
+  perfil: TipoUtilizador;
 };
+
+const PAPEIS: PapelAluno[] = ['SUSPECT', 'VICTIM', 'WITNESS'];
+const LIGACOES: LigacaoTestemunha[] = ['PARENT', 'TEACHER', 'STUDENT', 'OTHER'];
 
 function formatarDataHora(dataIso: string): string {
   const data = new Date(dataIso);
@@ -28,12 +44,28 @@ function formatarDataHora(dataIso: string): string {
   })}`;
 }
 
-export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
+function formatarData(dataIso: string): string {
+  const data = new Date(dataIso);
+  return Number.isNaN(data.getTime()) ? '—' : data.toLocaleDateString('pt-PT');
+}
+
+export default function OccurrenceDetailPage({ ocorrenciaId, perfil }: Props) {
+  const podeGerir = perfil === 'ADMIN' || perfil === 'COORDINATOR';
+
   const [ocorrencia, setOcorrencia] = useState<Ocorrencia | null>(null);
   const [turmas, setTurmas] = useState<Turma[]>([]);
+  const [medidas, setMedidas] = useState<Medida[]>([]);
+  const [alunos, setAlunos] = useState<Aluno[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
   const [mensagem, setMensagem] = useState<string | null>(null);
+
+  const [alunoSelecionado, setAlunoSelecionado] = useState('');
+  const [papel, setPapel] = useState<PapelAluno>('SUSPECT');
+  const [testemunhaNome, setTestemunhaNome] = useState('');
+  const [ligacao, setLigacao] = useState<LigacaoTestemunha>('PARENT');
+  const [aGuardarInterveniente, setAGuardarInterveniente] = useState(false);
+  const [erroIntervenientes, setErroIntervenientes] = useState<string | null>(null);
 
   useEffect(() => {
     let ativo = true;
@@ -51,12 +83,14 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
       try {
         const [dados, listaTurmas] = await Promise.all([
           obterOcorrencia(ocorrenciaId),
-          listarTurmas(),
+          // `GET /class` está reservado a ADMIN/COORDINATOR; o perfil EMPLOYEE
+          // nunca chega a ver esta página (o detalhe também exige esse perfil).
+          podeGerir ? listarTurmas() : Promise.resolve(null),
         ]);
 
         if (!ativo) return;
         setOcorrencia(dados);
-        setTurmas(listaTurmas.data);
+        setTurmas(listaTurmas?.data ?? []);
       } catch (falha) {
         if (!ativo) return;
         setOcorrencia(null);
@@ -67,9 +101,24 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
               ? falha.message
               : 'Não foi possível carregar a ocorrência.',
         );
-      } finally {
-        if (ativo) setCarregando(false);
+        setCarregando(false);
+        return;
       }
+
+      const [medidasOuErro] = await Promise.allSettled([
+        listarMedidasDaOcorrencia(ocorrenciaId),
+      ]);
+
+      if (!ativo) return;
+      if (medidasOuErro.status === 'fulfilled') setMedidas(medidasOuErro.value);
+
+      if (podeGerir) {
+        const alunosOuErro = await Promise.allSettled([listarAlunos({ limit: 100 })]);
+        if (!ativo) return;
+        if (alunosOuErro[0].status === 'fulfilled') setAlunos(alunosOuErro[0].value.data);
+      }
+
+      setCarregando(false);
     }
 
     void carregar();
@@ -77,13 +126,110 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
     return () => {
       ativo = false;
     };
-  }, [ocorrenciaId]);
+  }, [ocorrenciaId, podeGerir]);
 
   const nomesTurmas = useMemo(() => {
     const mapa = new Map<string, string>();
     turmas.forEach((item) => mapa.set(item.id, item.name));
     return mapa;
   }, [turmas]);
+
+  const alunosDisponiveis = useMemo(() => {
+    if (!ocorrencia) return [];
+    const associados = new Set(ocorrencia.incidentStudents.map((item) => item.student.id));
+    return alunos.filter((aluno) => !associados.has(aluno.id));
+  }, [alunos, ocorrencia]);
+
+  async function recarregarOcorrencia() {
+    if (!ocorrenciaId) return;
+    const dados = await obterOcorrencia(ocorrenciaId);
+    setOcorrencia(dados);
+  }
+
+  async function adicionarAluno(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    setErroIntervenientes(null);
+    setMensagem(null);
+
+    if (!ocorrenciaId || !alunoSelecionado) {
+      setErroIntervenientes('Escolha o aluno a associar à ocorrência.');
+      return;
+    }
+
+    setAGuardarInterveniente(true);
+
+    try {
+      await associarAluno(ocorrenciaId, alunoSelecionado, papel);
+      await recarregarOcorrencia();
+      setAlunoSelecionado('');
+      setMensagem('Aluno associado à ocorrência.');
+    } catch (falha) {
+      setErroIntervenientes(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível associar o aluno à ocorrência.',
+      );
+    } finally {
+      setAGuardarInterveniente(false);
+    }
+  }
+
+  async function adicionarNovaTestemunha(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    setErroIntervenientes(null);
+    setMensagem(null);
+
+    if (!ocorrenciaId || !testemunhaNome.trim()) {
+      setErroIntervenientes('Indique o nome da testemunha.');
+      return;
+    }
+
+    setAGuardarInterveniente(true);
+
+    try {
+      const criada = await adicionarTestemunha(ocorrenciaId, {
+        name: testemunhaNome.trim(),
+        bond: ligacao,
+      });
+      setOcorrencia((atual) =>
+        atual ? { ...atual, witnesses: [...atual.witnesses, criada] } : atual,
+      );
+      setTestemunhaNome('');
+      setMensagem('Testemunha adicionada.');
+    } catch (falha) {
+      setErroIntervenientes(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível adicionar a testemunha.',
+      );
+    } finally {
+      setAGuardarInterveniente(false);
+    }
+  }
+
+  async function remover(witnessId: string, nome: string) {
+    if (!ocorrenciaId) return;
+    if (!window.confirm(`Remover a testemunha ${nome}?`)) return;
+
+    setErroIntervenientes(null);
+    setMensagem(null);
+
+    try {
+      await removerTestemunha(ocorrenciaId, witnessId);
+      setOcorrencia((atual) =>
+        atual
+          ? { ...atual, witnesses: atual.witnesses.filter((item) => item.id !== witnessId) }
+          : atual,
+      );
+      setMensagem('Testemunha removida.');
+    } catch (falha) {
+      setErroIntervenientes(
+        falha instanceof ErroApi
+          ? falha.message
+          : 'Não foi possível remover a testemunha.',
+      );
+    }
+  }
 
   if (carregando) {
     return (
@@ -147,6 +293,12 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
       {mensagem && (
         <p className="aviso-accoes" role="status">
           {mensagem}
+        </p>
+      )}
+
+      {erroIntervenientes && (
+        <p className="aviso-accoes" role="alert">
+          {erroIntervenientes}
         </p>
       )}
 
@@ -235,6 +387,55 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
               </ul>
             )}
 
+            {podeGerir && (
+              <form className="formulario-estado-medida" onSubmit={adicionarAluno}>
+                <div className="campo-app">
+                  <label htmlFor="interveniente-aluno">Adicionar aluno</label>
+                  <select
+                    id="interveniente-aluno"
+                    value={alunoSelecionado}
+                    onChange={(evento) => setAlunoSelecionado(evento.target.value)}
+                    disabled={aGuardarInterveniente || alunosDisponiveis.length === 0}
+                  >
+                    <option value="">
+                      {alunosDisponiveis.length === 0
+                        ? 'Todos os alunos já estão associados'
+                        : 'Escolha o aluno'}
+                    </option>
+                    {alunosDisponiveis.map((aluno) => (
+                      <option key={aluno.id} value={aluno.id}>
+                        {aluno.name} · {aluno.processNumber}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="campo-app">
+                  <label htmlFor="interveniente-papel">Papel</label>
+                  <select
+                    id="interveniente-papel"
+                    value={papel}
+                    onChange={(evento) => setPapel(evento.target.value as PapelAluno)}
+                    disabled={aGuardarInterveniente}
+                  >
+                    {PAPEIS.map((valor) => (
+                      <option key={valor} value={valor}>
+                        {NOMES_PAPEL[valor]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <button
+                  type="submit"
+                  className="botao-acao botao-acao-pequeno botao-acao-secundario"
+                  disabled={aGuardarInterveniente || !alunoSelecionado}
+                >
+                  {aGuardarInterveniente ? 'A guardar…' : 'Associar'}
+                </button>
+              </form>
+            )}
+
             <span className="etiqueta-seccao">Testemunhas e corpo técnico</span>
             {ocorrencia.witnesses.length === 0 ? (
               <p className="texto-secundario pequeno">Sem testemunhas registadas.</p>
@@ -247,9 +448,64 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
                       <strong>{testemunha.name}</strong>
                       <span>{NOMES_LIGACAO[testemunha.bond]}</span>
                     </div>
+                    {podeGerir && (
+                      <button
+                        type="button"
+                        className="botao-acao botao-acao-pequeno botao-acao-neutro"
+                        onClick={() => void remover(testemunha.id, testemunha.name)}
+                        aria-label={`Remover testemunha ${testemunha.name}`}
+                      >
+                        <Icone nome="fechar" tamanho={14} />
+                        Remover
+                      </button>
+                    )}
                   </li>
                 ))}
               </ul>
+            )}
+
+            {podeGerir && (
+              <form className="formulario-estado-medida" onSubmit={adicionarNovaTestemunha}>
+                <div className="campo-app">
+                  <label htmlFor="testemunha-nome">Nome da testemunha</label>
+                  <input
+                    id="testemunha-nome"
+                    type="text"
+                    maxLength={100}
+                    value={testemunhaNome}
+                    onChange={(evento) => setTestemunhaNome(evento.target.value)}
+                    placeholder="Ex.: Professora Ana Costa"
+                    disabled={aGuardarInterveniente}
+                  />
+                </div>
+
+                <div className="campo-app">
+                  <label htmlFor="testemunha-ligacao">Ligação à escola</label>
+                  <select
+                    id="testemunha-ligacao"
+                    value={ligacao}
+                    onChange={(evento) =>
+                      setLigacao(evento.target.value as LigacaoTestemunha)
+                    }
+                    disabled={aGuardarInterveniente}
+                  >
+                    {LIGACOES.map((valor) => (
+                      <option key={valor} value={valor}>
+                        {NOMES_LIGACAO[valor]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <button
+                  type="submit"
+                  className="botao-acao botao-acao-pequeno botao-acao-secundario"
+                  disabled={aGuardarInterveniente || !testemunhaNome.trim()}
+                >
+                  <Icone nome="add" tamanho={14} />
+                  Adicionar
+                </button>
+              </form>
             )}
           </section>
 
@@ -311,16 +567,51 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
         <aside className="col-4 pilha" aria-label="Medidas e resumo">
           <section className="cartao" aria-labelledby="medidas-prazos">
             <div className="cartao-cabecalho">
-              <h2 id="medidas-prazos">Medidas disciplinares</h2>
-              <span className="etiqueta-mono">Em breve</span>
+              <div className="linha-com-icone">
+                <h2 id="medidas-prazos">Medidas disciplinares</h2>
+                <span className="contador">{medidas.length}</span>
+              </div>
+              <span className="etiqueta-seccao">Pedagógicas</span>
             </div>
 
-            <div className="estado-vazio compacto">
-              <p>
-                A aplicação de medidas ainda não tem endpoint na API. Este registo fica
-                disponível para consulta.
-              </p>
-            </div>
+            {medidas.length === 0 ? (
+              <div className="estado-vazio compacto">
+                <p>Ainda não foram registadas medidas para os alunos desta ocorrência.</p>
+              </div>
+            ) : (
+              <ul className="lista-medidas">
+                {medidas.map((medida) => (
+                  <li key={medida.id}>
+                    <div className="linha-entre">
+                      <strong>{medida.description}</strong>
+                      <span className={classeChip(NOMES_ESTADO_MEDIDA[medida.state])}>
+                        {NOMES_ESTADO_MEDIDA[medida.state]}
+                      </span>
+                    </div>
+                    <span className="texto-secundario mini">
+                      {medida.incidentStudent.student.name} · registada a{' '}
+                      {formatarData(medida.date)}
+                      {medida.dueDate ? ` · prazo ${formatarData(medida.dueDate)}` : ''}
+                    </span>
+                    {medida.isOverdue && (
+                      <span className="texto-erro mini forte">Prazo ultrapassado.</span>
+                    )}
+                    <a
+                      className="ligacao-acao pequeno"
+                      href={`#/alunos/${encodeURIComponent(medida.incidentStudent.student.id)}`}
+                    >
+                      Gerir na ficha do aluno
+                      <Icone nome="abrir" tamanho={14} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <p className="texto-secundario mini">
+              O estado e o histórico de cada medida são geridos na ficha do aluno, por
+              administradores e coordenadores.
+            </p>
           </section>
 
           <section className="cartao" aria-labelledby="resumo-procedimento">
@@ -348,23 +639,14 @@ export default function OccurrenceDetailPage({ ocorrenciaId }: Props) {
                 <dd className="mono forte">{ocorrencia.witnesses.length}</dd>
               </div>
               <div>
+                <dt>Medidas</dt>
+                <dd className="mono forte">{medidas.length}</dd>
+              </div>
+              <div>
                 <dt>Identificador</dt>
                 <dd className="mono pequeno">{ocorrencia.id}</dd>
               </div>
             </dl>
-
-            <button
-              type="button"
-              className="botao-acao botao-acao-secundario largura-total"
-              onClick={() =>
-                setMensagem(
-                  'A gestão de medidas será ligada quando o módulo existir na API.',
-                )
-              }
-            >
-              <Icone nome="aviso" tamanho={16} />
-              Consultar medidas
-            </button>
           </section>
         </aside>
       </div>

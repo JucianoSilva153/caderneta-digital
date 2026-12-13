@@ -1,5 +1,5 @@
 import { comConsulta, pedidoApi } from './clienteApi.ts';
-import type { Gravidade, Ocorrencia, PapelAluno } from './tipos.ts';
+import type { Gravidade, LigacaoTestemunha, Ocorrencia, PapelAluno, Testemunha } from './tipos.ts';
 
 export type FiltrosOcorrencias = {
   classId?: string;
@@ -47,4 +47,26 @@ export function associarAluno(
     method: 'POST',
     body: { studentId, role },
   });
+}
+
+/** POST /api/incident/:id/witnesses */
+export function adicionarTestemunha(
+  ocorrenciaId: string,
+  dados: { name: string; bond: LigacaoTestemunha },
+): Promise<Testemunha> {
+  return pedidoApi<Testemunha>(
+    `/incident/${encodeURIComponent(ocorrenciaId)}/witnesses`,
+    { method: 'POST', body: dados },
+  );
+}
+
+/** DELETE /api/incident/:id/witnesses/:witnessId */
+export function removerTestemunha(
+  ocorrenciaId: string,
+  witnessId: string,
+): Promise<void> {
+  return pedidoApi<void>(
+    `/incident/${encodeURIComponent(ocorrenciaId)}/witnesses/${encodeURIComponent(witnessId)}`,
+    { method: 'DELETE' },
+  );
 }

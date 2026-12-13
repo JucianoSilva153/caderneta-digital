@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="pt-PT"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Novo aluno — Caderneta Digital</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#614700",
+            "surface-container": "#f0eded",
+            "on-surface": "#1b1c1c",
+            "tertiary-fixed": "#ffdf9d",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#32607f",
+            "on-tertiary-fixed-variant": "#5b4300",
+            "primary-fixed-dim": "#ffb4a3",
+            "secondary": "#356382",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#c9e6ff",
+            "error-container": "#ffdad6",
+            "background": "#fcf9f8",
+            "on-error": "#ffffff",
+            "surface-tint": "#ab3519",
+            "surface-container-high": "#eae7e7",
+            "on-surface-variant": "#58413c",
+            "secondary-fixed-dim": "#9fccef",
+            "on-tertiary-fixed": "#251a00",
+            "on-tertiary-container": "#ffdc95",
+            "outline-variant": "#e0bfb8",
+            "tertiary-fixed-dim": "#f9bd14",
+            "inverse-on-surface": "#f3f0ef",
+            "surface-container-low": "#f6f3f2",
+            "on-error-container": "#93000a",
+            "surface-dim": "#dcd9d9",
+            "tertiary-container": "#7f5e00",
+            "inverse-surface": "#303030",
+            "surface-container-highest": "#e5e2e1",
+            "on-secondary-fixed": "#001e2f",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#ffb4a3",
+            "surface-bright": "#fcf9f8",
+            "on-primary-fixed": "#3d0600",
+            "on-background": "#1b1c1c",
+            "primary": "#912207",
+            "on-secondary-fixed-variant": "#194b69",
+            "primary-fixed": "#ffdad2",
+            "on-primary": "#ffffff",
+            "outline": "#8c716b",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#addafe",
+            "on-primary-container": "#ffd8cf",
+            "surface": "#fcf9f8",
+            "surface-variant": "#e5e2e1",
+            "on-primary-fixed-variant": "#891d03",
+            "primary-container": "#b23a1e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "0.75rem",
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.25rem"
+          },
+          "fontFamily": {
+            "label-caps": ["Manrope"],
+            "body-default": ["Manrope"],
+            "metadata": ["Manrope"],
+            "data-mono-sm": ["Space Mono"],
+            "body-strong": ["Manrope"],
+            "metadata-strong": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "data-mono": ["Space Mono"],
+            "headline-sm": ["Manrope"]
+          },
+          "fontSize": {
+            "label-caps": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "body-default": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "metadata": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "data-mono-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "body-strong": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "metadata-strong": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "data-mono": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-on-surface font-body-default text-body-default antialiased min-h-screen p-6">
+<!-- Shell Principal -->
+<div class="max-w-[1232px] mx-auto bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-[0_24px_60px_rgba(35,35,35,0.08)] flex flex-col min-h-[852px]">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface docked full-width top h-14 border-b-2 border-tertiary-fixed-dim dark:border-tertiary-fixed-dim shrink-0">
+<div class="flex justify-between items-center w-full max-w-[1232px] mx-auto px-6 h-14">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">Caderneta Digital</span>
+<span class="text-outline-variant">|</span>
+<span class="font-metadata text-metadata text-on-surface-variant">Campus Caderneta</span>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-body-strong text-body-strong text-on-surface">Turno da manhã</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-data-mono text-data-mono text-on-surface">30/11/2026</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Corpo do Shell: SideNavBar + Área Operacional -->
+<div class="flex flex-1">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface docked left w-[232px] shrink-0 border-r border-outline-variant dark:border-outline">
+<div class="flex flex-col justify-between h-full w-[232px] py-5 px-3">
+<div class="space-y-6">
+<!-- Cabeçalho institucional da sidebar -->
+<div class="px-3">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">Caderneta Digital</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mt-0.5">Coordenação de turno</div>
+</div>
+<!-- Navegação vertical -->
+<nav aria-label="Navegação principal" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant font-normal hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-default text-body-default">Painel Geral</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant font-normal hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="font-body-default text-body-default">Ocorrências</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-r-lg bg-primary-fixed dark:bg-primary-container text-primary-container dark:text-on-primary-container border-l-4 border-primary-container dark:border-inverse-primary font-semibold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-body-strong text-body-strong">Turmas e Turnos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant font-normal hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-body-default text-body-default">Presenças</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant font-normal hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-body-default text-body-default">Relatórios</span>
+</a>
+</nav>
+</div>
+<!-- Cartão do utilizador no fundo -->
+<div class="pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-surface-container-low transition-colors duration-150 cursor-pointer">
+<div class="w-9 h-9 rounded-full bg-on-surface text-surface-container flex items-center justify-center font-body-strong text-body-strong shrink-0">
+                CT
+              </div>
+<div class="min-w-0">
+<div class="font-body-strong text-body-strong text-on-surface truncate">Coordenação de Turno</div>
+<div class="font-metadata text-metadata text-on-surface-variant truncate">Turno da manhã</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Área Operacional Principal -->
+<main class="flex-1 bg-surface-container-low p-6">
+<!-- Cabeçalho da página -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+<div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">M3 · ALUNOS</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Novo aluno</h1>
+<p class="font-body-default text-body-default text-on-surface-variant mt-1">
+              Registe a identificação do aluno, a turma e o encarregado de educação.
+            </p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="h-11 px-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-strong text-body-strong hover:bg-surface-container transition-colors duration-150" type="button">
+              Cancelar
+            </button>
+<button class="h-11 px-5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-body-strong text-body-strong transition-colors duration-150" form="form-novo-aluno" type="submit">
+              Guardar aluno
+            </button>
+</div>
+</div>
+<!-- Grelha de 2 colunas (2/3 formulário à esquerda, 1/3 resumo lateral à direita) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+<!-- Coluna esquerda (2/3) -->
+<form class="lg:col-span-2 bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden" id="form-novo-aluno">
+<!-- Secção 1: Identificação -->
+<div class="p-6 border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">Identificação</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Nome completo* -->
+<div class="sm:col-span-2">
+<label class="block font-body-strong text-body-strong text-on-surface mb-1.5" for="nome-completo">
+                    Nome completo*
+                  </label>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-lowest border border-outline text-on-surface placeholder:text-on-surface-variant font-body-default text-body-default focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="nome-completo" name="nome_completo" placeholder="Ex.: Ana Costa" required="" type="text"/>
+</div>
+<!-- Número de processo* -->
+<div>
+<label class="block font-body-strong text-body-strong text-on-surface mb-1.5" for="numero-processo">
+                    Número de processo*
+                  </label>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-lowest border border-outline text-on-surface placeholder:text-on-surface-variant font-data-mono text-data-mono focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="numero-processo" maxlength="8" name="numero_processo" placeholder="20260012" required="" type="text"/>
+</div>
+<!-- Data de nascimento* -->
+<div>
+<label class="block font-body-strong text-body-strong text-on-surface mb-1.5" for="data-nascimento">
+                    Data de nascimento*
+                  </label>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-lowest border border-outline text-on-surface placeholder:text-on-surface-variant font-data-mono text-data-mono focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="data-nascimento" name="data_nascimento" placeholder="dd/mm/aaaa" required="" type="text"/>
+</div>
+<!-- Turma* -->
+<div>
+<label class="block font-body-strong text-body-strong text-on-surface mb-1.5" for="turma">
+                    Turma*
+                  </label>
+<select class="w-full h-11 px-3.5 rounded-lg bg-surface-container-lowest border border-outline text-on-surface font-body-default text-body-default focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="turma" name="turma" required="">
+<option selected="" value="10-i1-manha">10.ª I1 · Informática · Manhã</option>
+<option value="11-i1-manha">11.ª I1 · Informática · Manhã</option>
+<option value="1-g1-tarde">1.º Ano G1 · Gestão · Tarde</option>
+</select>
+</div>
+<!-- Turno (só de leitura) -->
+<div>
+<label class="block font-body-strong text-body-strong text-on-surface mb-1.5">
+                    Turno
+                  </label>
+<div class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low border border-outline-variant flex items-center">
+<span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded bg-surface-container text-on-surface font-label-caps text-label-caps" id="turno-chip">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></span>
+<span id="turno-label">Manhã</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Secção 2: Encarregado de educação -->
+<div class="p-6">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">Encarregado de educação</h2>
+<div class="space-y-5" id="encarregados-container">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Nome* -->
+<div class="sm:col-span-2">
+<label class="block font-body-strong text-body-strong text-on-surface mb-1.5" for="enc-nome-1">
+                      Nome*
+                    </label>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-lowest border border-outline text-on-surface font-body-default text-body-default focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="enc-nome-1" name="encarregado_nome[]" required="" type="text"/>
+</div>
+<!-- Telefone* -->
+<div>
+<label class="block font-body-strong text-body-strong text-on-surface mb-1.5" for="enc-telefone-1">
+                      Telefone*
+                    </label>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-lowest border border-outline text-on-surface font-data-mono text-data-mono focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="enc-telefone-1" name="encarregado_telefone[]" required="" type="text"/>
+</div>
+<!-- E-mail (opcional) -->
+<div>
+<label class="block font-body-strong text-body-strong text-on-surface mb-1.5" for="enc-email-1">
+                      E-mail (opcional)
+                    </label>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-lowest border border-outline text-on-surface font-body-default text-body-default focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="enc-email-1" name="encarregado_email[]" type="email"/>
+</div>
+</div>
+</div>
+<div class="mt-5">
+<button class="inline-flex items-center gap-2 h-11 px-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-strong text-body-strong hover:bg-surface-container transition-colors duration-150" id="btn-add-encarregado" type="button">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span>Adicionar outro encarregado</span>
+</button>
+</div>
+</div>
+</form>
+<!-- Coluna direita (1/3) -->
+<aside class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">O que acontece a seguir</h2>
+<ol class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="w-6 h-6 rounded-lg bg-surface-container text-on-surface font-data-mono text-data-mono flex items-center justify-center shrink-0 mt-0.5">1</span>
+<span class="font-body-default text-body-default text-on-surface">O aluno aparece na lista e nos filtros</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-6 h-6 rounded-lg bg-surface-container text-on-surface font-data-mono text-data-mono flex items-center justify-center shrink-0 mt-0.5">2</span>
+<span class="font-body-default text-body-default text-on-surface">Fica disponível para associar a ocorrências</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-6 h-6 rounded-lg bg-surface-container text-on-surface font-data-mono text-data-mono flex items-center justify-center shrink-0 mt-0.5">3</span>
+<span class="font-body-default text-body-default text-on-surface">Pode receber contactos ao encarregado</span>
+</li>
+</ol>
+<div class="mt-5 pt-4 border-t border-outline-variant">
+<p class="font-metadata text-metadata text-on-surface-variant">
+                Os campos com * são obrigatórios.
+              </p>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</div>
+<script>
+    const turmaSelect = document.getElementById('turma');
+    const turnoLabel = document.getElementById('turno-label');
+
+    turmaSelect.addEventListener('change', function () {
+      const selectedText = this.options[this.selectedIndex].text;
+      if (selectedText.includes('Tarde')) {
+        turnoLabel.textContent = 'Tarde';
+      } else {
+        turnoLabel.textContent = 'Manhã';
+      }
+    });
+
+    const btnAddEncarregado = document.getElementById('btn-add-encarregado');
+    const encarregadosContainer = document.getElementById('encarregados-container');
+    let encCount = 1;
+
+    btnAddEncarregado.addEventListener('click', function () {
+      encCount += 1;
+      const block = document.createElement('div');
+      block.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-outline-variant';
+      block.innerHTML = `
+        <div class="sm:col-span-2">
+          <label for="enc-nome-${encCount}" class="block font-body-strong text-body-strong text-on-surface mb-1.5">
+            Nome*
+          </label>
+          <input
+            type="text"
+            id="enc-nome-${encCount}"
+            name="encarregado_nome[]"
+            required
+            class="w-full h-11 px-3.5 rounded-lg bg-surface-container-lowest border border-outline text-on-surface font-body-default text-body-default focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container"
+          >
+        </div>
+        <div>
+          <label for="enc-telefone-${encCount}" class="block font-body-strong text-body-strong text-on-surface mb-1.5">
+            Telefone*
+          </label>
+          <input
+            type="text"
+            id="enc-telefone-${encCount}"
+            name="encarregado_telefone[]"
+            required
+            class="w-full h-11 px-3.5 rounded-lg bg-surface-container-lowest border border-outline text-on-surface font-data-mono text-data-mono focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container"
+          >
+        </div>
+        <div>
+          <label for="enc-email-${encCount}" class="block font-body-strong text-body-strong text-on-surface mb-1.5">
+            E-mail (opcional)
+          </label>
+          <input
+            type="email"
+            id="enc-email-${encCount}"
+            name="encarregado_email[]"
+            class="w-full h-11 px-3.5 rounded-lg bg-surface-container-lowest border border-outline text-on-surface font-body-default text-body-default focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container"
+          >
+        </div>
+      `;
+      encarregadosContainer.appendChild(block);
+    });
+  </script>
+</body></html>

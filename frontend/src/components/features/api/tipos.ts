@@ -89,6 +89,99 @@ export type PaginaTurmas = {
   limit: number;
 };
 
+export type EstadoMedida = 'PENDING' | 'FULFILLED' | 'UNFULFILLED';
+
+export type AuditoriaMedida = {
+  id: string;
+  previousState: EstadoMedida | null;
+  newState: EstadoMedida;
+  reason: string | null;
+  changedAt: string;
+  actor: {
+    id: string;
+    name: string;
+  };
+};
+
+export type Medida = {
+  id: string;
+  description: string;
+  observation: string | null;
+  state: EstadoMedida;
+  date: string;
+  dueDate: string | null;
+  dateOfFulfillment: string | null;
+  isOverdue: boolean;
+  user: {
+    id: string;
+    name: string;
+  };
+  incidentStudent: {
+    student: {
+      id: string;
+      name: string;
+      processNumber: string;
+    };
+    incident: {
+      id: string;
+      description: string;
+      date: string;
+      local: string;
+    };
+    classAtIncident: {
+      id: string;
+      name: string;
+    };
+  };
+  measureAudits: AuditoriaMedida[];
+};
+
+export type PaginaMedidas = {
+  data: Medida[];
+  total: number;
+  page: number;
+  limit: number;
+};
+
+export type Curso = {
+  id: string;
+  name: string;
+};
+
+export type Grau = {
+  id: string;
+  name: string;
+  course: {
+    id: string;
+    name: string;
+  };
+};
+
+export type Turno = {
+  id: string;
+  name: string;
+};
+
+export type PaginaCatalogo<T> = {
+  data: T[];
+  total: number;
+  page: number;
+  limit: number;
+};
+
+export type DadosNovoAluno = {
+  name: string;
+  processNumber: string;
+  birthDate: string;
+  classId: string;
+  parents?: {
+    name: string;
+    phone: string;
+    relationship: string;
+    email?: string;
+  }[];
+};
+
 export const NOMES_GRAVIDADE: Record<Gravidade, string> = {
   LOW: 'Leve',
   MEDIUM: 'Média',
@@ -112,6 +205,12 @@ export const NOMES_LIGACAO: Record<LigacaoTestemunha, string> = {
   TEACHER: 'Professor',
   STUDENT: 'Aluno',
   OTHER: 'Outro',
+};
+
+export const NOMES_ESTADO_MEDIDA: Record<EstadoMedida, string> = {
+  PENDING: 'Por cumprir',
+  FULFILLED: 'Cumprida',
+  UNFULFILLED: 'Não cumprida',
 };
 
 /** Iniciais para avatares (ex.: "Ana Costa" → "AC"). */

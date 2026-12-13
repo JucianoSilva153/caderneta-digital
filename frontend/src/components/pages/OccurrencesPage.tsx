@@ -11,7 +11,11 @@ import {
   type Ocorrencia,
   type Turma,
 } from '../features/api/tipos.ts';
-import { ErroApi } from '../features/auth/authApi.ts';
+import { ErroApi, type TipoUtilizador } from '../features/auth/authApi.ts';
+
+type Props = {
+  perfil: TipoUtilizador;
+};
 
 type Periodo = 'hoje' | '7' | '30';
 
@@ -48,7 +52,7 @@ function resumir(texto: string, limite = 90): string {
   return texto.length > limite ? `${texto.slice(0, limite).trimEnd()}…` : texto;
 }
 
-export default function OccurrencesPage() {
+export default function OccurrencesPage({ perfil }: Props) {
   const [periodo, setPeriodo] = useState<Periodo>('7');
   const [turma, setTurma] = useState('');
   const [estado, setEstado] = useState('');
@@ -57,6 +61,7 @@ export default function OccurrencesPage() {
   const [turmas, setTurmas] = useState<Turma[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const [restrito, setRestrito] = useState(false);
 
   useEffect(() => {
     let ativo = true;
@@ -64,26 +69,38 @@ export default function OccurrencesPage() {
     async function carregar() {
       setCarregando(true);
       setErro(null);
+      setRestrito(false);
 
-      try {
-        const [listaOcorrencias, listaTurmas] = await Promise.all([
-          listarOcorrencias(),
-          listarTurmas(),
-        ]);
+      const [ocorrenciasOuErro, turmasOuErro] = await Promise.allSettled([
+        listarOcorrencias(),
+        // A listagem de turmas também está reservada a ADMIN/COORDINATOR; o
+        // perfil EMPLOYEE nem chega a mostrar os filtros.
+        perfil === 'EMPLOYEE' ? Promise.resolve(null) : listarTurmas(),
+      ]);
 
-        if (!ativo) return;
-        setOcorrencias(listaOcorrencias);
-        setTurmas(listaTurmas.data);
-      } catch (falha) {
-        if (!ativo) return;
-        setErro(
-          falha instanceof ErroApi
-            ? falha.message
-            : 'Não foi possível carregar as ocorrências.',
-        );
-      } finally {
-        if (ativo) setCarregando(false);
+      if (!ativo) return;
+
+      if (turmasOuErro.status === 'fulfilled' && turmasOuErro.value) {
+        setTurmas(turmasOuErro.value.data);
       }
+
+      if (ocorrenciasOuErro.status === 'rejected') {
+        const falha = ocorrenciasOuErro.reason;
+
+        if (falha instanceof ErroApi && falha.estado === 403) {
+          setRestrito(true);
+        } else {
+          setErro(
+            falha instanceof ErroApi
+              ? falha.message
+              : 'Não foi possível carregar as ocorrências.',
+          );
+        }
+      } else {
+        setOcorrencias(ocorrenciasOuErro.value);
+      }
+
+      setCarregando(false);
     }
 
     void carregar();
@@ -91,7 +108,7 @@ export default function OccurrencesPage() {
     return () => {
       ativo = false;
     };
-  }, []);
+  }, [perfil]);
 
   const nomesTurmas = useMemo(() => {
     const mapa = new Map<string, string>();
@@ -148,7 +165,8 @@ export default function OccurrencesPage() {
       titulo="Ocorrências"
       subtitulo="Acompanhe as ocorrências registadas no turno, com os dados gravados na base de dados da escola."
       acoes={
-        <div className="acoes-cabecalho">
+        restrito ? undefined : (
+          <div className="acoes-cabecalho">
           <div className="segmentado" role="group" aria-label="Período">
             {(
               [
@@ -175,9 +193,28 @@ export default function OccurrencesPage() {
             <Icone nome="add" tamanho={18} />
             Nova ocorrência
           </a>
-        </div>
+          </div>
+        )
       }
     >
+      {restrito && (
+        <section className="cartao estado-vazio" aria-live="polite">
+          <Icone nome="aviso" tamanho={34} />
+          <h2>Consulta de ocorrências restrita</h2>
+          <p>
+            A listagem e a abertura de ocorrências estão reservadas a administradores e
+            coordenadores. O seu perfil continua a poder registar ocorrências e consultar alunos e
+            relatórios.
+          </p>
+          <a className="botao-acao botao-acao-primario" href="#/ocorrencias/nova">
+            <Icone nome="add" tamanho={18} />
+            Registar ocorrência
+          </a>
+        </section>
+      )}
+
+      {!restrito && (
+        <>
       <div className="filtros" role="group" aria-label="Filtros de ocorrências">
         <div className="filtro-campo">
           <label htmlFor="filtro-turma">Turma</label>
@@ -370,6 +407,8 @@ export default function OccurrencesPage() {
           </section>
         </aside>
       </div>
+        </>
+      )}
     </PageContainer>
   );
 }
