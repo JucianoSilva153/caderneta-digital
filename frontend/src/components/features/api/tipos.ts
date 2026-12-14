@@ -17,6 +17,11 @@ export type AlunoNaOcorrencia = {
     name: string;
     processNumber: string;
   };
+  /** Turma no momento da ocorrência; não muda se o aluno mudar de turma. */
+  classAtIncident: {
+    id: string;
+    name: string;
+  };
 };
 
 export type Testemunha = {

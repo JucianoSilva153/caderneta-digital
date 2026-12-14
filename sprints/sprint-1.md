@@ -102,12 +102,12 @@ número de violações.
 
 | Membro | Contribuição | Revisão feita |
 |---|---|---|
-| Juciano | _(link do PR)_ — atividades 1, 4, 9 e consolidação do `processo.md` | _(link do PR revisto)_ |
-| Yuri | _(link do PR)_ — atividades 2, 3, 8 | _(link do PR revisto)_ |
-| Pimba | _(link do PR)_ — atividades 5, 6, 7 | _(link do PR revisto)_ |
+| Juciano | [#6](https://github.com/JucianoSilva153/caderneta-digital/pull/6) e [#7](https://github.com/JucianoSilva153/caderneta-digital/pull/7) — regras de revisão; atividades 1, 4, 9 e consolidação do `processo.md` | [#2](https://github.com/JucianoSilva153/caderneta-digital/pull/2) |
+| Yuri | [#1](https://github.com/JucianoSilva153/caderneta-digital/pull/1) — atividades 2, 3, 8 | [#6](https://github.com/JucianoSilva153/caderneta-digital/pull/6) |
+| Pimba | [#2](https://github.com/JucianoSilva153/caderneta-digital/pull/2) — atividades 5, 6, 7 | [#1](https://github.com/JucianoSilva153/caderneta-digital/pull/1) |
 | Mayele | **Ausente** — sem contribuição nesta sprint | — |
 
-> Preencher os links depois de abrir os PRs. A revisão cruzada é obrigatória: cada PR tem de
+> Links preenchidos a 14/12/2026 a partir do GitHub. A revisão cruzada é obrigatória: cada PR tem de
 > ter um `Approve` de outro membro antes do _merge_.
 
 ## Medidas de fluxo (Sprint 1)

@@ -10,7 +10,8 @@ export type Pagina =
   | 'ficha-aluno'
   | 'turmas'
   | 'relatorios'
-  | 'gestao-escolar';
+  | 'gestao-escolar'
+  | 'utilizadores';
 
 export type Rota = {
   pagina: Pagina;
@@ -61,6 +62,8 @@ function lerRota(): Rota {
   if (seccao === 'turmas') return { pagina: 'turmas', parametros };
   if (seccao === 'relatorios') return { pagina: 'relatorios', parametros };
   if (seccao === 'gestao-escolar') return { pagina: 'gestao-escolar', parametros };
+
+  if (seccao === 'utilizadores') return { pagina: 'utilizadores', parametros };
 
   return { pagina: 'ocorrencias', parametros };
 }

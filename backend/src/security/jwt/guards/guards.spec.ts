@@ -8,6 +8,7 @@ import { Reflector } from '@nestjs/core';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { UserType } from '../../../../generated/prisma/enums.js';
 import { AuthTokenPayload } from './auth-token-payload.js';
+import type { PrismaService } from '../../../prisma/prisma.service.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
 import { RolesGuard } from './roles.guard.js';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator.js';
@@ -37,7 +38,18 @@ describe('security authorization guards', () => {
   let jwtService: { verifyAsync: ReturnType<typeof vi.fn> };
   let reflector: { getAllAndOverride: ReturnType<typeof vi.fn> };
 
+  let prisma: { user: { findUnique: ReturnType<typeof vi.fn> } };
+
   beforeEach(() => {
+    prisma = {
+      user: {
+        findUnique: vi.fn().mockResolvedValue({
+          email: 'user@example.com',
+          userType: UserType.ADMIN,
+          active: true,
+        }),
+      },
+    };
     jwtService = { verifyAsync: vi.fn() };
     reflector = { getAllAndOverride: vi.fn() };
   });
@@ -47,6 +59,7 @@ describe('security authorization guards', () => {
       const guard = new JwtAuthGuard(
         jwtService as unknown as JwtService,
         reflector as unknown as Reflector,
+        prisma as unknown as PrismaService,
       );
 
       await expect(
@@ -59,6 +72,7 @@ describe('security authorization guards', () => {
       const guard = new JwtAuthGuard(
         jwtService as unknown as JwtService,
         reflector as unknown as Reflector,
+        prisma as unknown as PrismaService,
       );
 
       const result = await guard.canActivate(
@@ -82,10 +96,63 @@ describe('security authorization guards', () => {
       const guard = new JwtAuthGuard(
         jwtService as unknown as JwtService,
         reflector as unknown as Reflector,
+        prisma as unknown as PrismaService,
       );
 
       await expect(guard.canActivate(makeContext(request))).resolves.toBe(true);
       expect(request).toHaveProperty('user', payload);
+    });
+
+    describe('estado atual da conta (RN-07)', () => {
+      const request = () => ({
+        headers: { authorization: 'Bearer valid-token' },
+      });
+
+      beforeEach(() => {
+        jwtService.verifyAsync.mockResolvedValue({
+          sub: 'user-id',
+          id: 'user-id',
+          email: 'user@example.com',
+          userType: UserType.ADMIN,
+          exp: Math.floor(Date.now() / 1000) + 60,
+        });
+      });
+
+      it.each([
+        ['desativada', { email: 'a@b.ao', userType: 'ADMIN', active: false }],
+        ['inexistente', null],
+      ])('rejects a valid token of an account %s', async (_, account) => {
+        prisma.user.findUnique.mockResolvedValue(account);
+        const guard = new JwtAuthGuard(
+          jwtService as unknown as JwtService,
+          reflector as unknown as Reflector,
+          prisma as unknown as PrismaService,
+        );
+        const req = request();
+
+        await expect(
+          guard.canActivate(makeContext(req)),
+        ).rejects.toBeInstanceOf(UnauthorizedException);
+        expect(req).not.toHaveProperty('user');
+      });
+
+      it('uses the current profile instead of the one in the token', async () => {
+        prisma.user.findUnique.mockResolvedValue({
+          email: 'user@example.com',
+          userType: UserType.EMPLOYEE,
+          active: true,
+        });
+        const guard = new JwtAuthGuard(
+          jwtService as unknown as JwtService,
+          reflector as unknown as Reflector,
+          prisma as unknown as PrismaService,
+        );
+        const req = request();
+
+        await guard.canActivate(makeContext(req));
+
+        expect(req).toHaveProperty('user.userType', UserType.EMPLOYEE);
+      });
     });
 
     it('rejects expired token', async () => {
@@ -101,6 +168,7 @@ describe('security authorization guards', () => {
       const guard = new JwtAuthGuard(
         jwtService as unknown as JwtService,
         reflector as unknown as Reflector,
+        prisma as unknown as PrismaService,
       );
 
       await expect(
@@ -114,6 +182,7 @@ describe('security authorization guards', () => {
       const guard = new JwtAuthGuard(
         jwtService as unknown as JwtService,
         reflector as unknown as Reflector,
+        prisma as unknown as PrismaService,
       );
 
       await expect(

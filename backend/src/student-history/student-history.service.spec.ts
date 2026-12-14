@@ -6,7 +6,6 @@ import { NotFoundException } from '@nestjs/common';
 
 describe('StudentHistoryService', () => {
   let service: StudentHistoryService;
-  let prisma: PrismaService;
 
   const mockPrisma = {
     student: {
@@ -37,7 +36,6 @@ describe('StudentHistoryService', () => {
     }).compile();
 
     service = module.get<StudentHistoryService>(StudentHistoryService);
-    prisma = module.get<PrismaService>(PrismaService);
   });
 
   it('should be defined', () => {

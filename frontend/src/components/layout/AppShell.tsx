@@ -10,7 +10,7 @@ type Props = {
   children: ReactNode;
 };
 
-type Seccao = 'ocorrencias' | 'alunos' | 'turmas' | 'relatorios' | 'gestao';
+type Seccao = 'ocorrencias' | 'alunos' | 'turmas' | 'relatorios' | 'gestao' | 'utilizadores';
 
 type ItemNavegacao = {
   seccao: Seccao;
@@ -44,15 +44,18 @@ const NAVEGACAO: ItemNavegacao[] = [
     icone: 'gestao',
     grupo: 'gestao',
   },
+  {
+    seccao: 'utilizadores',
+    rotulo: 'Utilizadores',
+    href: '#/utilizadores',
+    icone: 'pessoa',
+    grupo: 'gestao',
+  },
 ];
 
-/**
- * Cada perfil só vê as secções a que a API dá acesso direto. A exceção é
- * «Ocorrências» para o perfil EMPLOYEE: a página mostra um aviso porque a
- * listagem está reservada a ADMIN/COORDINATOR (ver `OccurrencesPage`).
- */
+/** Cada perfil só vê as secções a que a API dá acesso. */
 const SECOES_POR_PERFIL: Record<TipoUtilizador, Seccao[]> = {
-  ADMIN: ['ocorrencias', 'alunos', 'turmas', 'relatorios', 'gestao'],
+  ADMIN: ['ocorrencias', 'alunos', 'turmas', 'relatorios', 'gestao', 'utilizadores'],
   COORDINATOR: ['ocorrencias', 'alunos', 'turmas', 'relatorios'],
   EMPLOYEE: ['ocorrencias', 'alunos', 'relatorios'],
 };

@@ -12,6 +12,7 @@ import AlunoFormPage from './pages/AlunoFormPage.tsx';
 import ClassesPage from './pages/ClassesPage.tsx';
 import ReportsPage from './pages/ReportsPage.tsx';
 import GestaoEscolarPage from './pages/GestaoEscolarPage.tsx';
+import UtilizadoresPage from './pages/UtilizadoresPage.tsx';
 import type { TipoUtilizador } from './features/auth/authApi.ts';
 
 /** Secções permitidas por perfil, em linha com os decorators do backend. */
@@ -27,6 +28,7 @@ const SECOES_POR_PERFIL: Record<TipoUtilizador, Pagina[]> = {
     'turmas',
     'relatorios',
     'gestao-escolar',
+    'utilizadores',
   ],
   COORDINATOR: [
     'ocorrencias',
@@ -110,6 +112,8 @@ export default function App() {
         return <ReportsPage />;
       case 'gestao-escolar':
         return <GestaoEscolarPage perfil={perfil} />;
+      case 'utilizadores':
+        return <UtilizadoresPage utilizadorAtualId={sessao.utilizador.id} />;
       case 'ocorrencias':
       default:
         return <OccurrencesPage perfil={perfil} />;

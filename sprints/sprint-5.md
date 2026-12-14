@@ -124,6 +124,10 @@ a gestão de utilizadores. O resto do produto mínimo está entregue.
 | Juciano | Revisão do M3/M4, RN-02, anulação, migrações, manual, relatório e integração | Revisão do #47 e do #66 |
 | Yuri | Registos da S4/S5, diagrama de casos de uso | Merge do #68 |
 
+> **Correção de 14/12/2026.** Segundo o GitHub, as revisões formais da S5 foram: Yuri no
+> [#61](https://github.com/JucianoSilva153/caderneta-digital/pull/61), Pimba no [#65](https://github.com/JucianoSilva153/caderneta-digital/pull/65) (9 comentários) e Mayele no [#71](https://github.com/JucianoSilva153/caderneta-digital/pull/71) (aprovado). As revisões do
+> Juciano referidas na tabela não têm registo formal no GitHub.
+
 **Nota honesta.** Há contribuição dos quatro, mas a revisão cruzada formal continua fraca e os
 PRs #62, #64 e #66 foram auto-mergeados.
 
@@ -145,6 +149,20 @@ PRs #62, #64 e #66 foram auto-mergeados.
 4. **Lint:** 2 warnings em `student-history`.
 5. **`seed:demo`** não é idempotente com cursos de mesmo nome e `id` diferente.
 6. **Quadro desatualizado:** `Iteration` por atribuir.
+
+## Adenda — trabalho após o fecho (14/12/2026)
+
+O registo acima descreve o estado a 13/12; só lhe foi acrescentada a nota de correção das revisões.
+Depois do fecho:
+
+- **RF-03 concluído:** `PATCH /api/users/:id` e ecrã **Utilizadores** (criar, editar, desativar e
+  reativar contas).
+- **RN-07 cumprida:** desativar uma conta termina a sessão de imediato.
+- **Correção ao registo:** a criação e edição de turmas (RF-07) já existia no ecrã **Turmas**; foi
+  indicada como em falta por engano.
+- **Defeitos corrigidos e capturas do manual:** ver
+  [relatório de testes](../docs/relatorio-testes.md), secção 9.
+- **Testes:** 227 unitários e 17 e2e; lint sem avisos.
 
 ## Fecho
 
