@@ -1,0 +1,24 @@
+# Acrescentar a /etc/caddy/Caddyfile, depois do primeiro deploy saudável.
+labs.devjucs.com {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	redir /02-caderneta /02-caderneta/ permanent
+	handle_path /02-caderneta/* {
+		reverse_proxy 127.0.0.1:5105
+	}
+
+	handle {
+		redir https://devjucs.com/projetos
+	}
+
+	log {
+		output file /var/log/caddy/access.log
+		format json
+	}
+}

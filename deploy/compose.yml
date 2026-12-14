@@ -1,0 +1,52 @@
+# Copiar para /opt/apps/caderneta-digital/compose.yml na VPS. IMAGE é definida pelo vps-deploy.
+services:
+  app:
+    image: ${IMAGE}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "postgresql://caderneta:${DB_PASSWORD:?}@db:5432/caderneta?schema=public"
+      JWT_SECRET: ${JWT_SECRET:?}
+      FRONTEND_URL: https://labs.devjucs.com
+      SEED_MANAGER_EMAIL: ${ADMIN_EMAIL:?}
+      SEED_MANAGER_PASSWORD: ${ADMIN_PASSWORD:?}
+    ports:
+      - "127.0.0.1:5105:8080"
+    networks:
+      - default
+      - interna
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: caderneta
+      POSTGRES_USER: caderneta
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+    # Sem "ports": só a app chega à base de dados, numa rede sem saída para a internet.
+    networks:
+      - interna
+    volumes:
+      - ./db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U caderneta -d caderneta"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+
+networks:
+  interna:
+    internal: true
