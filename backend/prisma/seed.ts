@@ -5,7 +5,7 @@ import { PasswordService } from '../src/security/password/password.service.js';
 
 async function main() {
   const url = process.env.DATABASE_URL;
-  const email = process.env.SEED_MANAGER_EMAIL;
+  const email = process.env.SEED_MANAGER_EMAIL?.trim().toLowerCase();
   const password = process.env.SEED_MANAGER_PASSWORD;
 
   if (!url || !email || !password) {
@@ -20,12 +20,21 @@ async function main() {
   const passwordService = new PasswordService();
 
   try {
+    // Só cria o primeiro administrador. Se já houver algum, não lhe toca: senão, cada
+    // arranque reativava a conta ou criava outra com a palavra-passe inicial.
+    const admins = await prisma.user.count({
+      where: { userType: UserType.ADMIN },
+    });
+
+    if (admins > 0) {
+      console.log('Seed ignorado: já existe um administrador.');
+      return;
+    }
+
     const passwordHash = await passwordService.hash(password);
 
-    const user = await prisma.user.upsert({
-      where: { email },
-      update: { userType: UserType.ADMIN, active: true },
-      create: {
+    const user = await prisma.user.create({
+      data: {
         email,
         name: 'Administrador',
         passwordHash,

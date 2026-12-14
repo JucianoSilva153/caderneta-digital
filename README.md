@@ -81,7 +81,7 @@ npm run start:dev
 ```
 
 O `npm run seed` lê `SEED_MANAGER_EMAIL` e `SEED_MANAGER_PASSWORD` do `.env` e pode
-ser executado mais de uma vez (não duplica a conta). O `npm run seed:demo` é idempotente e
+ser executado mais de uma vez: se já existir um administrador, não altera nada. O `npm run seed:demo` é idempotente e
 cria as contas `admin.demo@caderneta.test`, `coordenador.demo@caderneta.test` e
 `funcionario.demo@caderneta.test`, todas com a palavra-passe `demo12345`.
 
@@ -110,6 +110,18 @@ Depois de entrar, a aplicação abre em **Ocorrências** e navega por `#/ocorren
 `#/alunos`, `#/turmas`, `#/relatorios`, `#/gestao-escolar` e `#/utilizadores` (as duas últimas apenas ADMIN), com detalhe de
 ocorrência, ficha do aluno e criação/edição de alunos. Os menus variam por perfil e todas as
 páginas lêem e escrevem na API (`features/api/`); já não há dados fictícios.
+
+### Publicação
+
+Cada integração na `main` corre os testes, cria a imagem Docker e atualiza o servidor, através do
+[ci-workflows](https://github.com/JucianoSilva153/ci-workflows). Se a versão nova não responder, o
+servidor volta à anterior. Os modelos de configuração estão em [`deploy/`](deploy/).
+
+- Um só contentor serve a API e o site, em `/02-caderneta/`.
+- As migrações correm no arranque. O alvo `test` do `Dockerfile` falha se não coincidirem com o
+  `schema.prisma`: depois de o alterar, criar a migração com `npx prisma migrate dev`.
+- Numa base vazia, só é criada a conta de administrador. Não correr `seed:demo` no servidor: a
+  palavra-passe dessas contas é pública.
 
 ### API
 

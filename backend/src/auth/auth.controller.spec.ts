@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { JwtAuthGuard } from '../security/jwt/guards/jwt-auth.guard.js';
+import { LoginThrottlerGuard } from '../security/throttler/login-throttler.guard.js';
 
 const authServiceMock = {
   login: vi.fn(),
@@ -18,6 +19,8 @@ describe('AuthController', () => {
       controllers: [AuthController],
       providers: [{ provide: AuthService, useValue: authServiceMock }],
     })
+      .overrideGuard(LoginThrottlerGuard)
+      .useValue({ canActivate: vi.fn(() => true) })
       .overrideGuard(JwtAuthGuard)
       .useValue({ canActivate: vi.fn(() => true) });
     const module: TestingModule = await testingModule.compile();
