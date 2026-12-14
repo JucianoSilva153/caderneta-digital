@@ -1,7 +1,7 @@
 # Caderneta Digital do Coordenador de Turno
 
 Projeto integrador da disciplina de **Engenharia de Software I** — ISPTEC, 2026/2027.
-Turma **M3** · Grupo **GXX**.
+Turma **M3** · Grupo **10**.
 
 Aplicação web responsiva que centraliza a informação de que um coordenador de turno de
 uma instituição de ensino médio técnico-profissional precisa: alunos, turmas,

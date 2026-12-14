@@ -3,7 +3,7 @@
 Acordo de trabalho da equipa, construído na Parte I do laboratório e seguido em todas as
 sprints. Última atualização: 27/11/2026 (Sprint 1).
 
-**Turma:** M3 · **Grupo:** GXX · **Repositório:** (preencher) · **Quadro:** (preencher)
+**Turma:** M3 · **Grupo:** 10 · **Repositório:** (preencher) · **Quadro:** (preencher)
 
 ---
 
