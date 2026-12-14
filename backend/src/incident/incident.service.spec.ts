@@ -251,6 +251,7 @@ describe('IncidentService', () => {
         student: {
           select: { id: true, name: true, processNumber: true },
         },
+        classAtIncident: { select: { id: true, name: true } },
       },
     });
   });

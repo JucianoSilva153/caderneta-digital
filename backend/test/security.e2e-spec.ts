@@ -236,6 +236,83 @@ describe('Security E2E (JWT + Perfis)', () => {
     });
   });
 
+  describe('Gestão de contas (RF-03, RN-07)', () => {
+    const managedEmail = `gerido-${runId}@test.com`;
+    const password = 'senha123456';
+    let managedId: string;
+    let managedToken: string;
+
+    const login = () =>
+      request(app.getHttpServer())
+        .post('/api/auth/login')
+        .send({ email: managedEmail, password });
+
+    const patch = (token: string, body: object, id = managedId) =>
+      request(app.getHttpServer())
+        .patch(`/api/users/${id}`)
+        .set('Authorization', `Bearer ${token}`)
+        .send(body);
+
+    beforeAll(async () => {
+      createdEmails.push(managedEmail);
+      const created = await request(app.getHttpServer())
+        .post('/api/users')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          name: 'Conta Gerida',
+          email: managedEmail,
+          password,
+          userType: UserType.COORDINATOR,
+        })
+        .expect(201);
+      managedId = created.body.id;
+      managedToken = (await login().expect(200)).body.accessToken;
+    });
+
+    it('só o ADMIN edita contas', async () => {
+      await patch(coordinatorToken, { name: 'X' }).expect(403);
+      await patch(employeeToken, { name: 'X' }).expect(403);
+    });
+
+    it('uma mudança de perfil tem efeito na sessão já aberta', async () => {
+      const listar = () =>
+        request(app.getHttpServer())
+          .get('/api/users')
+          .set('Authorization', `Bearer ${managedToken}`);
+
+      await listar().expect(200);
+      await patch(adminToken, { userType: UserType.EMPLOYEE }).expect(200);
+      await listar().expect(403);
+    });
+
+    it('desativar termina a sessão e impede o login; reativar repõe', async () => {
+      const res = await patch(adminToken, { active: false }).expect(200);
+      expect(res.body.active).toBe(false);
+      expect(res.body).not.toHaveProperty('passwordHash');
+
+      await request(app.getHttpServer())
+        .get('/api/auth/profile')
+        .set('Authorization', `Bearer ${managedToken}`)
+        .expect(401);
+      await login().expect(401);
+
+      await patch(adminToken, { active: true }).expect(200);
+      await login().expect(200);
+    });
+
+    it('o ADMIN não se pode desativar a si próprio', async () => {
+      const admin = await prisma.user.findUniqueOrThrow({
+        where: { email: adminEmail },
+      });
+
+      await patch(adminToken, { active: false }, admin.id).expect(400);
+    });
+
+    it('recusa um e-mail já usado (409)', async () => {
+      await patch(adminToken, { email: coordinatorEmail }).expect(409);
+    });
+  });
+
   describe('Perfil do utilizador autenticado', () => {
     it('deve retornar perfil do utilizador autenticado', async () => {
       const res = await request(app.getHttpServer())

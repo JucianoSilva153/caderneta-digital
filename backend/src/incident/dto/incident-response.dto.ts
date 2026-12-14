@@ -15,6 +15,11 @@ export interface IncidentStudentResponseDto {
     name: string;
     processNumber: string;
   };
+  /** Turma no momento da ocorrência. */
+  classAtIncident: {
+    id: string;
+    name: string;
+  };
 }
 
 export interface WitnessResponseDto {

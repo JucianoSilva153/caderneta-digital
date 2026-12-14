@@ -128,6 +128,15 @@ pior resultado em entregas. O plano não substitui trabalho feito.
 O Pimba não tem contribuição nem revisão nesta sprint. Os dois critérios continuam em falta
 para o Pimba e a revisão continua concentrada no Juciano — fica registado, não corrigido.
 
+> **Correção de 14/12/2026.** A tabela e o parágrafo acima não coincidem com o GitHub, que mostra:
+>
+> - **Pimba:** quatro commits a 09/12 (`44c7407`, `97b52e0`, `f27d756`, `04b0c17`) com os módulos
+>   de turnos e de turmas, e revisão do [#41](https://github.com/JucianoSilva153/caderneta-digital/pull/41) a 07/12 (2 comentários).
+> - **Yuri:** revisões do [#40](https://github.com/JucianoSilva153/caderneta-digital/pull/40) (aprovado) e do [#41](https://github.com/JucianoSilva153/caderneta-digital/pull/41) a 07/12.
+> - Fica em falta nesta sprint apenas a revisão do Mayele.
+>
+> Nas medidas abaixo, a idade de #45–#48 no fecho era de 2 dias (criadas a 07/12), e não de 6.
+
 ## Medidas de fluxo (S4)
 
 | Medida | Valor | Nota |

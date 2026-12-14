@@ -10,13 +10,17 @@ import { UserType } from '../../../generated/prisma/enums.js';
 
 export class CreateUserDto {
   @IsString()
-  @IsNotEmpty()
+  @IsNotEmpty({ message: 'Indique o nome do utilizador.' })
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   name: string;
 
-  @IsString()
-  @IsNotEmpty()
-  @IsEmail()
-  @Transform(({ value }) => value.toLowerCase().trim())
+  @IsEmail(
+    {},
+    { message: 'Indique um e-mail válido, por exemplo nome@escola.ao.' },
+  )
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.trim().toLowerCase() : value,
+  )
   email: string;
 
   @IsString()
@@ -25,7 +29,8 @@ export class CreateUserDto {
   })
   password: string;
 
-  @IsString()
-  @IsEnum(UserType)
+  @IsEnum(UserType, {
+    message: 'Escolha um perfil: administrador, coordenador ou funcionário.',
+  })
   userType: UserType;
 }

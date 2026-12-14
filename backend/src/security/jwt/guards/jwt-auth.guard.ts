@@ -9,12 +9,15 @@ import type { Request } from 'express';
 import { UserType } from '../../../../generated/prisma/enums.js';
 import type { AuthTokenPayload } from './auth-token-payload.js';
 import { Reflector } from '@nestjs/core';
+import { PrismaService } from '../../../prisma/prisma.service.js';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator.js';
 
 type AuthenticatedRequest = Request & { user?: AuthTokenPayload };
 
 /**
  * Guard que valida o JWT em todas as rotas protegidas.
+ * A conta é relida em cada pedido: desativá-la termina a sessão (RN-07) e uma
+ * mudança de perfil tem efeito imediato, sem esperar que o token expire.
  * Rotas marcadas com @Public() são ignoradas.
  */
 @Injectable()
@@ -22,6 +25,7 @@ export class JwtAuthGuard implements CanActivate {
   constructor(
     private readonly jwtService: JwtService,
     private readonly reflector: Reflector,
+    private readonly prisma: PrismaService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -68,7 +72,20 @@ export class JwtAuthGuard implements CanActivate {
       );
     }
 
-    request.user = payload;
+    const account = await this.prisma.user.findUnique({
+      where: { id: payload.sub },
+      select: { email: true, userType: true, active: true },
+    });
+
+    if (!account?.active) {
+      throw new UnauthorizedException('A conta não existe ou está desativada.');
+    }
+
+    request.user = {
+      ...payload,
+      email: account.email,
+      userType: account.userType,
+    };
     return true;
   }
 }

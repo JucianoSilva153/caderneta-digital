@@ -533,7 +533,7 @@ export default function StudentRecordPage({ alunoId, perfil }: Props) {
 
             <div className="filtro-campo">
               <label htmlFor="historico-de">Período</label>
-              <div className="linha-entre">
+              <div className="linha-entre filtro-datas">
                 <input
                   id="historico-de"
                   type="date"

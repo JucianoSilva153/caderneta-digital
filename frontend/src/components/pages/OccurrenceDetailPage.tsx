@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import PageContainer from '../layout/PageContainer.tsx';
 import Icone from '../ui/Icone.tsx';
 import { classeChip } from '../ui/estado.ts';
@@ -15,7 +15,6 @@ import {
   criarMedida,
   listarMedidas,
 } from '../features/api/medidasApi.ts';
-import { listarTurmas } from '../features/api/turmasApi.ts';
 import {
   NOMES_ESTADO,
   NOMES_GRAVIDADE,
@@ -29,7 +28,6 @@ import {
   type Medida,
   type Ocorrencia,
   type PapelAluno,
-  type Turma,
 } from '../features/api/tipos.ts';
 import { ErroApi, type TipoUtilizador } from '../features/auth/authApi.ts';
 
@@ -49,7 +47,6 @@ function formatarDataHora(dataIso: string): string {
 
 export default function OccurrenceDetailPage({ ocorrenciaId, perfil }: Props) {
   const [ocorrencia, setOcorrencia] = useState<Ocorrencia | null>(null);
-  const [turmas, setTurmas] = useState<Turma[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
   const [mensagem, setMensagem] = useState<string | null>(null);
@@ -89,14 +86,10 @@ export default function OccurrenceDetailPage({ ocorrenciaId, perfil }: Props) {
       setErro(null);
 
       try {
-        const [dados, listaTurmas] = await Promise.all([
-          obterOcorrencia(ocorrenciaId),
-          listarTurmas(),
-        ]);
+        const dados = await obterOcorrencia(ocorrenciaId);
 
         if (!ativo) return;
         setOcorrencia(dados);
-        setTurmas(listaTurmas.data);
         setMedidaAlunoId(dados.incidentStudents[0]?.studentId ?? '');
 
         const respostaMedidas = await listarMedidas({
@@ -143,12 +136,6 @@ export default function OccurrenceDetailPage({ ocorrenciaId, perfil }: Props) {
       ativo = false;
     };
   }, [ocorrenciaId]);
-
-  const nomesTurmas = useMemo(() => {
-    const mapa = new Map<string, string>();
-    turmas.forEach((item) => mapa.set(item.id, item.name));
-    return mapa;
-  }, [turmas]);
 
   const podeAnular =
     !ocorrencia?.canceled && (perfil === 'ADMIN' || perfil === 'COORDINATOR');
@@ -484,7 +471,7 @@ export default function OccurrenceDetailPage({ ocorrenciaId, perfil }: Props) {
                       <strong>{item.student.name}</strong>
                       <span>
                         {NOMES_PAPEL[item.role]} · Proc. {item.student.processNumber} ·{' '}
-                        {nomesTurmas.get(item.classId) ?? 'Turma não identificada'}
+                        {item.classAtIncident.name}
                       </span>
                     </div>
                     <a

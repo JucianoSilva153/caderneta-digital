@@ -126,14 +126,8 @@ export default function ClassesPage({ perfil }: Props) {
     setEmEdicao(turma ?? null);
     setNome(turma?.name ?? '');
     setAcademicYear(turma?.academicYear ?? anoLetivoSugerido());
-    setGradeId(
-      turma ? (graus.find((grau) => grau.name === turma.grade.name)?.id ?? '') : '',
-    );
-    setShiftId(
-      turma
-        ? (turnosCatalogo.find((item) => item.name === turma.shift.name)?.id ?? '')
-        : '',
-    );
+    setGradeId(turma?.grade.id ?? '');
+    setShiftId(turma?.shift.id ?? '');
     setErroForm(null);
     setMensagem(null);
     setFormAberto(true);

@@ -6,10 +6,23 @@ const LIMITE_CURSOS = 10;
 const LIMITE_GRAUS = 15;
 const LIMITE_TURNOS = 15;
 
+/** Junta todas as páginas do catálogo, para nenhum registo ficar fora dos formulários. */
+async function listarTudo<T>(rota: string, limit: number): Promise<PaginaCatalogo<T>> {
+  const primeira = await pedidoApi<PaginaCatalogo<T>>(comConsulta(rota, { page: 1, limit }));
+  const paginas = Math.ceil(primeira.total / limit);
+  const restantes = await Promise.all(
+    Array.from({ length: Math.max(0, paginas - 1) }, (_, indice) =>
+      pedidoApi<PaginaCatalogo<T>>(comConsulta(rota, { page: indice + 2, limit })),
+    ),
+  );
+
+  return { ...primeira, data: [primeira, ...restantes].flatMap((pagina) => pagina.data) };
+}
+
 /* Cursos — /api/course (apenas ADMIN). */
 
-export function listarCursos(limit = LIMITE_CURSOS): Promise<PaginaCatalogo<Curso>> {
-  return pedidoApi<PaginaCatalogo<Curso>>(comConsulta('/course', { limit }));
+export function listarCursos(): Promise<PaginaCatalogo<Curso>> {
+  return listarTudo<Curso>('/course', LIMITE_CURSOS);
 }
 
 export function criarCurso(name: string): Promise<Curso> {
@@ -29,8 +42,8 @@ export function apagarCurso(id: string): Promise<void> {
 
 /* Classes/graus — /api/grade (ADMIN e COORDINATOR). */
 
-export function listarGraus(limit = LIMITE_GRAUS): Promise<PaginaCatalogo<Grau>> {
-  return pedidoApi<PaginaCatalogo<Grau>>(comConsulta('/grade', { limit }));
+export function listarGraus(): Promise<PaginaCatalogo<Grau>> {
+  return listarTudo<Grau>('/grade', LIMITE_GRAUS);
 }
 
 export function criarGrau(name: string, courseId: string): Promise<Grau> {
@@ -53,8 +66,8 @@ export function apagarGrau(id: string): Promise<void> {
 
 /* Turnos — /api/shift (leitura para ADMIN e COORDINATOR; escrita apenas ADMIN). */
 
-export function listarTurnos(limit = LIMITE_TURNOS): Promise<PaginaCatalogo<Turno>> {
-  return pedidoApi<PaginaCatalogo<Turno>>(comConsulta('/shift', { limit }));
+export function listarTurnos(): Promise<PaginaCatalogo<Turno>> {
+  return listarTudo<Turno>('/shift', LIMITE_TURNOS);
 }
 
 export function criarTurno(name: string): Promise<Turno> {

@@ -3,7 +3,7 @@
 Acordo de trabalho da equipa, construído na Parte I do laboratório e seguido em todas as
 sprints. Última atualização: 27/11/2026 (Sprint 1).
 
-**Turma:** M3 · **Grupo:** GXX · **Repositório:** (preencher) · **Quadro:** (preencher)
+**Turma:** M3 · **Grupo:** GXX · **Repositório:** https://github.com/JucianoSilva153/caderneta-digital · **Quadro:** https://github.com/users/JucianoSilva153/projects/4
 
 ---
 
@@ -294,6 +294,16 @@ processos e contactos dos ecrãs são fictícios.
 
 Nenhum dado real foi usado. Os nomes, processos, contactos e indicadores de
 `features/dados/ficticios.ts` são inventados e o ecrã avisa que os dados são fictícios.
+
+---
+
+### Declaração específica — gestão de utilizadores e correções finais (14/12/2026)
+
+| Ferramenta | Finalidade | Parte do trabalho | Estado |
+|---|---|---|---|
+| **Claude Code** (modelo Claude Opus 5.5) | Implementar a edição e desativação de contas (RF-03, RN-07), corrigir defeitos encontrados na verificação, escrever os testes respetivos, tirar as capturas do manual e atualizar a documentação. | `backend/src/user`, `backend/src/security/jwt/guards`, `backend/src/incident` (nome da turma), `frontend/src/components` (`UtilizadoresPage` e correções), `docs/manual-utilizador.md`, `docs/relatorio-testes.md` e a adenda de `sprints/sprint-5.md`. | Testado com 227 unitários, 17 e2e e navegador automatizado. Por rever por um membro da equipa antes de integrar. |
+
+Nenhum dado real foi usado.
 
 ---
 
